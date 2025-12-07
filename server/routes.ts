@@ -56,7 +56,7 @@ async function seedDatabase() {
       
       const sampleUsers = [
         // Admin (A)
-        { mb_id: 'admin01', mb_password: 'password123', mb_name: '김관리', mb_nick: '슈퍼관리자', mb_type: 'A', mb_level: '10.00' },
+        { mb_id: 'admin01', mb_password: 'password123', mb_name: '김관리OK', mb_nick: '슈퍼관리자', mb_type: 'A', mb_level: '10.00' },
         { mb_id: 'admin02', mb_password: 'password123', mb_name: '이운영', mb_nick: '시스템운영', mb_type: 'A', mb_level: '9.00' },
         
         // User (U)
