@@ -35,9 +35,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = () => {
+    const userType = user?.mb_type;
     setUser(null);
     localStorage.removeItem('mock_auth_user');
-    setLocation('/');
+    
+    // Redirect to appropriate login page based on user type
+    if (userType === 'A' || userType === 'J') {
+      setLocation('/adm/login');
+    } else if (userType === 'U' || userType === 'H') {
+      setLocation('/usr/login');
+    } else {
+      setLocation('/');
+    }
   };
 
   return (
