@@ -76,6 +76,10 @@ async function seedDatabase() {
           { group: 1, code: '0', codenm: '국적', codeval: '', seq: 0, used: 'Y' },
           { group: 1, code: 'L', codenm: '내국인', codeval: 'L', seq: 1, used: 'Y' },
           { group: 1, code: 'F', codenm: '외국인', codeval: 'F', seq: 2, used: 'Y' },
+          
+          // Group 99: 시스템 설정
+          { group: 99, code: '0', codenm: '시스템', codeval: '', seq: 0, used: 'Y' },
+          { group: 99, code: '1', codenm: '페이지 크기', codeval: '10', seq: 1, used: 'Y' },
         ];
 
         for (const code of sampleCodes) {
@@ -288,6 +292,22 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Delete code error:", error);
       res.status(500).json({ message: "코드를 삭제하는 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Config APIs
+  app.get("/api/config/page-size", async (req, res) => {
+    try {
+      const codes = await db.select().from(g5Code).where(sql`${g5Code.group} = 99 AND ${g5Code.code} = '1'`);
+      if (codes.length > 0) {
+        const pageSize = parseInt(codes[0].codeval) || 10;
+        res.json({ pageSize });
+      } else {
+        res.json({ pageSize: 10 });
+      }
+    } catch (error) {
+      console.error("Get page size error:", error);
+      res.json({ pageSize: 10 });
     }
   });
 

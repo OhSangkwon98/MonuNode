@@ -56,12 +56,27 @@ export default function AdmLinkMember() {
   const [showModal, setShowModal] = useState(false);
   const [editingIdx, setEditingIdx] = useState<number | null>(null);
   const [formData, setFormData] = useState<Partial<MemberData>>({});
+  const [pageSize, setPageSize] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     if (user && (user.mb_type === 'A' || user.mb_type === 'J')) {
+      loadPageSize();
       loadMembers();
     }
   }, []);
+
+  const loadPageSize = async () => {
+    try {
+      const res = await fetch('/api/config/page-size');
+      if (res.ok) {
+        const data = await res.json();
+        setPageSize(data.pageSize);
+      }
+    } catch (error) {
+      console.error("Failed to load page size", error);
+    }
+  };
 
   const loadMembers = async () => {
     setIsLoading(true);
@@ -70,6 +85,7 @@ export default function AdmLinkMember() {
       if (res.ok) {
         const data = await res.json();
         setMembers(data);
+        setCurrentPage(1);
       }
     } catch (error) {
       toast({
@@ -228,56 +244,93 @@ export default function AdmLinkMember() {
               </Button>
             </CardHeader>
             <CardContent>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead className="border-b bg-slate-50">
-                    <tr>
-                      <th className="text-left p-2 font-bold">아이디</th>
-                      <th className="text-left p-2 font-bold">이름</th>
-                      <th className="text-left p-2 font-bold">주민번호</th>
-                      <th className="text-left p-2 font-bold">휴대폰</th>
-                      <th className="text-left p-2 font-bold">주소</th>
-                      <th className="text-left p-2 font-bold">가입일시</th>
-                      <th className="text-left p-2 font-bold">은행</th>
-                      <th className="text-center p-2 font-bold">상태</th>
-                      <th className="text-center p-2 font-bold">등급</th>
-                      <th className="text-center p-2 font-bold">출역횟수</th>
-                      <th className="text-center p-2 font-bold">작업</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {members.length === 0 ? (
-                      <tr>
-                        <td colSpan={11} className="text-center p-4 text-muted-foreground">
-                          회원이 없습니다.
-                        </td>
-                      </tr>
-                    ) : (
-                      members.map((member, index) => (
-                        <tr key={index} className="border-b hover:bg-slate-50">
-                          <td className="p-2">{member.mb_id}</td>
-                          <td className="p-2">{member.mb_name}</td>
-                          <td className="p-2">{member.mb_personid}</td>
-                          <td className="p-2">{member.mb_hp}</td>
-                          <td className="p-2">{`${member.mb_addr1} ${member.mb_addr2}`.trim()}</td>
-                          <td className="p-2">{new Date(member.mb_datetime).toLocaleString('ko-KR')}</td>
-                          <td className="p-2">{`${member.mb_bankno} (${member.mb_bankuser})`}</td>
-                          <td className="p-2 text-center">
-                            {member.mb_appr === 'Y' ? '승인' : member.mb_appr === 'N' ? '대기' : member.mb_appr === 'S' ? '중지' : '탈퇴'}
-                          </td>
-                          <td className="p-2 text-center">{member.mb_level}</td>
-                          <td className="p-2 text-center">{member.mb_wrkcnt}</td>
-                          <td className="p-2 text-center">
-                            <Button size="sm" variant="ghost" onClick={() => handleEditClick(member)}>
-                              <Edit2 className="w-4 h-4" />
-                            </Button>
-                          </td>
-                        </tr>
-                      ))
+              {(() => {
+                const startIdx = (currentPage - 1) * pageSize;
+                const endIdx = startIdx + pageSize;
+                const paginatedMembers = members.slice(startIdx, endIdx);
+                const totalPages = Math.ceil(members.length / pageSize);
+
+                return (
+                  <>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-sm">
+                        <thead className="border-b bg-slate-50">
+                          <tr>
+                            <th className="text-left p-2 font-bold">아이디</th>
+                            <th className="text-left p-2 font-bold">이름</th>
+                            <th className="text-left p-2 font-bold">주민번호</th>
+                            <th className="text-left p-2 font-bold">휴대폰</th>
+                            <th className="text-left p-2 font-bold">주소</th>
+                            <th className="text-left p-2 font-bold">가입일시</th>
+                            <th className="text-left p-2 font-bold">은행</th>
+                            <th className="text-center p-2 font-bold">상태</th>
+                            <th className="text-center p-2 font-bold">등급</th>
+                            <th className="text-center p-2 font-bold">출역횟수</th>
+                            <th className="text-center p-2 font-bold">작업</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {members.length === 0 ? (
+                            <tr>
+                              <td colSpan={11} className="text-center p-4 text-muted-foreground">
+                                회원이 없습니다.
+                              </td>
+                            </tr>
+                          ) : (
+                            paginatedMembers.map((member, index) => (
+                              <tr key={index} className="border-b hover:bg-slate-50">
+                                <td className="p-2">{member.mb_id}</td>
+                                <td className="p-2">{member.mb_name}</td>
+                                <td className="p-2">{member.mb_personid}</td>
+                                <td className="p-2">{member.mb_hp}</td>
+                                <td className="p-2">{`${member.mb_addr1} ${member.mb_addr2}`.trim()}</td>
+                                <td className="p-2">{new Date(member.mb_datetime).toLocaleString('ko-KR')}</td>
+                                <td className="p-2">{`${member.mb_bankno} (${member.mb_bankuser})`}</td>
+                                <td className="p-2 text-center">
+                                  {member.mb_appr === 'Y' ? '승인' : member.mb_appr === 'N' ? '대기' : member.mb_appr === 'S' ? '중지' : '탈퇴'}
+                                </td>
+                                <td className="p-2 text-center">{member.mb_level}</td>
+                                <td className="p-2 text-center">{member.mb_wrkcnt}</td>
+                                <td className="p-2 text-center">
+                                  <Button size="sm" variant="ghost" onClick={() => handleEditClick(member)}>
+                                    <Edit2 className="w-4 h-4" />
+                                  </Button>
+                                </td>
+                              </tr>
+                            ))
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                    
+                    {members.length > 0 && (
+                      <div className="flex items-center justify-between mt-4 pt-4 border-t">
+                        <div className="text-sm text-muted-foreground">
+                          전체 {members.length}명 · 페이지 {currentPage}/{totalPages}
+                        </div>
+                        <div className="flex gap-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                            disabled={currentPage === 1}
+                          >
+                            이전
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                            disabled={currentPage === totalPages}
+                          >
+                            다음
+                          </Button>
+                        </div>
+                      </div>
                     )}
-                  </tbody>
-                </table>
-              </div>
+                  </>
+                );
+              })()}
             </CardContent>
           </Card>
 
