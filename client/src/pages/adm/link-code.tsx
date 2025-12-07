@@ -345,6 +345,13 @@ export default function AdmLinkCode() {
                                       className="h-8"
                                     />
                                   </td>
+                                  <td className="p-2 text-center" style={{ display: 'none' }}>
+                                    <Input
+                                      type="number"
+                                      value={0}
+                                      className="h-8"
+                                    />
+                                  </td>
                                   <td className="p-2 text-center">
                                     <select className="border rounded px-2 py-1 h-8" value={editForm?.used || 'Y'} onChange={(e) => setEditForm({ ...editForm, used: e.target.value })}>
                                       <option value="Y">사용</option>
