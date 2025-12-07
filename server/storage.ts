@@ -1,12 +1,17 @@
 // @ts-ignore
 import { db } from "./db";
 import { eq } from "drizzle-orm";
-import { g5Member, type Member, type InsertMember } from "@shared/schema";
+import { g5Member, g5Code, type Member, type InsertMember, type Code, type InsertCode } from "@shared/schema";
 
 export interface IStorage {
-  // New methods for Member
+  // Member methods
   getMember(id: string): Promise<Member | undefined>;
   createMember(member: InsertMember): Promise<Member>;
+  
+  // Code methods
+  getCodesByGroup(group: number): Promise<Code[]>;
+  getCode(idx: number): Promise<Code | undefined>;
+  createCode(code: InsertCode): Promise<Code>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -22,6 +27,24 @@ export class DatabaseStorage implements IStorage {
     // Use insertId to fetch the created member
     const [member] = await db.select().from(g5Member).where(eq(g5Member.idx, result.insertId));
     return member;
+  }
+
+  // Code implementation
+  async getCodesByGroup(group: number): Promise<Code[]> {
+    return await db.select().from(g5Code).where(eq(g5Code.group, group));
+  }
+
+  async getCode(idx: number): Promise<Code | undefined> {
+    const [code] = await db.select().from(g5Code).where(eq(g5Code.idx, idx));
+    return code;
+  }
+
+  async createCode(insertCode: InsertCode): Promise<Code> {
+    const [result] = await db.insert(g5Code).values(insertCode);
+    
+    // Use insertId to fetch the created code
+    const [code] = await db.select().from(g5Code).where(eq(g5Code.idx, result.insertId));
+    return code;
   }
 }
 

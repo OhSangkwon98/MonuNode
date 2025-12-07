@@ -1,6 +1,20 @@
-import { mysqlTable, serial, varchar, char, datetime, decimal, tinyint, text } from "drizzle-orm/mysql-core";
+import { mysqlTable, serial, varchar, char, datetime, decimal, tinyint, text, int } from "drizzle-orm/mysql-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+
+export const g5Code = mysqlTable("g5_code", {
+  idx: serial("idx").primaryKey(),
+  group: int("group").notNull().default(0),
+  code: varchar("code", { length: 8 }).notNull().default(''),
+  codenm: varchar("codenm", { length: 20 }).notNull().default(''),
+  codeval: varchar("codeval", { length: 10 }).notNull().default(''),
+  seq: int("seq").notNull().default(0),
+  used: char("used", { length: 1 }).notNull().default('Y'),
+});
+
+export const insertCodeSchema = createInsertSchema(g5Code);
+export type InsertCode = z.infer<typeof insertCodeSchema>;
+export type Code = typeof g5Code.$inferSelect;
 
 export const g5Member = mysqlTable("g5_member", {
   idx: serial("idx").primaryKey(),

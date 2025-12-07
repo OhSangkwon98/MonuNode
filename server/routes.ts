@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
 import { sql } from "drizzle-orm";
-import { g5Member } from "@shared/schema";
+import { g5Member, g5Code } from "@shared/schema";
 
 async function seedDatabase() {
   try {
@@ -12,6 +12,19 @@ async function seedDatabase() {
     // But we are using Drizzle. 
     // The user provided a raw CREATE TABLE statement. Let's run it to be sure.
     
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS \`g5_code\` (
+        \`idx\` int(11) NOT NULL AUTO_INCREMENT COMMENT '시스템 자동증가',
+        \`group\` int(2) NOT NULL DEFAULT '0' COMMENT '그룹코드',
+        \`code\` varchar(8) NOT NULL DEFAULT '' COMMENT '그룹코드의 서브코드',
+        \`codenm\` varchar(20) NOT NULL DEFAULT '' COMMENT '코드영칭',
+        \`codeval\` varchar(10) NOT NULL DEFAULT '' COMMENT '서브코드 값',
+        \`seq\` int(2) NOT NULL DEFAULT '0' COMMENT '그룹코드별 순서',
+        \`used\` varchar(1) NOT NULL DEFAULT 'Y' COMMENT '사용여부 사용 Y, 미사용 N',
+        PRIMARY KEY (\`idx\`)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+    `);
+
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS \`g5_member\` (
         \`idx\` int(11) NOT NULL AUTO_INCREMENT COMMENT '시스템 자동증가 ',
@@ -45,13 +58,38 @@ async function seedDatabase() {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
     `);
 
-    // Check if we have data
+    // Check if we have code data
+    const [codeCountResult] = await db.execute(sql`SELECT count(*) as count FROM g5_code`);
+    // @ts-ignore
+    const codeCount = codeCountResult[0].count;
+
+    if (codeCount == 0) {
+      console.log("Seeding g5_code table...");
+      const sampleCodes = [
+        // Group 0: 성별
+        { group: 0, code: '성별', codenm: '', codeval: '', seq: 0, used: 'Y' },
+        { group: 0, code: '성별', codenm: '남', codeval: 'M', seq: 1, used: 'Y' },
+        { group: 0, code: '성별', codenm: '여', codeval: 'F', seq: 2, used: 'Y' },
+        
+        // Group 1: 국적
+        { group: 1, code: '국적', codenm: '', codeval: '', seq: 0, used: 'Y' },
+        { group: 1, code: '국적', codenm: '내국인', codeval: 'L', seq: 1, used: 'Y' },
+        { group: 1, code: '국적', codenm: '외국인', codeval: 'F', seq: 2, used: 'Y' },
+      ];
+
+      for (const code of sampleCodes) {
+        await storage.createCode(code);
+      }
+      console.log("g5_code table seeded successfully.");
+    }
+
+    // Check if we have member data
     const [countResult] = await db.execute(sql`SELECT count(*) as count FROM g5_member`);
     // @ts-ignore
     const count = countResult[0].count;
 
     if (count == 0) {
-      console.log("Seeding database...");
+      console.log("Seeding g5_member table...");
       const now = new Date();
       
       const sampleUsers = [
