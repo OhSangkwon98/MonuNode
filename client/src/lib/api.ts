@@ -1,20 +1,19 @@
-import { Member } from "@shared/schema";
+import { findMember } from './mock-data';
 
-export async function apiLogin(mb_id: string, mb_password: string): Promise<Member> {
-  const res = await fetch("/api/login", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ mb_id, mb_password }),
-  });
+export async function apiLogin(mb_id: string, mb_password: string) {
+  await new Promise(resolve => setTimeout(resolve, 800));
+  
+  const member = findMember(mb_id);
 
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.message || "로그인에 실패했습니다.");
+  if (!member) {
+    throw new Error("존재하지 않는 아이디입니다.");
   }
 
-  return res.json();
+  if (member.mb_password !== mb_password) {
+    throw new Error("비밀번호가 일치하지 않습니다.");
+  }
+
+  return member;
 }
 
 export function getRoleName(type: string): string {
