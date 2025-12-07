@@ -11,7 +11,8 @@ import {
   LogOut, 
   TrendingUp, 
   AlertCircle,
-  Activity
+  Activity,
+  Code
 } from 'lucide-react';
 
 export default function AdmDashboard() {
@@ -69,6 +70,10 @@ export default function AdmDashboard() {
             <Button variant="ghost" className="w-full justify-start">
               <Users className="mr-2 h-4 w-4" />
               회원 관리
+            </Button>
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_code')}>
+              <Code className="mr-2 h-4 w-4" />
+              코드 관리
             </Button>
             <Button variant="ghost" className="w-full justify-start">
               <Activity className="mr-2 h-4 w-4" />

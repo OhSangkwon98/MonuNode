@@ -2,6 +2,7 @@
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 import { g5Member, g5Code, type Member, type InsertMember, type Code, type InsertCode } from "@shared/schema";
+import { sql } from "drizzle-orm";
 
 export interface IStorage {
   // Member methods
@@ -12,6 +13,8 @@ export interface IStorage {
   getCodesByGroup(group: number): Promise<Code[]>;
   getCode(idx: number): Promise<Code | undefined>;
   createCode(code: InsertCode): Promise<Code>;
+  updateCode(idx: number, code: Partial<Code>): Promise<Code | undefined>;
+  deleteCode(idx: number): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -45,6 +48,16 @@ export class DatabaseStorage implements IStorage {
     // Use insertId to fetch the created code
     const [code] = await db.select().from(g5Code).where(eq(g5Code.idx, result.insertId));
     return code;
+  }
+
+  async updateCode(idx: number, updates: Partial<Code>): Promise<Code | undefined> {
+    await db.update(g5Code).set(updates).where(eq(g5Code.idx, idx));
+    return this.getCode(idx);
+  }
+
+  async deleteCode(idx: number): Promise<boolean> {
+    const result = await db.delete(g5Code).where(eq(g5Code.idx, idx));
+    return true;
   }
 }
 

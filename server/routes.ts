@@ -182,5 +182,52 @@ export async function registerRoutes(
     }
   });
 
+  // Code management APIs
+  app.get("/api/codes/group/:group", async (req, res) => {
+    try {
+      const group = parseInt(req.params.group);
+      const codes = await storage.getCodesByGroup(group);
+      res.json(codes);
+    } catch (error) {
+      console.error("Get codes error:", error);
+      res.status(500).json({ message: "코드를 불러오는 중 오류가 발생했습니다." });
+    }
+  });
+
+  app.post("/api/codes", async (req, res) => {
+    try {
+      const code = await storage.createCode(req.body);
+      res.status(201).json(code);
+    } catch (error) {
+      console.error("Create code error:", error);
+      res.status(500).json({ message: "코드를 생성하는 중 오류가 발생했습니다." });
+    }
+  });
+
+  app.patch("/api/codes/:idx", async (req, res) => {
+    try {
+      const idx = parseInt(req.params.idx);
+      const updated = await storage.updateCode(idx, req.body);
+      if (!updated) {
+        return res.status(404).json({ message: "코드를 찾을 수 없습니다." });
+      }
+      res.json(updated);
+    } catch (error) {
+      console.error("Update code error:", error);
+      res.status(500).json({ message: "코드를 수정하는 중 오류가 발생했습니다." });
+    }
+  });
+
+  app.delete("/api/codes/:idx", async (req, res) => {
+    try {
+      const idx = parseInt(req.params.idx);
+      const deleted = await storage.deleteCode(idx);
+      res.json({ success: deleted });
+    } catch (error) {
+      console.error("Delete code error:", error);
+      res.status(500).json({ message: "코드를 삭제하는 중 오류가 발생했습니다." });
+    }
+  });
+
   return httpServer;
 }

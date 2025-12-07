@@ -11,6 +11,7 @@ import { useEffect } from "react";
 import AdmLogin from "@/pages/auth/adm-login";
 import UsrLogin from "@/pages/auth/usr-login";
 import AdmDashboard from "@/pages/adm/dashboard";
+import AdmLinkCode from "@/pages/adm/link-code";
 import UsrDashboard from "@/pages/usr/dashboard";
 import PreviewPage from "@/pages/preview";
 
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/usr/login" component={UsrLogin} />
       
       <Route path="/adm/dashboard" component={AdmDashboard} />
+      <Route path="/adm/link_code" component={AdmLinkCode} />
       <Route path="/usr/dashboard" component={UsrDashboard} />
       
       <Route path="/" component={() => null} /> {/* Handled by useEffect */}
