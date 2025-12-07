@@ -275,7 +275,12 @@ export default function AdmLinkCode() {
               <Users className="mr-2 h-4 w-4" />
               회원 관리
             </Button>
-            <Button variant="secondary" className="w-full justify-start">
+            <Button variant="secondary" className="w-full justify-start" onClick={() => {
+              setSelectedParent(null);
+              setSelectedParentIdx(null);
+              setChildCodes([]);
+              loadParentCodes();
+            }}>
               <Code className="mr-2 h-4 w-4" />
               코드 관리
             </Button>
