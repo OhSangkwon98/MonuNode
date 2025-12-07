@@ -41,22 +41,14 @@ export default function AdmLinkCode() {
   const [selectedParent, setSelectedParent] = useState<CodeData | null>(null);
   const [selectedParentIdx, setSelectedParentIdx] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [editingIdx, setEditingIdx] = useState<number | null>(null);
+  const [editingParentIdx, setEditingParentIdx] = useState<number | null>(null);
+  const [editingChildIdx, setEditingChildIdx] = useState<number | null>(null);
   const [editForm, setEditForm] = useState<Partial<CodeData> | null>(null);
 
-  if (!user || (user.mb_type !== 'A' && user.mb_type !== 'J')) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-destructive mb-2">접근 권한이 없습니다</h1>
-          <Button onClick={() => setLocation('/adm/login')}>로그인 페이지로 이동</Button>
-        </div>
-      </div>
-    );
-  }
-
   useEffect(() => {
-    loadParentCodes();
+    if (user && (user.mb_type === 'A' || user.mb_type === 'J')) {
+      loadParentCodes();
+    }
   }, []);
 
   const loadParentCodes = async () => {
@@ -112,10 +104,10 @@ export default function AdmLinkCode() {
     
     if (isParent) {
       setParentCodes([...parentCodes, newCode as CodeData]);
-      setEditingIdx(parentCodes.length);
+      setEditingParentIdx(parentCodes.length);
     } else {
       setChildCodes([...childCodes, newCode as CodeData]);
-      setEditingIdx(childCodes.length);
+      setEditingChildIdx(childCodes.length);
     }
     setEditForm(newCode);
   };
@@ -147,12 +139,13 @@ export default function AdmLinkCode() {
           const updated = [...parentCodes];
           updated[index] = savedCode;
           setParentCodes(updated);
+          setEditingParentIdx(null);
         } else {
           const updated = [...childCodes];
           updated[index] = savedCode;
           setChildCodes(updated);
+          setEditingChildIdx(null);
         }
-        setEditingIdx(null);
         setEditForm(null);
         toast({
           title: "성공",
@@ -240,6 +233,17 @@ export default function AdmLinkCode() {
     }
   };
 
+  if (!user || (user.mb_type !== 'A' && user.mb_type !== 'J')) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-destructive mb-2">접근 권한이 없습니다</h1>
+          <Button onClick={() => setLocation('/adm/login')}>로그인 페이지로 이동</Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <header className="bg-white border-b h-16 flex items-center px-6 justify-between sticky top-0 z-10">
@@ -320,7 +324,7 @@ export default function AdmLinkCode() {
                         ) : (
                           parentCodes.map((code, index) => (
                             <tr key={index} className={`border-b hover:bg-slate-50 ${selectedParentIdx === index ? 'bg-blue-50' : ''}`}>
-                              {editingIdx === index ? (
+                              {editingParentIdx === index ? (
                                 <>
                                   <td className="p-2">
                                     <Input
@@ -356,7 +360,7 @@ export default function AdmLinkCode() {
                                       저장
                                     </Button>
                                     <Button size="sm" variant="outline" onClick={() => {
-                                      setEditingIdx(null);
+                                      setEditingParentIdx(null);
                                       setEditForm(null);
                                     }}>
                                       취소
@@ -373,7 +377,7 @@ export default function AdmLinkCode() {
                                   <td className="p-2 text-center">{code.used === 'Y' ? '사용' : '미사용'}</td>
                                   <td className="p-2 text-center space-x-1">
                                     <Button size="sm" variant="ghost" onClick={() => {
-                                      setEditingIdx(index);
+                                      setEditingParentIdx(index);
                                       setEditForm(code);
                                     }}>
                                       <Edit2 className="w-4 h-4" />
@@ -433,7 +437,7 @@ export default function AdmLinkCode() {
                         ) : (
                           childCodes.map((code, index) => (
                             <tr key={index} className="border-b hover:bg-slate-50">
-                              {editingIdx === index ? (
+                              {editingChildIdx === index ? (
                                 <>
                                   <td className="p-2">
                                     <Input
@@ -468,7 +472,7 @@ export default function AdmLinkCode() {
                                       저장
                                     </Button>
                                     <Button size="sm" variant="outline" onClick={() => {
-                                      setEditingIdx(null);
+                                      setEditingChildIdx(null);
                                       setEditForm(null);
                                     }}>
                                       취소
@@ -483,7 +487,7 @@ export default function AdmLinkCode() {
                                   <td className="p-2 text-center">{code.used === 'Y' ? '사용' : '미사용'}</td>
                                   <td className="p-2 text-center space-x-1">
                                     <Button size="sm" variant="ghost" onClick={() => {
-                                      setEditingIdx(index);
+                                      setEditingChildIdx(index);
                                       setEditForm(code);
                                     }}>
                                       <Edit2 className="w-4 h-4" />
