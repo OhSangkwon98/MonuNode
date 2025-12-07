@@ -420,7 +420,7 @@ export default function AdmLinkCode() {
                           <th className="text-left p-2 font-bold">코드</th>
                           <th className="text-center p-2 font-bold">순번</th>
                           <th className="text-center p-2 font-bold">사용여부</th>
-                          <th className="text-left p-2 font-bold">변수 codeval</th>
+                          <th className="text-left p-2 font-bold">변수</th>
                           <th className="text-center p-2 font-bold">작업</th>
                         </tr>
                       </thead>
