@@ -12,6 +12,7 @@ import AdmLogin from "@/pages/auth/adm-login";
 import UsrLogin from "@/pages/auth/usr-login";
 import AdmDashboard from "@/pages/adm/dashboard";
 import UsrDashboard from "@/pages/usr/dashboard";
+import PreviewPage from "@/pages/preview";
 
 function Router() {
   const [location, setLocation] = useLocation();
@@ -25,6 +26,8 @@ function Router() {
 
   return (
     <Switch>
+      <Route path="/preview" component={PreviewPage} />
+      
       <Route path="/adm/login" component={AdmLogin} />
       <Route path="/usr/login" component={UsrLogin} />
       
