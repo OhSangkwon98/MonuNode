@@ -420,13 +420,14 @@ export default function AdmLinkCode() {
                           <th className="text-left p-2 font-bold">코드</th>
                           <th className="text-center p-2 font-bold">순번</th>
                           <th className="text-center p-2 font-bold">사용여부</th>
+                          <th className="text-left p-2 font-bold">변수 codeval</th>
                           <th className="text-center p-2 font-bold">작업</th>
                         </tr>
                       </thead>
                       <tbody>
                         {childCodes.length === 0 ? (
                           <tr>
-                            <td colSpan={5} className="text-center p-4 text-muted-foreground">
+                            <td colSpan={6} className="text-center p-4 text-muted-foreground">
                               코드가 없습니다.
                             </td>
                           </tr>
@@ -463,6 +464,13 @@ export default function AdmLinkCode() {
                                       <option value="N">미사용</option>
                                     </select>
                                   </td>
+                                  <td className="p-2">
+                                    <Input
+                                      value={editForm?.codeval || ''}
+                                      onChange={(e) => setEditForm({ ...editForm, codeval: e.target.value })}
+                                      className="h-8"
+                                    />
+                                  </td>
                                   <td className="p-2 text-center space-x-1">
                                     <Button size="sm" variant="default" onClick={() => handleSaveCode(index, false)} disabled={isLoading}>
                                       저장
@@ -481,6 +489,7 @@ export default function AdmLinkCode() {
                                   <td className="p-2">{code.code}</td>
                                   <td className="p-2 text-center">{code.seq}</td>
                                   <td className="p-2 text-center">{code.used === 'Y' ? '사용' : '미사용'}</td>
+                                  <td className="p-2">{code.codeval}</td>
                                   <td className="p-2 text-center space-x-1">
                                     <Button size="sm" variant="ghost" onClick={() => {
                                       setEditingChildIdx(index);
