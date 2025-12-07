@@ -17,7 +17,7 @@ const mockMembers: Member[] = [
     idx: 1,
     mb_id: 'admin01',
     mb_password: 'password123',
-    mb_name: '김관리',
+    mb_name: '김관리OK',
     mb_nick: '슈퍼관리자',
     mb_type: 'A',
     mb_email: 'admin01@example.com',
