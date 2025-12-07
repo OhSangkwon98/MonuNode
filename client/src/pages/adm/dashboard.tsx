@@ -67,7 +67,7 @@ export default function AdmDashboard() {
               <LayoutDashboard className="mr-2 h-4 w-4" />
               대시보드
             </Button>
-            <Button variant="ghost" className="w-full justify-start">
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_member')}>
               <Users className="mr-2 h-4 w-4" />
               회원 관리
             </Button>
