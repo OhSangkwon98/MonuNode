@@ -270,7 +270,8 @@ export default function AdmLinkCode() {
         </aside>
 
         <main className="flex-1 p-6 overflow-auto">
-          {step === 1 ? (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* 1단계: 부모 코드 */}
             <div>
               <h2 className="text-2xl font-bold mb-6">코드 관리 - 1단계</h2>
               <Card>
@@ -372,17 +373,19 @@ export default function AdmLinkCode() {
                 </CardContent>
               </Card>
             </div>
-          ) : (
+
+            {/* 2단계: 자식 코드 */}
+            {selectedParent && (
             <div>
               <div className="flex items-center gap-4 mb-6">
                 <Button variant="ghost" size="sm" onClick={() => {
-                  setStep(1);
                   setSelectedParent(null);
+                  setChildCodes([]);
                   setEditingIdx(null);
                   setEditForm(null);
                 }}>
                   <ChevronLeft className="w-4 h-4" />
-                  돌아가기
+                  초기화
                 </Button>
                 <h2 className="text-2xl font-bold">코드 관리 - 2단계: {selectedParent?.codenm}</h2>
               </div>
@@ -484,7 +487,8 @@ export default function AdmLinkCode() {
                 </CardContent>
               </Card>
             </div>
-          )}
+            )}
+          </div>
         </main>
       </div>
     </div>

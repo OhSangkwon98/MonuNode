@@ -58,29 +58,30 @@ async function seedDatabase() {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
     `);
 
-    // Check if we have code data
-    const [codeCountResult] = await db.execute(sql`SELECT count(*) as count FROM g5_code`);
-    // @ts-ignore
-    const codeCount = codeCountResult[0].count;
-
-    if (codeCount == 0) {
-      console.log("Seeding g5_code table...");
+    // Check and refresh code data
+    try {
+      console.log("Refreshing g5_code table...");
+      // Truncate the table to clear old data
+      await db.execute(sql`TRUNCATE TABLE g5_code`);
+      
       const sampleCodes = [
         // Group 0: 성별
-        { group: 0, code: '성별', codenm: '', codeval: '', seq: 0, used: 'Y' },
-        { group: 0, code: '성별', codenm: '남', codeval: 'M', seq: 1, used: 'Y' },
-        { group: 0, code: '성별', codenm: '여', codeval: 'F', seq: 2, used: 'Y' },
+        { group: 0, code: '0', codenm: '성별', codeval: '', seq: 0, used: 'Y' },
+        { group: 0, code: 'M', codenm: '남', codeval: 'M', seq: 1, used: 'Y' },
+        { group: 0, code: 'F', codenm: '여', codeval: 'F', seq: 2, used: 'Y' },
         
         // Group 1: 국적
-        { group: 1, code: '국적', codenm: '', codeval: '', seq: 0, used: 'Y' },
-        { group: 1, code: '국적', codenm: '내국인', codeval: 'L', seq: 1, used: 'Y' },
-        { group: 1, code: '국적', codenm: '외국인', codeval: 'F', seq: 2, used: 'Y' },
+        { group: 1, code: '0', codenm: '국적', codeval: '', seq: 0, used: 'Y' },
+        { group: 1, code: 'L', codenm: '내국인', codeval: 'L', seq: 1, used: 'Y' },
+        { group: 1, code: 'F', codenm: '외국인', codeval: 'F', seq: 2, used: 'Y' },
       ];
 
       for (const code of sampleCodes) {
         await storage.createCode(code);
       }
-      console.log("g5_code table seeded successfully.");
+      console.log("g5_code table refreshed successfully.");
+    } catch (error) {
+      console.error("Error refreshing g5_code:", error);
     }
 
     // Check if we have member data
