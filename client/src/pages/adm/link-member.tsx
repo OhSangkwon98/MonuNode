@@ -58,9 +58,8 @@ export default function AdmLinkMember() {
   const [formData, setFormData] = useState<Partial<MemberData>>({});
   const [pageSize, setPageSize] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
-  const [searchId, setSearchId] = useState('');
-  const [searchName, setSearchName] = useState('');
-  const [searchPhone, setSearchPhone] = useState('');
+  const [searchType, setSearchType] = useState('mb_name');
+  const [searchValue, setSearchValue] = useState('');
 
   useEffect(() => {
     if (user && (user.mb_type === 'A' || user.mb_type === 'J')) {
@@ -248,38 +247,29 @@ export default function AdmLinkMember() {
             </CardHeader>
             <CardContent>
               <div className="mb-4 p-4 bg-slate-50 rounded-lg">
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium block mb-2">아이디</label>
-                    <Input
-                      placeholder="아이디 검색"
-                      value={searchId}
+                    <label className="text-sm font-medium block mb-2">검색 필드</label>
+                    <select
+                      value={searchType}
                       onChange={(e) => {
-                        setSearchId(e.target.value);
+                        setSearchType(e.target.value);
                         setCurrentPage(1);
                       }}
-                      className="text-sm"
-                    />
+                      className="border rounded px-3 py-2 w-full text-sm"
+                    >
+                      <option value="mb_name">이름</option>
+                      <option value="mb_id">아이디</option>
+                      <option value="mb_hp">전화번호</option>
+                    </select>
                   </div>
                   <div>
-                    <label className="text-sm font-medium block mb-2">이름</label>
+                    <label className="text-sm font-medium block mb-2">검색</label>
                     <Input
-                      placeholder="이름 검색"
-                      value={searchName}
+                      placeholder="검색어 입력"
+                      value={searchValue}
                       onChange={(e) => {
-                        setSearchName(e.target.value);
-                        setCurrentPage(1);
-                      }}
-                      className="text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium block mb-2">전화번호</label>
-                    <Input
-                      placeholder="전화번호 검색"
-                      value={searchPhone}
-                      onChange={(e) => {
-                        setSearchPhone(e.target.value);
+                        setSearchValue(e.target.value);
                         setCurrentPage(1);
                       }}
                       className="text-sm"
@@ -290,10 +280,18 @@ export default function AdmLinkMember() {
 
               {(() => {
                 const filteredMembers = members.filter(member => {
-                  const idMatch = member.mb_id.toLowerCase().includes(searchId.toLowerCase());
-                  const nameMatch = member.mb_name.toLowerCase().includes(searchName.toLowerCase());
-                  const phoneMatch = member.mb_hp.includes(searchPhone);
-                  return idMatch && nameMatch && phoneMatch;
+                  if (!searchValue) return true;
+                  
+                  switch(searchType) {
+                    case 'mb_id':
+                      return member.mb_id.toLowerCase().includes(searchValue.toLowerCase());
+                    case 'mb_name':
+                      return member.mb_name.toLowerCase().includes(searchValue.toLowerCase());
+                    case 'mb_hp':
+                      return member.mb_hp.includes(searchValue);
+                    default:
+                      return true;
+                  }
                 });
 
                 const startIdx = (currentPage - 1) * pageSize;
