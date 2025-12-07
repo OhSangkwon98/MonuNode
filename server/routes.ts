@@ -148,6 +148,15 @@ async function seedDatabase() {
         });
       }
       console.log("Database seeded successfully.");
+    } else {
+      // Update existing members without mb_unid
+      try {
+        console.log("Updating existing members with mb_unid...");
+        await db.execute(sql`UPDATE \`g5_member\` SET \`mb_unid\` = CONCAT('N', LPAD(\`idx\`, 6, '0')) WHERE \`mb_unid\` = ''`);
+        console.log("Existing members updated with mb_unid.");
+      } catch (error) {
+        console.error("Error updating existing members mb_unid:", error);
+      }
     }
   } catch (error) {
     console.error("Error seeding database:", error);
