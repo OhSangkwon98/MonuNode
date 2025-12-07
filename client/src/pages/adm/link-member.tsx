@@ -246,36 +246,29 @@ export default function AdmLinkMember() {
               </Button>
             </CardHeader>
             <CardContent>
-              <div className="mb-4 p-4 bg-slate-50 rounded-lg">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-sm font-medium block mb-2">검색 필드</label>
-                    <select
-                      value={searchType}
-                      onChange={(e) => {
-                        setSearchType(e.target.value);
-                        setCurrentPage(1);
-                      }}
-                      className="border rounded px-3 py-2 w-full text-sm"
-                    >
-                      <option value="mb_name">이름</option>
-                      <option value="mb_id">아이디</option>
-                      <option value="mb_hp">전화번호</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium block mb-2">검색</label>
-                    <Input
-                      placeholder="검색어 입력"
-                      value={searchValue}
-                      onChange={(e) => {
-                        setSearchValue(e.target.value);
-                        setCurrentPage(1);
-                      }}
-                      className="text-sm"
-                    />
-                  </div>
-                </div>
+              <div className="mb-4 p-4 bg-slate-50 rounded-lg flex gap-3 items-center">
+                <select
+                  value={searchType}
+                  onChange={(e) => {
+                    setSearchType(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  className="border rounded px-3 py-2 text-sm"
+                >
+                  <option value="mb_name">이름</option>
+                  <option value="mb_id">아이디</option>
+                  <option value="mb_hp">전화번호</option>
+                </select>
+                <Input
+                  placeholder="검색"
+                  value={searchValue}
+                  onChange={(e) => {
+                    setSearchValue(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  className="text-sm"
+                  style={{ width: '100px' }}
+                />
               </div>
 
               {(() => {
