@@ -1,7 +1,9 @@
 import { Member } from "@shared/schema";
 
 export async function apiLogin(mb_id: string, mb_password: string): Promise<Member> {
-  const res = await fetch("/api/login", {
+  const apiUrl = `${window.location.protocol}//${window.location.hostname}:3000/api/login`;
+  
+  const res = await fetch(apiUrl, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
