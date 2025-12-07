@@ -346,7 +346,7 @@ export default function AdmLinkMember() {
                     </div>
                     
                     {filteredMembers.length > 0 && (
-                      <div className="flex items-center justify-center mt-4 pt-4 border-t gap-2 flex-wrap">
+                      <div className="flex items-center justify-center mt-4 pt-4 gap-2 flex-wrap">
                         <Button
                           size="sm"
                           variant="outline"
