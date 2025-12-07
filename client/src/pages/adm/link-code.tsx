@@ -39,6 +39,7 @@ export default function AdmLinkCode() {
   const [parentCodes, setParentCodes] = useState<CodeData[]>([]);
   const [childCodes, setChildCodes] = useState<CodeData[]>([]);
   const [selectedParent, setSelectedParent] = useState<CodeData | null>(null);
+  const [selectedParentIdx, setSelectedParentIdx] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [editingIdx, setEditingIdx] = useState<number | null>(null);
   const [editForm, setEditForm] = useState<Partial<CodeData> | null>(null);
@@ -77,7 +78,7 @@ export default function AdmLinkCode() {
     }
   };
 
-  const loadChildCodes = async (parent: CodeData) => {
+  const loadChildCodes = async (parent: CodeData, index: number) => {
     setIsLoading(true);
     try {
       const res = await fetch(`/api/codes/group/${parent.group}/children`);
@@ -85,6 +86,7 @@ export default function AdmLinkCode() {
         const data = await res.json();
         setChildCodes(data.sort((a: CodeData, b: CodeData) => a.seq - b.seq));
         setSelectedParent(parent);
+        setSelectedParentIdx(index);
         setStep(2);
       }
     } catch (error) {
@@ -288,7 +290,6 @@ export default function AdmLinkCode() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* 1단계: 부모 코드 */}
             <div>
-              <h2 className="text-2xl font-bold mb-6">코드 관리 - 1단계</h2>
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle>코드 분류</CardTitle>
@@ -318,7 +319,7 @@ export default function AdmLinkCode() {
                           </tr>
                         ) : (
                           parentCodes.map((code, index) => (
-                            <tr key={index} className="border-b hover:bg-slate-50">
+                            <tr key={index} className={`border-b hover:bg-slate-50 ${selectedParentIdx === index ? 'bg-blue-50' : ''}`}>
                               {editingIdx === index ? (
                                 <>
                                   <td className="p-2">
@@ -364,7 +365,7 @@ export default function AdmLinkCode() {
                                 </>
                               ) : (
                                 <>
-                                  <td className="p-2 font-medium cursor-pointer hover:text-blue-600" onClick={() => loadChildCodes(code)}>
+                                  <td className="p-2 font-medium cursor-pointer hover:text-blue-600" onClick={() => loadChildCodes(code, index)}>
                                     {code.codenm}
                                   </td>
                                   <td className="p-2 text-center">{code.group}</td>
@@ -402,19 +403,6 @@ export default function AdmLinkCode() {
             {/* 2단계: 자식 코드 */}
             {selectedParent && (
             <div>
-              <div className="flex items-center gap-4 mb-6">
-                <Button variant="ghost" size="sm" onClick={() => {
-                  setSelectedParent(null);
-                  setChildCodes([]);
-                  setEditingIdx(null);
-                  setEditForm(null);
-                }}>
-                  <ChevronLeft className="w-4 h-4" />
-                  초기화
-                </Button>
-                <h2 className="text-2xl font-bold">코드 관리 - 2단계: {selectedParent?.codenm}</h2>
-              </div>
-
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle>코드 목록</CardTitle>
