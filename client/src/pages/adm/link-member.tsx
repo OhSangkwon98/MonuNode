@@ -267,7 +267,7 @@ export default function AdmLinkMember() {
                     setCurrentPage(1);
                   }}
                   className="text-sm"
-                  style={{ width: '100px' }}
+                  style={{ width: '250px' }}
                 />
               </div>
 
