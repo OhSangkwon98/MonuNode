@@ -1,38 +1,28 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+// @ts-ignore
+import { db } from "./db";
+import { eq } from "drizzle-orm";
+import { g5Member, type Member, type InsertMember } from "@shared/schema";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // New methods for Member
+  getMember(id: string): Promise<Member | undefined>;
+  createMember(member: InsertMember): Promise<Member>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class DatabaseStorage implements IStorage {
+  // Member implementation
+  async getMember(mb_id: string): Promise<Member | undefined> {
+    const [member] = await db.select().from(g5Member).where(eq(g5Member.mb_id, mb_id));
+    return member;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async createMember(insertMember: InsertMember): Promise<Member> {
+    const [result] = await db.insert(g5Member).values(insertMember);
+    
+    // Use insertId to fetch the created member
+    const [member] = await db.select().from(g5Member).where(eq(g5Member.idx, result.insertId));
+    return member;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

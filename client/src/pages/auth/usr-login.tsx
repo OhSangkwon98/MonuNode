@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Loader2, User, Lock } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
-import { findMember } from '@/lib/mock-data';
+import { apiLogin } from '@/lib/api';
 import LoginLayout from './login-layout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -36,75 +36,63 @@ export default function UsrLogin() {
   const onSubmit = async (data: LoginFormValues) => {
     setIsLoading(true);
     
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      const member = await apiLogin(data.mb_id, data.mb_password);
 
-    const member = findMember(data.mb_id);
-
-    if (!member) {
-      toast({
-        variant: "destructive",
-        title: "로그인 실패",
-        description: "존재하지 않는 아이디입니다.",
-      });
-      setIsLoading(false);
-      return;
-    }
-
-    if (member.mb_password !== data.mb_password) {
-      toast({
-        variant: "destructive",
-        title: "로그인 실패",
-        description: "비밀번호가 일치하지 않습니다.",
-      });
-      setIsLoading(false);
-      return;
-    }
-
-    // 1. Check if withdrawn first
-    if (member.mb_type === 'E') {
-      toast({
-        variant: "destructive",
-        title: "로그인 불가",
-        description: "탈퇴한 회원입니다. 로그인이 차단되었습니다.",
-      });
-      setIsLoading(false);
-      return;
-    }
-
-    // 2. Check permissions for User login (U or H)
-    if (member.mb_type !== 'U' && member.mb_type !== 'H') {
-      // Depending on requirements, Admins might be able to login here too, 
-      // but usually separate portals mean separate access or at least different redirects.
-      // For this mock, let's restrict to U and H for the user portal as implied by the prompt structure.
-      if (member.mb_type === 'A' || member.mb_type === 'J') {
-         toast({
+      // 1. Check if withdrawn first
+      if (member.mb_type === 'E') {
+        toast({
           variant: "destructive",
-          title: "관리자 계정",
-          description: "관리자 페이지(/adm/login)를 이용해주세요.",
+          title: "로그인 불가",
+          description: "탈퇴한 회원입니다. 로그인이 차단되었습니다.",
         });
         setIsLoading(false);
         return;
       }
+
+      // 2. Check permissions for User login (U or H)
+      if (member.mb_type !== 'U' && member.mb_type !== 'H') {
+        // Depending on requirements, Admins might be able to login here too, 
+        // but usually separate portals mean separate access or at least different redirects.
+        // For this mock, let's restrict to U and H for the user portal as implied by the prompt structure.
+        if (member.mb_type === 'A' || member.mb_type === 'J') {
+           toast({
+            variant: "destructive",
+            title: "관리자 계정",
+            description: "관리자 페이지(/adm/login)를 이용해주세요.",
+          });
+          setIsLoading(false);
+          return;
+        }
+        
+        // Fallback for any other type
+        toast({
+          variant: "destructive",
+          title: "접근 권한 없음",
+          description: "일반 회원 또는 협력 회원만 접근할 수 있습니다.",
+        });
+        setIsLoading(false);
+        return;
+      }
+
+      login(member);
+      toast({
+        title: "로그인 성공",
+        description: `${member.mb_name}님 환영합니다.`,
+      });
       
-      // Fallback for any other type
+      setLocation('/usr/dashboard');
+    } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "접근 권한 없음",
-        description: "일반 회원 또는 협력 회원만 접근할 수 있습니다.",
+        title: "로그인 실패",
+        description: error.message,
       });
+    } finally {
       setIsLoading(false);
-      return;
     }
-
-    login(member);
-    toast({
-      title: "로그인 성공",
-      description: `${member.mb_name}님 환영합니다.`,
-    });
-    
-    setLocation('/usr/dashboard');
   };
+
 
   return (
     <LoginLayout 

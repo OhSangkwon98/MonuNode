@@ -2,6 +2,7 @@ import React from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
+import { getRoleName } from '@/lib/api';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { 
   Home, 
@@ -27,6 +28,8 @@ export default function UsrDashboard() {
       </div>
     );
   }
+
+  const roleName = getRoleName(user.mb_type);
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -74,16 +77,19 @@ export default function UsrDashboard() {
                   {user.mb_name[0]}
                 </div>
                 <h3 className="font-bold text-lg">{user.mb_name}</h3>
-                <p className="text-sm text-muted-foreground mb-4">{user.mb_email}</p>
+                <p className="text-sm text-muted-foreground mb-4">ID: {user.mb_id}</p>
                 <div className="w-full space-y-2 text-sm">
                   <div className="flex justify-between py-2 border-b">
                     <span className="text-muted-foreground">회원유형</span>
-                    <span className="font-medium">{user.role_name}</span>
+                    <span className="font-medium">{roleName}</span>
                   </div>
                   <div className="flex justify-between py-2 border-b">
                     <span className="text-muted-foreground">가입일</span>
-                    <span className="font-medium">{user.mb_datetime.split(' ')[0]}</span>
+                    <span className="font-medium">
+                      {new Date(user.mb_datetime).toLocaleDateString()}
+                    </span>
                   </div>
+
                   <div className="flex justify-between py-2 border-b">
                     <span className="text-muted-foreground">레벨</span>
                     <span className="font-medium">{user.mb_level}</span>

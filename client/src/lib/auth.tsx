@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { Member } from './mock-data';
+import { Member } from '@shared/schema';
 
 interface AuthContextType {
   user: Member | null;

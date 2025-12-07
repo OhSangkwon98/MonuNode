@@ -2,6 +2,7 @@ import React from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
+import { getRoleName } from '@/lib/api';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { 
   LayoutDashboard, 
@@ -31,6 +32,8 @@ export default function AdmDashboard() {
     );
   }
 
+  const roleName = getRoleName(user.mb_type);
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Top Navigation */}
@@ -45,13 +48,14 @@ export default function AdmDashboard() {
         <div className="flex items-center gap-4">
           <div className="text-right hidden md:block">
             <div className="text-sm font-medium">{user.mb_name} ({user.mb_nick})</div>
-            <div className="text-xs text-muted-foreground">{user.role_name}</div>
+            <div className="text-xs text-muted-foreground">{roleName}</div>
           </div>
           <Button variant="outline" size="sm" onClick={logout} className="text-destructive hover:text-destructive">
             <LogOut className="w-4 h-4 mr-2" />
             로그아웃
           </Button>
         </div>
+
       </header>
 
       <div className="flex flex-1">
