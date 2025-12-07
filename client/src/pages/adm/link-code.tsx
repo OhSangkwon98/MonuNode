@@ -98,7 +98,7 @@ export default function AdmLinkCode() {
       code: isParent ? '0' : (selectedParent?.code || ''),
       codenm: '',
       codeval: '',
-      seq: (isParent ? parentCodes : childCodes).length,
+      seq: isParent ? 0 : (childCodes).length,
       used: 'Y'
     };
     
@@ -314,7 +314,6 @@ export default function AdmLinkCode() {
                         <tr>
                           <th className="text-left p-2 font-bold">코드명</th>
                           <th className="text-center p-2 font-bold">그룹</th>
-                          <th className="text-center p-2 font-bold">순번</th>
                           <th className="text-center p-2 font-bold">사용여부</th>
                           <th className="text-center p-2 font-bold">작업</th>
                         </tr>
@@ -322,7 +321,7 @@ export default function AdmLinkCode() {
                       <tbody>
                         {parentCodes.length === 0 ? (
                           <tr>
-                            <td colSpan={5} className="text-center p-4 text-muted-foreground">
+                            <td colSpan={4} className="text-center p-4 text-muted-foreground">
                               코드 분류가 없습니다.
                             </td>
                           </tr>
@@ -343,14 +342,6 @@ export default function AdmLinkCode() {
                                       type="number"
                                       value={editForm?.group || 0}
                                       onChange={(e) => setEditForm({ ...editForm, group: parseInt(e.target.value) })}
-                                      className="h-8"
-                                    />
-                                  </td>
-                                  <td className="p-2 text-center">
-                                    <Input
-                                      type="number"
-                                      value={editForm?.seq || 0}
-                                      onChange={(e) => setEditForm({ ...editForm, seq: parseInt(e.target.value) })}
                                       className="h-8"
                                     />
                                   </td>
@@ -378,7 +369,6 @@ export default function AdmLinkCode() {
                                     {code.codenm}
                                   </td>
                                   <td className="p-2 text-center">{code.group}</td>
-                                  <td className="p-2 text-center">{code.seq}</td>
                                   <td className="p-2 text-center">{code.used === 'Y' ? '사용' : '미사용'}</td>
                                   <td className="p-2 text-center space-x-1">
                                     <Button size="sm" variant="ghost" onClick={() => {
@@ -386,12 +376,6 @@ export default function AdmLinkCode() {
                                       setEditForm(code);
                                     }}>
                                       <Edit2 className="w-4 h-4" />
-                                    </Button>
-                                    <Button size="sm" variant="ghost" onClick={() => handleChangeSeq(index, 'up', true)}>
-                                      <ArrowUp className="w-4 h-4" />
-                                    </Button>
-                                    <Button size="sm" variant="ghost" onClick={() => handleChangeSeq(index, 'down', true)}>
-                                      <ArrowDown className="w-4 h-4" />
                                     </Button>
                                     <Button size="sm" variant="ghost" onClick={() => handleDeleteCode(index, true)}>
                                       <Trash2 className="w-4 h-4 text-destructive" />
