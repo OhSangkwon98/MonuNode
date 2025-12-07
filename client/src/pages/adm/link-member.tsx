@@ -58,6 +58,9 @@ export default function AdmLinkMember() {
   const [formData, setFormData] = useState<Partial<MemberData>>({});
   const [pageSize, setPageSize] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
+  const [searchId, setSearchId] = useState('');
+  const [searchName, setSearchName] = useState('');
+  const [searchPhone, setSearchPhone] = useState('');
 
   useEffect(() => {
     if (user && (user.mb_type === 'A' || user.mb_type === 'J')) {
@@ -237,18 +240,66 @@ export default function AdmLinkMember() {
         <main className="flex-1 p-6 overflow-auto">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>회원 관리</CardTitle>
+              <CardTitle>총 회원수: {members.length}명</CardTitle>
               <Button size="sm" onClick={handleAddClick}>
                 <Plus className="w-4 h-4 mr-2" />
                 추가
               </Button>
             </CardHeader>
             <CardContent>
+              <div className="mb-4 p-4 bg-slate-50 rounded-lg">
+                <div className="grid grid-cols-3 gap-4">
+                  <div>
+                    <label className="text-sm font-medium block mb-2">아이디</label>
+                    <Input
+                      placeholder="아이디 검색"
+                      value={searchId}
+                      onChange={(e) => {
+                        setSearchId(e.target.value);
+                        setCurrentPage(1);
+                      }}
+                      className="text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium block mb-2">이름</label>
+                    <Input
+                      placeholder="이름 검색"
+                      value={searchName}
+                      onChange={(e) => {
+                        setSearchName(e.target.value);
+                        setCurrentPage(1);
+                      }}
+                      className="text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium block mb-2">전화번호</label>
+                    <Input
+                      placeholder="전화번호 검색"
+                      value={searchPhone}
+                      onChange={(e) => {
+                        setSearchPhone(e.target.value);
+                        setCurrentPage(1);
+                      }}
+                      className="text-sm"
+                    />
+                  </div>
+                </div>
+              </div>
+
               {(() => {
+                const filteredMembers = members.filter(member => {
+                  const idMatch = member.mb_id.toLowerCase().includes(searchId.toLowerCase());
+                  const nameMatch = member.mb_name.toLowerCase().includes(searchName.toLowerCase());
+                  const phoneMatch = member.mb_hp.includes(searchPhone);
+                  return idMatch && nameMatch && phoneMatch;
+                });
+
                 const startIdx = (currentPage - 1) * pageSize;
                 const endIdx = startIdx + pageSize;
-                const paginatedMembers = members.slice(startIdx, endIdx);
-                const totalPages = Math.ceil(members.length / pageSize);
+                const paginatedMembers = filteredMembers.slice(startIdx, endIdx);
+                const totalPages = Math.ceil(filteredMembers.length / pageSize);
 
                 return (
                   <>
@@ -270,10 +321,10 @@ export default function AdmLinkMember() {
                           </tr>
                         </thead>
                         <tbody>
-                          {members.length === 0 ? (
+                          {filteredMembers.length === 0 ? (
                             <tr>
                               <td colSpan={11} className="text-center p-4 text-muted-foreground">
-                                회원이 없습니다.
+                                조회된 회원이 없습니다.
                               </td>
                             </tr>
                           ) : (
@@ -303,11 +354,8 @@ export default function AdmLinkMember() {
                       </table>
                     </div>
                     
-                    {members.length > 0 && (
+                    {filteredMembers.length > 0 && (
                       <div className="flex items-center justify-center mt-4 pt-4 border-t gap-2 flex-wrap">
-                        <div className="text-sm font-medium mr-4">
-                          페이지 {currentPage}/{totalPages}
-                        </div>
                         <Button
                           size="sm"
                           variant="outline"
