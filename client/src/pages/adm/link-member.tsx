@@ -126,7 +126,6 @@ export default function AdmLinkMember() {
       mb_country: 'L',
       mb_adv: '',
       mb_adv_etc: '',
-      mb_unid: '',
     });
     setShowModal(true);
   };

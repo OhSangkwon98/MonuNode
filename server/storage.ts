@@ -20,6 +20,31 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
+  // Helper method to generate next mb_unid
+  private async generateNextMbUnid(): Promise<string> {
+    try {
+      // Get the max mb_unid from database
+      const result = await db.select().from(g5Member).orderBy(sql`CAST(SUBSTRING(${g5Member.mb_unid}, 2) AS UNSIGNED) DESC`).limit(1);
+      
+      if (result.length === 0) {
+        // First member
+        return 'N000001';
+      }
+      
+      const lastMbUnid = result[0].mb_unid;
+      // Extract number from format like N000001
+      const numberPart = parseInt(lastMbUnid.substring(1), 10);
+      const nextNumber = numberPart + 1;
+      
+      // Format as N followed by 6 digits
+      return 'N' + String(nextNumber).padStart(6, '0');
+    } catch (error) {
+      console.error('Error generating mb_unid:', error);
+      // Fallback: return N000001
+      return 'N000001';
+    }
+  }
+
   // Member implementation
   async getMember(mb_id: string): Promise<Member | undefined> {
     const [member] = await db.select().from(g5Member).where(eq(g5Member.mb_id, mb_id));
@@ -31,7 +56,13 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createMember(insertMember: InsertMember): Promise<Member> {
-    const [result] = await db.insert(g5Member).values(insertMember);
+    // Auto-generate mb_unid if not provided
+    const mb_unid = await this.generateNextMbUnid();
+    
+    const [result] = await db.insert(g5Member).values({
+      ...insertMember,
+      mb_unid
+    });
     
     // Use insertId to fetch the created member
     const [member] = await db.select().from(g5Member).where(eq(g5Member.idx, result.insertId));

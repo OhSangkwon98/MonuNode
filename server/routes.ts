@@ -144,7 +144,6 @@ async function seedDatabase() {
           mb_country: 'L',
           mb_adv: '',
           mb_adv_etc: '',
-          mb_unid: '',
           mb_wrkcnt: 0
         });
       }
