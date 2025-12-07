@@ -7,6 +7,7 @@ import { sql } from "drizzle-orm";
 export interface IStorage {
   // Member methods
   getMember(id: string): Promise<Member | undefined>;
+  getAllMembers(): Promise<Member[]>;
   createMember(member: InsertMember): Promise<Member>;
   
   // Code methods
@@ -22,6 +23,10 @@ export class DatabaseStorage implements IStorage {
   async getMember(mb_id: string): Promise<Member | undefined> {
     const [member] = await db.select().from(g5Member).where(eq(g5Member.mb_id, mb_id));
     return member;
+  }
+
+  async getAllMembers(): Promise<Member[]> {
+    return await db.select().from(g5Member);
   }
 
   async createMember(insertMember: InsertMember): Promise<Member> {

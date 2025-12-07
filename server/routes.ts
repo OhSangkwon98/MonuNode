@@ -183,6 +183,17 @@ export async function registerRoutes(
     }
   });
 
+  // Member management APIs
+  app.get("/api/members", async (req, res) => {
+    try {
+      const members = await storage.getAllMembers();
+      res.json(members);
+    } catch (error) {
+      console.error("Get members error:", error);
+      res.status(500).json({ message: "회원을 불러오는 중 오류가 발생했습니다." });
+    }
+  });
+
   // Code management APIs
   app.get("/api/codes/parent", async (req, res) => {
     try {
