@@ -288,6 +288,7 @@ export default function AdmLinkCode() {
                       <thead className="border-b bg-slate-50">
                         <tr>
                           <th className="text-left p-2 font-bold">코드명</th>
+                          <th className="text-center p-2 font-bold">그룹</th>
                           <th className="text-center p-2 font-bold">순번</th>
                           <th className="text-center p-2 font-bold">사용여부</th>
                           <th className="text-center p-2 font-bold">작업</th>
@@ -296,7 +297,7 @@ export default function AdmLinkCode() {
                       <tbody>
                         {parentCodes.length === 0 ? (
                           <tr>
-                            <td colSpan={4} className="text-center p-4 text-muted-foreground">
+                            <td colSpan={5} className="text-center p-4 text-muted-foreground">
                               코드 분류가 없습니다.
                             </td>
                           </tr>
@@ -315,13 +316,21 @@ export default function AdmLinkCode() {
                                   <td className="p-2 text-center">
                                     <Input
                                       type="number"
+                                      value={editForm?.group || 0}
+                                      onChange={(e) => setEditForm({ ...editForm, group: parseInt(e.target.value) })}
+                                      className="h-8"
+                                    />
+                                  </td>
+                                  <td className="p-2 text-center">
+                                    <Input
+                                      type="number"
                                       value={editForm?.seq || 0}
                                       onChange={(e) => setEditForm({ ...editForm, seq: parseInt(e.target.value) })}
                                       className="h-8"
                                     />
                                   </td>
                                   <td className="p-2 text-center">
-                                    <select className="border rounded px-2 py-1 h-8">
+                                    <select className="border rounded px-2 py-1 h-8" value={editForm?.used || 'Y'} onChange={(e) => setEditForm({ ...editForm, used: e.target.value })}>
                                       <option value="Y">사용</option>
                                       <option value="N">미사용</option>
                                     </select>
@@ -343,6 +352,7 @@ export default function AdmLinkCode() {
                                   <td className="p-2 font-medium cursor-pointer hover:text-blue-600" onClick={() => loadChildCodes(code)}>
                                     {code.codenm}
                                   </td>
+                                  <td className="p-2 text-center">{code.group}</td>
                                   <td className="p-2 text-center">{code.seq}</td>
                                   <td className="p-2 text-center">{code.used === 'Y' ? '사용' : '미사용'}</td>
                                   <td className="p-2 text-center space-x-1">
