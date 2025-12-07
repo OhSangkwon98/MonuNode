@@ -183,6 +183,29 @@ export async function registerRoutes(
   });
 
   // Code management APIs
+  app.get("/api/codes/parent", async (req, res) => {
+    try {
+      // Get all codes where code='0'
+      const codes = await db.select().from(g5Code).where(sql`${g5Code.code} = '0'`);
+      res.json(codes);
+    } catch (error) {
+      console.error("Get parent codes error:", error);
+      res.status(500).json({ message: "코드를 불러오는 중 오류가 발생했습니다." });
+    }
+  });
+
+  app.get("/api/codes/group/:group/children", async (req, res) => {
+    try {
+      const group = parseInt(req.params.group);
+      // Get all codes where group matches and code != '0'
+      const codes = await db.select().from(g5Code).where(sql`${g5Code.group} = ${group} AND ${g5Code.code} != '0'`);
+      res.json(codes);
+    } catch (error) {
+      console.error("Get child codes error:", error);
+      res.status(500).json({ message: "코드를 불러오는 중 오류가 발생했습니다." });
+    }
+  });
+
   app.get("/api/codes/group/:group", async (req, res) => {
     try {
       const group = parseInt(req.params.group);

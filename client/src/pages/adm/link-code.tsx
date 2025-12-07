@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
@@ -9,11 +9,12 @@ import {
   LayoutDashboard,
   LogOut, 
   Code,
-  ArrowRight,
   Plus,
   Trash2,
   Edit2,
-  ChevronLeft
+  ChevronLeft,
+  ArrowUp,
+  ArrowDown
 } from 'lucide-react';
 
 interface CodeData {
@@ -26,22 +27,18 @@ interface CodeData {
   used: string;
 }
 
-const GROUPS = [
-  { id: 0, name: '성별' },
-  { id: 1, name: '국적' },
-];
-
 export default function AdmLinkCode() {
   const { user, logout } = useAuth();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   
   const [step, setStep] = useState(1);
-  const [selectedGroup, setSelectedGroup] = useState<number | null>(null);
-  const [codes, setCodes] = useState<CodeData[]>([]);
+  const [parentCodes, setParentCodes] = useState<CodeData[]>([]);
+  const [childCodes, setChildCodes] = useState<CodeData[]>([]);
+  const [selectedParent, setSelectedParent] = useState<CodeData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [editingIdx, setEditingIdx] = useState<number | null>(null);
-  const [editForm, setEditForm] = useState<CodeData | null>(null);
+  const [editForm, setEditForm] = useState<Partial<CodeData> | null>(null);
 
   if (!user || (user.mb_type !== 'A' && user.mb_type !== 'J')) {
     return (
@@ -54,14 +51,37 @@ export default function AdmLinkCode() {
     );
   }
 
-  const loadCodes = async (groupId: number) => {
+  useEffect(() => {
+    loadParentCodes();
+  }, []);
+
+  const loadParentCodes = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch(`/api/codes/group/${groupId}`);
+      const res = await fetch('/api/codes/parent');
       if (res.ok) {
         const data = await res.json();
-        setCodes(data.sort((a: CodeData, b: CodeData) => a.seq - b.seq));
-        setSelectedGroup(groupId);
+        setParentCodes(data.sort((a: CodeData, b: CodeData) => a.seq - b.seq));
+      }
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "오류",
+        description: "코드를 불러오는 중 오류가 발생했습니다."
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const loadChildCodes = async (parent: CodeData) => {
+    setIsLoading(true);
+    try {
+      const res = await fetch(`/api/codes/group/${parent.group}/children`);
+      if (res.ok) {
+        const data = await res.json();
+        setChildCodes(data.sort((a: CodeData, b: CodeData) => a.seq - b.seq));
+        setSelectedParent(parent);
         setStep(2);
       }
     } catch (error) {
@@ -75,37 +95,58 @@ export default function AdmLinkCode() {
     }
   };
 
-  const handleAddCode = () => {
-    if (!selectedGroup) return;
-    const newCode: CodeData = {
-      group: selectedGroup,
-      code: '',
+  const handleAddCode = (isParent: boolean) => {
+    const newCode: Partial<CodeData> = {
+      group: isParent ? 0 : selectedParent?.group || 0,
+      code: isParent ? '0' : (selectedParent?.code || ''),
       codenm: '',
       codeval: '',
-      seq: codes.length,
+      seq: (isParent ? parentCodes : childCodes).length,
       used: 'Y'
     };
-    setCodes([...codes, newCode]);
-    setEditingIdx(codes.length);
+    
+    if (isParent) {
+      setParentCodes([...parentCodes, newCode as CodeData]);
+      setEditingIdx(parentCodes.length);
+    } else {
+      setChildCodes([...childCodes, newCode as CodeData]);
+      setEditingIdx(childCodes.length);
+    }
     setEditForm(newCode);
   };
 
-  const handleSaveCode = async (index: number) => {
-    if (!editForm) return;
+  const handleSaveCode = async (index: number, isParent: boolean) => {
+    if (!editForm?.codenm) {
+      toast({
+        variant: "destructive",
+        title: "오류",
+        description: "코드명을 입력해주세요."
+      });
+      return;
+    }
+
     try {
       setIsLoading(true);
       const method = editForm.idx ? 'PATCH' : 'POST';
       const endpoint = editForm.idx ? `/api/codes/${editForm.idx}` : '/api/codes';
+      
       const res = await fetch(endpoint, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editForm)
       });
+
       if (res.ok) {
         const savedCode = await res.json();
-        const updatedCodes = [...codes];
-        updatedCodes[index] = savedCode;
-        setCodes(updatedCodes);
+        if (isParent) {
+          const updated = [...parentCodes];
+          updated[index] = savedCode;
+          setParentCodes(updated);
+        } else {
+          const updated = [...childCodes];
+          updated[index] = savedCode;
+          setChildCodes(updated);
+        }
         setEditingIdx(null);
         setEditForm(null);
         toast({
@@ -124,17 +165,26 @@ export default function AdmLinkCode() {
     }
   };
 
-  const handleDeleteCode = async (index: number) => {
-    const code = codes[index];
+  const handleDeleteCode = async (index: number, isParent: boolean) => {
+    const code = isParent ? parentCodes[index] : childCodes[index];
     if (!code.idx) {
-      setCodes(codes.filter((_, i) => i !== index));
+      if (isParent) {
+        setParentCodes(parentCodes.filter((_, i) => i !== index));
+      } else {
+        setChildCodes(childCodes.filter((_, i) => i !== index));
+      }
       return;
     }
+
     try {
       setIsLoading(true);
       const res = await fetch(`/api/codes/${code.idx}`, { method: 'DELETE' });
       if (res.ok) {
-        setCodes(codes.filter((_, i) => i !== index));
+        if (isParent) {
+          setParentCodes(parentCodes.filter((_, i) => i !== index));
+        } else {
+          setChildCodes(childCodes.filter((_, i) => i !== index));
+        }
         toast({
           title: "성공",
           description: "코드가 삭제되었습니다."
@@ -148,6 +198,40 @@ export default function AdmLinkCode() {
       });
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleChangeSeq = async (index: number, direction: 'up' | 'down', isParent: boolean) => {
+    const codes = isParent ? parentCodes : childCodes;
+    if ((direction === 'up' && index === 0) || (direction === 'down' && index === codes.length - 1)) {
+      return;
+    }
+
+    const newIndex = direction === 'up' ? index - 1 : index + 1;
+    const updated = [...codes];
+    [updated[index].seq, updated[newIndex].seq] = [updated[newIndex].seq, updated[index].seq];
+    [updated[index], updated[newIndex]] = [updated[newIndex], updated[index]];
+
+    if (isParent) {
+      setParentCodes(updated);
+    } else {
+      setChildCodes(updated);
+    }
+
+    // Save seq to backend
+    try {
+      await fetch(`/api/codes/${updated[index].idx}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ seq: updated[index].seq })
+      });
+      await fetch(`/api/codes/${updated[newIndex].idx}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ seq: updated[newIndex].seq })
+      });
+    } catch (error) {
+      console.error('Failed to update seq');
     }
   };
 
@@ -188,106 +272,214 @@ export default function AdmLinkCode() {
         <main className="flex-1 p-6 overflow-auto">
           {step === 1 ? (
             <div>
-              <h2 className="text-2xl font-bold mb-6">코드 관리</h2>
-              <div className="grid gap-4 md:grid-cols-2 max-w-2xl">
-                {GROUPS.map((group) => (
-                  <Card key={group.id} className="cursor-pointer hover:shadow-md transition-shadow" 
-                    onClick={() => loadCodes(group.id)}>
-                    <CardContent className="pt-6">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <h3 className="font-bold text-lg">{group.name}</h3>
-                          <p className="text-sm text-muted-foreground">코드 관리</p>
-                        </div>
-                        <ArrowRight className="w-5 h-5 text-muted-foreground" />
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+              <h2 className="text-2xl font-bold mb-6">코드 관리 - 1단계</h2>
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                  <CardTitle>코드 분류</CardTitle>
+                  <Button size="sm" onClick={() => handleAddCode(true)}>
+                    <Plus className="w-4 h-4 mr-2" />
+                    추가
+                  </Button>
+                </CardHeader>
+                <CardContent>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead className="border-b bg-slate-50">
+                        <tr>
+                          <th className="text-left p-2 font-bold">코드명</th>
+                          <th className="text-center p-2 font-bold">순번</th>
+                          <th className="text-center p-2 font-bold">사용여부</th>
+                          <th className="text-center p-2 font-bold">작업</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {parentCodes.length === 0 ? (
+                          <tr>
+                            <td colSpan={4} className="text-center p-4 text-muted-foreground">
+                              코드 분류가 없습니다.
+                            </td>
+                          </tr>
+                        ) : (
+                          parentCodes.map((code, index) => (
+                            <tr key={index} className="border-b hover:bg-slate-50">
+                              {editingIdx === index ? (
+                                <>
+                                  <td className="p-2">
+                                    <Input
+                                      value={editForm?.codenm || ''}
+                                      onChange={(e) => setEditForm({ ...editForm, codenm: e.target.value })}
+                                      className="h-8"
+                                    />
+                                  </td>
+                                  <td className="p-2 text-center">
+                                    <Input
+                                      type="number"
+                                      value={editForm?.seq || 0}
+                                      onChange={(e) => setEditForm({ ...editForm, seq: parseInt(e.target.value) })}
+                                      className="h-8"
+                                    />
+                                  </td>
+                                  <td className="p-2 text-center">
+                                    <select className="border rounded px-2 py-1 h-8">
+                                      <option value="Y">사용</option>
+                                      <option value="N">미사용</option>
+                                    </select>
+                                  </td>
+                                  <td className="p-2 text-center space-x-1">
+                                    <Button size="sm" variant="default" onClick={() => handleSaveCode(index, true)} disabled={isLoading}>
+                                      저장
+                                    </Button>
+                                    <Button size="sm" variant="outline" onClick={() => {
+                                      setEditingIdx(null);
+                                      setEditForm(null);
+                                    }}>
+                                      취소
+                                    </Button>
+                                  </td>
+                                </>
+                              ) : (
+                                <>
+                                  <td className="p-2 font-medium cursor-pointer hover:text-blue-600" onClick={() => loadChildCodes(code)}>
+                                    {code.codenm}
+                                  </td>
+                                  <td className="p-2 text-center">{code.seq}</td>
+                                  <td className="p-2 text-center">{code.used === 'Y' ? '사용' : '미사용'}</td>
+                                  <td className="p-2 text-center space-x-1">
+                                    <Button size="sm" variant="ghost" onClick={() => {
+                                      setEditingIdx(index);
+                                      setEditForm(code);
+                                    }}>
+                                      <Edit2 className="w-4 h-4" />
+                                    </Button>
+                                    <Button size="sm" variant="ghost" onClick={() => handleChangeSeq(index, 'up', true)}>
+                                      <ArrowUp className="w-4 h-4" />
+                                    </Button>
+                                    <Button size="sm" variant="ghost" onClick={() => handleChangeSeq(index, 'down', true)}>
+                                      <ArrowDown className="w-4 h-4" />
+                                    </Button>
+                                    <Button size="sm" variant="ghost" onClick={() => handleDeleteCode(index, true)}>
+                                      <Trash2 className="w-4 h-4 text-destructive" />
+                                    </Button>
+                                  </td>
+                                </>
+                              )}
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           ) : (
             <div>
               <div className="flex items-center gap-4 mb-6">
                 <Button variant="ghost" size="sm" onClick={() => {
                   setStep(1);
-                  setSelectedGroup(null);
+                  setSelectedParent(null);
                   setEditingIdx(null);
                   setEditForm(null);
                 }}>
                   <ChevronLeft className="w-4 h-4" />
                   돌아가기
                 </Button>
-                <h2 className="text-2xl font-bold">
-                  {GROUPS.find(g => g.id === selectedGroup)?.name} 코드 관리
-                </h2>
+                <h2 className="text-2xl font-bold">코드 관리 - 2단계: {selectedParent?.codenm}</h2>
               </div>
 
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle>코드 목록</CardTitle>
-                  <Button size="sm" onClick={handleAddCode}>
+                  <Button size="sm" onClick={() => handleAddCode(false)}>
                     <Plus className="w-4 h-4 mr-2" />
                     추가
                   </Button>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-3">
-                    {codes.length === 0 ? (
-                      <p className="text-muted-foreground text-center py-8">코드가 없습니다.</p>
-                    ) : (
-                      codes.map((code, index) => (
-                        <div key={index} className="flex items-center gap-2 p-3 border rounded-lg bg-white hover:bg-slate-50">
-                          {editingIdx === index ? (
-                            <>
-                              <Input
-                                placeholder="코드"
-                                value={editForm?.code || ''}
-                                onChange={(e) => setEditForm(editForm ? { ...editForm, code: e.target.value } : null)}
-                                className="flex-1 h-8"
-                              />
-                              <Input
-                                placeholder="코드명"
-                                value={editForm?.codenm || ''}
-                                onChange={(e) => setEditForm(editForm ? { ...editForm, codenm: e.target.value } : null)}
-                                className="flex-1 h-8"
-                              />
-                              <Input
-                                placeholder="값"
-                                value={editForm?.codeval || ''}
-                                onChange={(e) => setEditForm(editForm ? { ...editForm, codeval: e.target.value } : null)}
-                                className="flex-1 h-8"
-                              />
-                              <Button size="sm" variant="default" onClick={() => handleSaveCode(index)} disabled={isLoading}>
-                                저장
-                              </Button>
-                              <Button size="sm" variant="outline" onClick={() => {
-                                setEditingIdx(null);
-                                setEditForm(null);
-                              }}>
-                                취소
-                              </Button>
-                            </>
-                          ) : (
-                            <>
-                              <div className="flex-1">
-                                <div className="font-medium">{code.codenm}</div>
-                                <div className="text-sm text-muted-foreground">{code.codeval}</div>
-                              </div>
-                              <Button size="sm" variant="ghost" onClick={() => {
-                                setEditingIdx(index);
-                                setEditForm(code);
-                              }}>
-                                <Edit2 className="w-4 h-4" />
-                              </Button>
-                              <Button size="sm" variant="ghost" onClick={() => handleDeleteCode(index)}>
-                                <Trash2 className="w-4 h-4 text-destructive" />
-                              </Button>
-                            </>
-                          )}
-                        </div>
-                      ))
-                    )}
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead className="border-b bg-slate-50">
+                        <tr>
+                          <th className="text-left p-2 font-bold">코드명</th>
+                          <th className="text-center p-2 font-bold">순번</th>
+                          <th className="text-center p-2 font-bold">사용여부</th>
+                          <th className="text-center p-2 font-bold">작업</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {childCodes.length === 0 ? (
+                          <tr>
+                            <td colSpan={4} className="text-center p-4 text-muted-foreground">
+                              코드가 없습니다.
+                            </td>
+                          </tr>
+                        ) : (
+                          childCodes.map((code, index) => (
+                            <tr key={index} className="border-b hover:bg-slate-50">
+                              {editingIdx === index ? (
+                                <>
+                                  <td className="p-2">
+                                    <Input
+                                      value={editForm?.codenm || ''}
+                                      onChange={(e) => setEditForm({ ...editForm, codenm: e.target.value })}
+                                      className="h-8"
+                                    />
+                                  </td>
+                                  <td className="p-2 text-center">
+                                    <Input
+                                      type="number"
+                                      value={editForm?.seq || 0}
+                                      onChange={(e) => setEditForm({ ...editForm, seq: parseInt(e.target.value) })}
+                                      className="h-8"
+                                    />
+                                  </td>
+                                  <td className="p-2 text-center">
+                                    <select className="border rounded px-2 py-1 h-8">
+                                      <option value="Y">사용</option>
+                                      <option value="N">미사용</option>
+                                    </select>
+                                  </td>
+                                  <td className="p-2 text-center space-x-1">
+                                    <Button size="sm" variant="default" onClick={() => handleSaveCode(index, false)} disabled={isLoading}>
+                                      저장
+                                    </Button>
+                                    <Button size="sm" variant="outline" onClick={() => {
+                                      setEditingIdx(null);
+                                      setEditForm(null);
+                                    }}>
+                                      취소
+                                    </Button>
+                                  </td>
+                                </>
+                              ) : (
+                                <>
+                                  <td className="p-2 font-medium">{code.codenm}</td>
+                                  <td className="p-2 text-center">{code.seq}</td>
+                                  <td className="p-2 text-center">{code.used === 'Y' ? '사용' : '미사용'}</td>
+                                  <td className="p-2 text-center space-x-1">
+                                    <Button size="sm" variant="ghost" onClick={() => {
+                                      setEditingIdx(index);
+                                      setEditForm(code);
+                                    }}>
+                                      <Edit2 className="w-4 h-4" />
+                                    </Button>
+                                    <Button size="sm" variant="ghost" onClick={() => handleChangeSeq(index, 'up', false)}>
+                                      <ArrowUp className="w-4 h-4" />
+                                    </Button>
+                                    <Button size="sm" variant="ghost" onClick={() => handleChangeSeq(index, 'down', false)}>
+                                      <ArrowDown className="w-4 h-4" />
+                                    </Button>
+                                    <Button size="sm" variant="ghost" onClick={() => handleDeleteCode(index, false)}>
+                                      <Trash2 className="w-4 h-4 text-destructive" />
+                                    </Button>
+                                  </td>
+                                </>
+                              )}
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
                   </div>
                 </CardContent>
               </Card>
