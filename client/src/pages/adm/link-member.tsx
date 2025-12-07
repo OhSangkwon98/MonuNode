@@ -304,28 +304,88 @@ export default function AdmLinkMember() {
                     </div>
                     
                     {members.length > 0 && (
-                      <div className="flex items-center justify-between mt-4 pt-4 border-t">
-                        <div className="text-sm text-muted-foreground">
-                          전체 {members.length}명 · 페이지 {currentPage}/{totalPages}
+                      <div className="flex items-center justify-center mt-4 pt-4 border-t gap-2 flex-wrap">
+                        <div className="text-sm font-medium mr-4">
+                          페이지 {currentPage}/{totalPages}
                         </div>
-                        <div className="flex gap-2">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                            disabled={currentPage === 1}
-                          >
-                            이전
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                            disabled={currentPage === totalPages}
-                          >
-                            다음
-                          </Button>
-                        </div>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setCurrentPage(1)}
+                          disabled={currentPage === 1}
+                        >
+                          처음
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                          disabled={currentPage === 1}
+                        >
+                          이전
+                        </Button>
+                        
+                        {(() => {
+                          const pageNumbers = [];
+                          const maxVisiblePages = 10;
+                          let startPage = Math.max(1, currentPage - 4);
+                          let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+                          
+                          if (endPage - startPage < maxVisiblePages - 1) {
+                            startPage = Math.max(1, endPage - maxVisiblePages + 1);
+                          }
+                          
+                          if (startPage > 1) {
+                            pageNumbers.push(1);
+                            if (startPage > 2) {
+                              pageNumbers.push('...');
+                            }
+                          }
+                          
+                          for (let i = startPage; i <= endPage; i++) {
+                            pageNumbers.push(i);
+                          }
+                          
+                          if (endPage < totalPages) {
+                            if (endPage < totalPages - 1) {
+                              pageNumbers.push('...');
+                            }
+                            pageNumbers.push(totalPages);
+                          }
+                          
+                          return pageNumbers.map((num, idx) => 
+                            num === '...' ? (
+                              <span key={idx} className="text-sm text-muted-foreground">...</span>
+                            ) : (
+                              <Button
+                                key={idx}
+                                size="sm"
+                                variant={currentPage === num ? "default" : "outline"}
+                                onClick={() => setCurrentPage(num as number)}
+                                className="min-w-10"
+                              >
+                                {num}
+                              </Button>
+                            )
+                          );
+                        })()}
+                        
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                          disabled={currentPage === totalPages}
+                        >
+                          다음
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setCurrentPage(totalPages)}
+                          disabled={currentPage === totalPages}
+                        >
+                          마지막
+                        </Button>
                       </div>
                     )}
                   </>
