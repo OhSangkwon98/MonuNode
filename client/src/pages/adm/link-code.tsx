@@ -14,7 +14,10 @@ import {
   Edit2,
   ChevronLeft,
   ArrowUp,
-  ArrowDown
+  ArrowDown,
+  Users,
+  Activity,
+  Settings
 } from 'lucide-react';
 
 interface CodeData {
@@ -262,9 +265,21 @@ export default function AdmLinkCode() {
               <LayoutDashboard className="mr-2 h-4 w-4" />
               대시보드
             </Button>
+            <Button variant="ghost" className="w-full justify-start">
+              <Users className="mr-2 h-4 w-4" />
+              회원 관리
+            </Button>
             <Button variant="secondary" className="w-full justify-start">
               <Code className="mr-2 h-4 w-4" />
               코드 관리
+            </Button>
+            <Button variant="ghost" className="w-full justify-start">
+              <Activity className="mr-2 h-4 w-4" />
+              로그 기록
+            </Button>
+            <Button variant="ghost" className="w-full justify-start">
+              <Settings className="mr-2 h-4 w-4" />
+              시스템 설정
             </Button>
           </nav>
         </aside>
