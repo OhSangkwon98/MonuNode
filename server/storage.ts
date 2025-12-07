@@ -9,6 +9,7 @@ export interface IStorage {
   getMember(id: string): Promise<Member | undefined>;
   getAllMembers(): Promise<Member[]>;
   createMember(member: InsertMember): Promise<Member>;
+  updateMember(idx: number, member: Partial<Member>): Promise<Member | undefined>;
   
   // Code methods
   getCodesByGroup(group: number): Promise<Code[]>;
@@ -34,6 +35,12 @@ export class DatabaseStorage implements IStorage {
     
     // Use insertId to fetch the created member
     const [member] = await db.select().from(g5Member).where(eq(g5Member.idx, result.insertId));
+    return member;
+  }
+
+  async updateMember(idx: number, updates: Partial<Member>): Promise<Member | undefined> {
+    await db.update(g5Member).set(updates).where(eq(g5Member.idx, idx));
+    const [member] = await db.select().from(g5Member).where(eq(g5Member.idx, idx));
     return member;
   }
 

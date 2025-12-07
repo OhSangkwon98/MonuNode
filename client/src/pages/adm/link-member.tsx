@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { 
@@ -10,7 +11,10 @@ import {
   Code,
   Users,
   Activity,
-  Settings
+  Settings,
+  Plus,
+  Edit2,
+  X
 } from 'lucide-react';
 
 interface MemberData {
@@ -27,6 +31,19 @@ interface MemberData {
   mb_appr: string;
   mb_level: string | number;
   mb_wrkcnt: number;
+  mb_password?: string;
+  mb_nick?: string;
+  mb_sex?: string;
+  mb_zip?: string;
+  mb_sigungu?: string;
+  mb_leave?: string;
+  mb_type?: string;
+  mb_comid?: string;
+  mb_bank?: string;
+  mb_country?: string;
+  mb_adv?: string;
+  mb_adv_etc?: string;
+  mb_unid?: string;
 }
 
 export default function AdmLinkMember() {
@@ -36,6 +53,9 @@ export default function AdmLinkMember() {
   
   const [members, setMembers] = useState<MemberData[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [editingIdx, setEditingIdx] = useState<number | null>(null);
+  const [formData, setFormData] = useState<Partial<MemberData>>({});
 
   useEffect(() => {
     if (user && (user.mb_type === 'A' || user.mb_type === 'J')) {
@@ -56,6 +76,83 @@ export default function AdmLinkMember() {
         variant: "destructive",
         title: "오류",
         description: "회원을 불러오는 중 오류가 발생했습니다."
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleAddClick = () => {
+    setEditingIdx(null);
+    setFormData({
+      mb_id: '',
+      mb_name: '',
+      mb_personid: '',
+      mb_hp: '',
+      mb_addr1: '',
+      mb_addr2: '',
+      mb_bankno: '',
+      mb_bankuser: '',
+      mb_appr: 'Y',
+      mb_level: '1.00',
+      mb_wrkcnt: 0,
+      mb_password: 'password123',
+      mb_nick: '',
+      mb_sex: 'M',
+      mb_zip: '',
+      mb_sigungu: '',
+      mb_leave: '',
+      mb_type: 'U',
+      mb_comid: '',
+      mb_bank: '',
+      mb_country: 'L',
+      mb_adv: '',
+      mb_adv_etc: '',
+      mb_unid: '',
+    });
+    setShowModal(true);
+  };
+
+  const handleEditClick = (member: MemberData) => {
+    setEditingIdx(member.idx || null);
+    setFormData(member);
+    setShowModal(true);
+  };
+
+  const handleSave = async () => {
+    if (!formData.mb_id || !formData.mb_name) {
+      toast({
+        variant: "destructive",
+        title: "오류",
+        description: "아이디와 이름은 필수입니다."
+      });
+      return;
+    }
+
+    try {
+      setIsLoading(true);
+      const method = editingIdx ? 'PATCH' : 'POST';
+      const endpoint = editingIdx ? `/api/members/${editingIdx}` : '/api/members';
+      
+      const res = await fetch(endpoint, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+
+      if (res.ok) {
+        toast({
+          title: "성공",
+          description: editingIdx ? "회원이 수정되었습니다." : "회원이 생성되었습니다."
+        });
+        setShowModal(false);
+        loadMembers();
+      }
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "오류",
+        description: "회원 저장 중 오류가 발생했습니다."
       });
     } finally {
       setIsLoading(false);
@@ -123,8 +220,12 @@ export default function AdmLinkMember() {
 
         <main className="flex-1 p-6 overflow-auto">
           <Card>
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>회원 관리</CardTitle>
+              <Button size="sm" onClick={handleAddClick}>
+                <Plus className="w-4 h-4 mr-2" />
+                추가
+              </Button>
             </CardHeader>
             <CardContent>
               <div className="overflow-x-auto">
@@ -141,12 +242,13 @@ export default function AdmLinkMember() {
                       <th className="text-center p-2 font-bold">상태</th>
                       <th className="text-center p-2 font-bold">등급</th>
                       <th className="text-center p-2 font-bold">출역횟수</th>
+                      <th className="text-center p-2 font-bold">작업</th>
                     </tr>
                   </thead>
                   <tbody>
                     {members.length === 0 ? (
                       <tr>
-                        <td colSpan={10} className="text-center p-4 text-muted-foreground">
+                        <td colSpan={11} className="text-center p-4 text-muted-foreground">
                           회원이 없습니다.
                         </td>
                       </tr>
@@ -165,6 +267,11 @@ export default function AdmLinkMember() {
                           </td>
                           <td className="p-2 text-center">{member.mb_level}</td>
                           <td className="p-2 text-center">{member.mb_wrkcnt}</td>
+                          <td className="p-2 text-center">
+                            <Button size="sm" variant="ghost" onClick={() => handleEditClick(member)}>
+                              <Edit2 className="w-4 h-4" />
+                            </Button>
+                          </td>
                         </tr>
                       ))
                     )}
@@ -173,6 +280,144 @@ export default function AdmLinkMember() {
               </div>
             </CardContent>
           </Card>
+
+          {showModal && (
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+              <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+                <CardHeader className="flex flex-row items-center justify-between sticky top-0 bg-white border-b">
+                  <CardTitle>{editingIdx ? '회원 수정' : '회원 추가'}</CardTitle>
+                  <Button variant="ghost" size="sm" onClick={() => setShowModal(false)}>
+                    <X className="w-4 h-4" />
+                  </Button>
+                </CardHeader>
+                <CardContent className="p-6 space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm font-medium">아이디</label>
+                      <Input
+                        value={formData.mb_id || ''}
+                        onChange={(e) => setFormData({ ...formData, mb_id: e.target.value })}
+                        disabled={!!editingIdx}
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">비밀번호</label>
+                      <Input
+                        type="password"
+                        value={formData.mb_password || ''}
+                        onChange={(e) => setFormData({ ...formData, mb_password: e.target.value })}
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">이름</label>
+                      <Input
+                        value={formData.mb_name || ''}
+                        onChange={(e) => setFormData({ ...formData, mb_name: e.target.value })}
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">닉네임</label>
+                      <Input
+                        value={formData.mb_nick || ''}
+                        onChange={(e) => setFormData({ ...formData, mb_nick: e.target.value })}
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">주민번호</label>
+                      <Input
+                        value={formData.mb_personid || ''}
+                        onChange={(e) => setFormData({ ...formData, mb_personid: e.target.value })}
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">휴대폰</label>
+                      <Input
+                        value={formData.mb_hp || ''}
+                        onChange={(e) => setFormData({ ...formData, mb_hp: e.target.value })}
+                        className="mt-1"
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <label className="text-sm font-medium">주소</label>
+                      <Input
+                        value={formData.mb_addr1 || ''}
+                        onChange={(e) => setFormData({ ...formData, mb_addr1: e.target.value })}
+                        placeholder="주소"
+                        className="mt-1"
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <label className="text-sm font-medium">상세주소</label>
+                      <Input
+                        value={formData.mb_addr2 || ''}
+                        onChange={(e) => setFormData({ ...formData, mb_addr2: e.target.value })}
+                        placeholder="상세주소"
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">은행번호</label>
+                      <Input
+                        value={formData.mb_bankno || ''}
+                        onChange={(e) => setFormData({ ...formData, mb_bankno: e.target.value })}
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">계좌명의자</label>
+                      <Input
+                        value={formData.mb_bankuser || ''}
+                        onChange={(e) => setFormData({ ...formData, mb_bankuser: e.target.value })}
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">상태</label>
+                      <select
+                        value={formData.mb_appr || 'Y'}
+                        onChange={(e) => setFormData({ ...formData, mb_appr: e.target.value })}
+                        className="border rounded px-2 py-2 w-full text-sm mt-1"
+                      >
+                        <option value="N">승인대기</option>
+                        <option value="Y">승인</option>
+                        <option value="S">중지</option>
+                        <option value="E">탈퇴</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">등급</label>
+                      <Input
+                        type="number"
+                        step="0.01"
+                        value={formData.mb_level || '1.00'}
+                        onChange={(e) => setFormData({ ...formData, mb_level: e.target.value })}
+                        className="mt-1"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">출역횟수</label>
+                      <Input
+                        type="number"
+                        value={formData.mb_wrkcnt || 0}
+                        onChange={(e) => setFormData({ ...formData, mb_wrkcnt: parseInt(e.target.value) })}
+                        className="mt-1"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end gap-2 pt-4 border-t">
+                    <Button variant="outline" onClick={() => setShowModal(false)}>취소</Button>
+                    <Button onClick={handleSave} disabled={isLoading}>저장</Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
         </main>
       </div>
     </div>

@@ -197,6 +197,30 @@ export async function registerRoutes(
     }
   });
 
+  app.post("/api/members", async (req, res) => {
+    try {
+      const member = await storage.createMember(req.body);
+      res.status(201).json(member);
+    } catch (error) {
+      console.error("Create member error:", error);
+      res.status(500).json({ message: "회원을 생성하는 중 오류가 발생했습니다." });
+    }
+  });
+
+  app.patch("/api/members/:idx", async (req, res) => {
+    try {
+      const idx = parseInt(req.params.idx);
+      const updated = await storage.updateMember(idx, req.body);
+      if (!updated) {
+        return res.status(404).json({ message: "회원을 찾을 수 없습니다." });
+      }
+      res.json(updated);
+    } catch (error) {
+      console.error("Update member error:", error);
+      res.status(500).json({ message: "회원을 수정하는 중 오류가 발생했습니다." });
+    }
+  });
+
   // Code management APIs
   app.get("/api/codes/parent", async (req, res) => {
     try {
