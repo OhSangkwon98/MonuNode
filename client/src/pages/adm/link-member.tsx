@@ -5,6 +5,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { 
   LayoutDashboard,
   LogOut, 
@@ -13,8 +16,6 @@ import {
   Activity,
   Settings,
   Plus,
-  Edit2,
-  X,
   Briefcase,
   Building2
 } from 'lucide-react';
@@ -55,18 +56,20 @@ export default function AdmLinkMember() {
   
   const [members, setMembers] = useState<MemberData[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [showModal, setShowModal] = useState(false);
-  const [editingIdx, setEditingIdx] = useState<number | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<'add' | 'edit' | 'view'>('add');
   const [formData, setFormData] = useState<Partial<MemberData>>({});
   const [pageSize, setPageSize] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchType, setSearchType] = useState('mb_name');
   const [searchValue, setSearchValue] = useState('');
+  const [bankOptions, setBankOptions] = useState<Array<{code: string; codenm: string}>>([]);
 
   useEffect(() => {
     if (user && (user.mb_type === 'A' || user.mb_type === 'J' || user.mb_type === 'H')) {
       loadPageSize();
       loadMembers();
+      loadBankOptions();
     }
   }, []);
 
@@ -79,6 +82,19 @@ export default function AdmLinkMember() {
       }
     } catch (error) {
       console.error("Failed to load page size", error);
+    }
+  };
+
+  const loadBankOptions = async () => {
+    try {
+      const res = await fetch('/api/codes/group/6');
+      if (res.ok) {
+        const data = await res.json();
+        const filtered = data.filter((item: any) => item.seq > 0);
+        setBankOptions(filtered);
+      }
+    } catch (error) {
+      console.error("Failed to load bank options", error);
     }
   };
 
@@ -103,7 +119,6 @@ export default function AdmLinkMember() {
   };
 
   const handleAddClick = () => {
-    setEditingIdx(null);
     setFormData({
       mb_id: '',
       mb_name: '',
@@ -129,13 +144,18 @@ export default function AdmLinkMember() {
       mb_adv: '',
       mb_adv_etc: '',
     });
-    setShowModal(true);
+    setModalMode('add');
+    setModalOpen(true);
   };
 
-  const handleEditClick = (member: MemberData) => {
-    setEditingIdx(member.idx || null);
+  const handleViewClick = (member: MemberData) => {
     setFormData(member);
-    setShowModal(true);
+    setModalMode('view');
+    setModalOpen(true);
+  };
+
+  const handleEditClick = () => {
+    setModalMode('edit');
   };
 
   const handleSave = async () => {
@@ -150,8 +170,8 @@ export default function AdmLinkMember() {
 
     try {
       setIsLoading(true);
-      const method = editingIdx ? 'PATCH' : 'POST';
-      const endpoint = editingIdx ? `/api/members/${editingIdx}` : '/api/members';
+      const method = formData.idx ? 'PATCH' : 'POST';
+      const endpoint = formData.idx ? `/api/members/${formData.idx}` : '/api/members';
       
       const res = await fetch(endpoint, {
         method,
@@ -162,9 +182,9 @@ export default function AdmLinkMember() {
       if (res.ok) {
         toast({
           title: "성공",
-          description: editingIdx ? "회원이 수정되었습니다." : "회원이 생성되었습니다."
+          description: formData.idx ? "회원이 수정되었습니다." : "회원이 생성되었습니다."
         });
-        setShowModal(false);
+        setModalOpen(false);
         loadMembers();
       }
     } catch (error) {
@@ -178,6 +198,11 @@ export default function AdmLinkMember() {
     }
   };
 
+  const getBankName = (code: string) => {
+    const bank = bankOptions.find(b => b.code === code);
+    return bank ? bank.codenm : code;
+  };
+
   if (!user || (user.mb_type !== 'A' && user.mb_type !== 'J' && user.mb_type !== 'H')) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -188,6 +213,26 @@ export default function AdmLinkMember() {
       </div>
     );
   }
+
+  const filteredMembers = members.filter(member => {
+    if (!searchValue) return true;
+    
+    switch(searchType) {
+      case 'mb_id':
+        return member.mb_id.toLowerCase().includes(searchValue.toLowerCase());
+      case 'mb_name':
+        return member.mb_name.toLowerCase().includes(searchValue.toLowerCase());
+      case 'mb_hp':
+        return member.mb_hp.includes(searchValue);
+      default:
+        return true;
+    }
+  });
+
+  const startIdx = (currentPage - 1) * pageSize;
+  const endIdx = startIdx + pageSize;
+  const paginatedMembers = filteredMembers.slice(startIdx, endIdx);
+  const totalPages = Math.ceil(filteredMembers.length / pageSize);
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
@@ -216,9 +261,7 @@ export default function AdmLinkMember() {
               <LayoutDashboard className="mr-2 h-4 w-4" />
               대시보드
             </Button>
-            <Button variant="secondary" className="w-full justify-start" onClick={() => {
-              loadMembers();
-            }}>
+            <Button variant="secondary" className="w-full justify-start" onClick={() => loadMembers()}>
               <Users className="mr-2 h-4 w-4" />
               회원 관리
             </Button>
@@ -248,7 +291,7 @@ export default function AdmLinkMember() {
         <main className="flex-1 p-6 overflow-auto">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>총 회원수: {members.length}명</CardTitle>
+              <CardTitle>총 회원수: {filteredMembers.length}명</CardTitle>
               <Button size="sm" onClick={handleAddClick}>
                 <Plus className="w-4 h-4 mr-2" />
                 추가
@@ -280,307 +323,385 @@ export default function AdmLinkMember() {
                 />
               </div>
 
-              {(() => {
-                const filteredMembers = members.filter(member => {
-                  if (!searchValue) return true;
-                  
-                  switch(searchType) {
-                    case 'mb_id':
-                      return member.mb_id.toLowerCase().includes(searchValue.toLowerCase());
-                    case 'mb_name':
-                      return member.mb_name.toLowerCase().includes(searchValue.toLowerCase());
-                    case 'mb_hp':
-                      return member.mb_hp.includes(searchValue);
-                    default:
-                      return true;
-                  }
-                });
-
-                const startIdx = (currentPage - 1) * pageSize;
-                const endIdx = startIdx + pageSize;
-                const paginatedMembers = filteredMembers.slice(startIdx, endIdx);
-                const totalPages = Math.ceil(filteredMembers.length / pageSize);
-
-                return (
-                  <>
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-sm">
-                        <thead className="border-b bg-slate-50">
-                          <tr>
-                            <th className="text-left p-2 font-bold">아이디</th>
-                            <th className="text-left p-2 font-bold">이름</th>
-                            <th className="text-left p-2 font-bold">주민번호</th>
-                            <th className="text-left p-2 font-bold">휴대폰</th>
-                            <th className="text-left p-2 font-bold">주소</th>
-                            <th className="text-left p-2 font-bold">가입일시</th>
-                            <th className="text-left p-2 font-bold">은행</th>
-                            <th className="text-center p-2 font-bold">상태</th>
-                            <th className="text-center p-2 font-bold">등급</th>
-                            <th className="text-center p-2 font-bold">출역횟수</th>
-                            <th className="text-center p-2 font-bold">작업</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {filteredMembers.length === 0 ? (
-                            <tr>
-                              <td colSpan={11} className="text-center p-4 text-muted-foreground">
-                                조회된 회원이 없습니다.
-                              </td>
-                            </tr>
-                          ) : (
-                            paginatedMembers.map((member, index) => (
-                              <tr key={index} className="border-b hover:bg-slate-50">
-                                <td className="p-2">{member.mb_id}</td>
-                                <td className="p-2">{member.mb_name}</td>
-                                <td className="p-2">{member.mb_personid}</td>
-                                <td className="p-2">{member.mb_hp}</td>
-                                <td className="p-2">{`${member.mb_addr1} ${member.mb_addr2}`.trim()}</td>
-                                <td className="p-2">{new Date(member.mb_datetime).toLocaleString('ko-KR')}</td>
-                                <td className="p-2">{`${member.mb_bankno} (${member.mb_bankuser})`}</td>
-                                <td className="p-2 text-center">
-                                  {member.mb_appr === 'Y' ? '승인' : member.mb_appr === 'N' ? '대기' : member.mb_appr === 'S' ? '중지' : '탈퇴'}
-                                </td>
-                                <td className="p-2 text-center">{member.mb_level}</td>
-                                <td className="p-2 text-center">{member.mb_wrkcnt}</td>
-                                <td className="p-2 text-center">
-                                  <Button size="sm" variant="ghost" onClick={() => handleEditClick(member)}>
-                                    <Edit2 className="w-4 h-4" />
-                                  </Button>
-                                </td>
-                              </tr>
-                            ))
-                          )}
-                        </tbody>
-                      </table>
-                    </div>
-                    
-                    {filteredMembers.length > 0 && (
-                      <div className="flex items-center justify-center mt-4 pt-4 gap-2 flex-wrap">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setCurrentPage(1)}
-                          disabled={currentPage === 1}
-                        >
-                          처음
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                          disabled={currentPage === 1}
-                        >
-                          이전
-                        </Button>
-                        
-                        {(() => {
-                          const pageNumbers = [];
-                          const maxVisiblePages = 10;
-                          let startPage = Math.max(1, currentPage - 4);
-                          let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
-                          
-                          if (endPage - startPage < maxVisiblePages - 1) {
-                            startPage = Math.max(1, endPage - maxVisiblePages + 1);
-                          }
-                          
-                          if (startPage > 1) {
-                            pageNumbers.push(1);
-                            if (startPage > 2) {
-                              pageNumbers.push('...');
-                            }
-                          }
-                          
-                          for (let i = startPage; i <= endPage; i++) {
-                            pageNumbers.push(i);
-                          }
-                          
-                          if (endPage < totalPages) {
-                            if (endPage < totalPages - 1) {
-                              pageNumbers.push('...');
-                            }
-                            pageNumbers.push(totalPages);
-                          }
-                          
-                          return pageNumbers.map((num, idx) => 
-                            num === '...' ? (
-                              <span key={idx} className="text-sm text-muted-foreground">...</span>
-                            ) : (
-                              <Button
-                                key={idx}
-                                size="sm"
-                                variant={currentPage === num ? "default" : "outline"}
-                                onClick={() => setCurrentPage(num as number)}
-                                className="min-w-10"
-                              >
-                                {num}
-                              </Button>
-                            )
-                          );
-                        })()}
-                        
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                          disabled={currentPage === totalPages}
-                        >
-                          다음
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setCurrentPage(totalPages)}
-                          disabled={currentPage === totalPages}
-                        >
-                          마지막
-                        </Button>
-                      </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="border-b bg-slate-50">
+                    <tr>
+                      <th className="text-left p-2 font-bold">아이디</th>
+                      <th className="text-left p-2 font-bold">이름</th>
+                      <th className="text-left p-2 font-bold">주민번호</th>
+                      <th className="text-left p-2 font-bold">휴대폰</th>
+                      <th className="text-left p-2 font-bold">주소</th>
+                      <th className="text-left p-2 font-bold">가입일시</th>
+                      <th className="text-left p-2 font-bold">은행</th>
+                      <th className="text-center p-2 font-bold">상태</th>
+                      <th className="text-center p-2 font-bold">등급</th>
+                      <th className="text-center p-2 font-bold">출역횟수</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredMembers.length === 0 ? (
+                      <tr>
+                        <td colSpan={10} className="text-center p-4 text-muted-foreground">
+                          조회된 회원이 없습니다.
+                        </td>
+                      </tr>
+                    ) : (
+                      paginatedMembers.map((member, index) => (
+                        <tr key={index} className="border-b hover:bg-slate-50">
+                          <td className="p-2">{member.mb_id}</td>
+                          <td className="p-2 cursor-pointer text-blue-600 hover:underline" onClick={() => handleViewClick(member)} data-testid={`text-name-${member.idx}`}>{member.mb_name}</td>
+                          <td className="p-2">{member.mb_personid}</td>
+                          <td className="p-2">{member.mb_hp}</td>
+                          <td className="p-2">{`${member.mb_addr1} ${member.mb_addr2}`.trim()}</td>
+                          <td className="p-2">{new Date(member.mb_datetime).toLocaleString('ko-KR')}</td>
+                          <td className="p-2">{getBankName(member.mb_bankno)} ({member.mb_bankuser})</td>
+                          <td className="p-2 text-center">
+                            {member.mb_appr === 'Y' ? '승인' : member.mb_appr === 'N' ? '대기' : member.mb_appr === 'S' ? '중지' : '탈퇴'}
+                          </td>
+                          <td className="p-2 text-center">{member.mb_level}</td>
+                          <td className="p-2 text-center">{member.mb_wrkcnt}</td>
+                        </tr>
+                      ))
                     )}
-                  </>
-                );
-              })()}
+                  </tbody>
+                </table>
+              </div>
+              
+              {filteredMembers.length > 0 && (
+                <div className="flex items-center justify-center mt-4 pt-4 gap-2 flex-wrap">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setCurrentPage(1)}
+                    disabled={currentPage === 1}
+                  >
+                    처음
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                    disabled={currentPage === 1}
+                  >
+                    이전
+                  </Button>
+                  
+                  {(() => {
+                    const pageNumbers = [];
+                    const maxVisiblePages = 10;
+                    let startPage = Math.max(1, currentPage - 4);
+                    let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+                    
+                    if (endPage - startPage < maxVisiblePages - 1) {
+                      startPage = Math.max(1, endPage - maxVisiblePages + 1);
+                    }
+                    
+                    if (startPage > 1) {
+                      pageNumbers.push(1);
+                      if (startPage > 2) {
+                        pageNumbers.push('...');
+                      }
+                    }
+                    
+                    for (let i = startPage; i <= endPage; i++) {
+                      pageNumbers.push(i);
+                    }
+                    
+                    if (endPage < totalPages) {
+                      if (endPage < totalPages - 1) {
+                        pageNumbers.push('...');
+                      }
+                      pageNumbers.push(totalPages);
+                    }
+                    
+                    return pageNumbers.map((num, idx) => 
+                      num === '...' ? (
+                        <span key={idx} className="text-sm text-muted-foreground">...</span>
+                      ) : (
+                        <Button
+                          key={idx}
+                          size="sm"
+                          variant={currentPage === num ? "default" : "outline"}
+                          onClick={() => setCurrentPage(num as number)}
+                          className="min-w-10"
+                        >
+                          {num}
+                        </Button>
+                      )
+                    );
+                  })()}
+                  
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                    disabled={currentPage === totalPages}
+                  >
+                    다음
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setCurrentPage(totalPages)}
+                    disabled={currentPage === totalPages}
+                  >
+                    마지막
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
-
-          {showModal && (
-            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-              <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-                <CardHeader className="flex flex-row items-center justify-between sticky top-0 bg-white border-b">
-                  <CardTitle>{editingIdx ? '회원 수정' : '회원 추가'}</CardTitle>
-                  <Button variant="ghost" size="sm" onClick={() => setShowModal(false)}>
-                    <X className="w-4 h-4" />
-                  </Button>
-                </CardHeader>
-                <CardContent className="p-6 space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-sm font-medium">아이디</label>
-                      <Input
-                        value={formData.mb_id || ''}
-                        onChange={(e) => setFormData({ ...formData, mb_id: e.target.value })}
-                        disabled={!!editingIdx}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium">비밀번호</label>
-                      <Input
-                        type="password"
-                        value={formData.mb_password || ''}
-                        onChange={(e) => setFormData({ ...formData, mb_password: e.target.value })}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium">이름</label>
-                      <Input
-                        value={formData.mb_name || ''}
-                        onChange={(e) => setFormData({ ...formData, mb_name: e.target.value })}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium">닉네임</label>
-                      <Input
-                        value={formData.mb_nick || ''}
-                        onChange={(e) => setFormData({ ...formData, mb_nick: e.target.value })}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium">주민번호</label>
-                      <Input
-                        value={formData.mb_personid || ''}
-                        onChange={(e) => setFormData({ ...formData, mb_personid: e.target.value })}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium">휴대폰</label>
-                      <Input
-                        value={formData.mb_hp || ''}
-                        onChange={(e) => setFormData({ ...formData, mb_hp: e.target.value })}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div className="col-span-2">
-                      <label className="text-sm font-medium">주소</label>
-                      <Input
-                        value={formData.mb_addr1 || ''}
-                        onChange={(e) => setFormData({ ...formData, mb_addr1: e.target.value })}
-                        placeholder="주소"
-                        className="mt-1"
-                      />
-                    </div>
-                    <div className="col-span-2">
-                      <label className="text-sm font-medium">상세주소</label>
-                      <Input
-                        value={formData.mb_addr2 || ''}
-                        onChange={(e) => setFormData({ ...formData, mb_addr2: e.target.value })}
-                        placeholder="상세주소"
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium">은행번호</label>
-                      <Input
-                        value={formData.mb_bankno || ''}
-                        onChange={(e) => setFormData({ ...formData, mb_bankno: e.target.value })}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium">계좌명의자</label>
-                      <Input
-                        value={formData.mb_bankuser || ''}
-                        onChange={(e) => setFormData({ ...formData, mb_bankuser: e.target.value })}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium">상태</label>
-                      <select
-                        value={formData.mb_appr || 'Y'}
-                        onChange={(e) => setFormData({ ...formData, mb_appr: e.target.value })}
-                        className="border rounded px-2 py-2 w-full text-sm mt-1"
-                      >
-                        <option value="N">승인대기</option>
-                        <option value="Y">승인</option>
-                        <option value="S">중지</option>
-                        <option value="E">탈퇴</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium">등급</label>
-                      <Input
-                        type="number"
-                        step="0.01"
-                        value={formData.mb_level || '1.00'}
-                        onChange={(e) => setFormData({ ...formData, mb_level: e.target.value })}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium">출역횟수</label>
-                      <Input
-                        type="number"
-                        value={formData.mb_wrkcnt || 0}
-                        onChange={(e) => setFormData({ ...formData, mb_wrkcnt: parseInt(e.target.value) })}
-                        className="mt-1"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex justify-end gap-2 pt-4 border-t">
-                    <Button variant="outline" onClick={() => setShowModal(false)}>취소</Button>
-                    <Button onClick={handleSave} disabled={isLoading}>저장</Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          )}
         </main>
       </div>
+
+      <Dialog open={modalOpen} onOpenChange={setModalOpen}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto z-50">
+          <DialogHeader>
+            <DialogTitle>
+              {modalMode === 'add' && '회원 추가'}
+              {modalMode === 'edit' && '회원 수정'}
+              {modalMode === 'view' && '회원 상세'}
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-2">
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>아이디</Label>
+              </div>
+              <div className="w-[75%]">
+                <Input 
+                  value={formData.mb_id || ''} 
+                  onChange={(e) => setFormData({...formData, mb_id: e.target.value})}
+                  disabled={modalMode === 'view' || modalMode === 'edit'}
+                  className={modalMode === 'view' ? 'bg-slate-100' : ''}
+                />
+              </div>
+            </div>
+
+            {modalMode !== 'view' && (
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                  <Label>비밀번호</Label>
+                </div>
+                <div className="w-[75%]">
+                  <Input 
+                    type="password"
+                    value={formData.mb_password || ''} 
+                    onChange={(e) => setFormData({...formData, mb_password: e.target.value})}
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>이름</Label>
+              </div>
+              <div className="w-[75%]">
+                <Input 
+                  value={formData.mb_name || ''} 
+                  onChange={(e) => setFormData({...formData, mb_name: e.target.value})}
+                  disabled={modalMode === 'view'}
+                  className={modalMode === 'view' ? 'bg-slate-100' : ''}
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>닉네임</Label>
+              </div>
+              <div className="w-[75%]">
+                <Input 
+                  value={formData.mb_nick || ''} 
+                  onChange={(e) => setFormData({...formData, mb_nick: e.target.value})}
+                  disabled={modalMode === 'view'}
+                  className={modalMode === 'view' ? 'bg-slate-100' : ''}
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>주민번호</Label>
+              </div>
+              <div className="w-[75%]">
+                <Input 
+                  value={formData.mb_personid || ''} 
+                  onChange={(e) => setFormData({...formData, mb_personid: e.target.value})}
+                  disabled={modalMode === 'view'}
+                  className={modalMode === 'view' ? 'bg-slate-100' : ''}
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>휴대폰</Label>
+              </div>
+              <div className="w-[75%]">
+                <Input 
+                  value={formData.mb_hp || ''} 
+                  onChange={(e) => setFormData({...formData, mb_hp: e.target.value})}
+                  disabled={modalMode === 'view'}
+                  className={modalMode === 'view' ? 'bg-slate-100' : ''}
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>주소</Label>
+              </div>
+              <div className="w-[75%]">
+                <Input 
+                  value={formData.mb_addr1 || ''} 
+                  onChange={(e) => setFormData({...formData, mb_addr1: e.target.value})}
+                  disabled={modalMode === 'view'}
+                  className={modalMode === 'view' ? 'bg-slate-100' : ''}
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>상세주소</Label>
+              </div>
+              <div className="w-[75%]">
+                <Input 
+                  value={formData.mb_addr2 || ''} 
+                  onChange={(e) => setFormData({...formData, mb_addr2: e.target.value})}
+                  disabled={modalMode === 'view'}
+                  className={modalMode === 'view' ? 'bg-slate-100' : ''}
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>은행</Label>
+              </div>
+              <div className="w-[75%]">
+                {modalMode === 'view' ? (
+                  <Input 
+                    value={getBankName(formData.mb_bankno || '')}
+                    disabled
+                    className="bg-slate-100"
+                  />
+                ) : (
+                  <Select 
+                    value={formData.mb_bankno || ''}
+                    onValueChange={(value) => setFormData({...formData, mb_bankno: value})}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="은행을 선택하세요" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {bankOptions.map((option) => (
+                        <SelectItem key={option.code} value={option.code}>
+                          {option.codenm}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>계좌명의자</Label>
+              </div>
+              <div className="w-[75%]">
+                <Input 
+                  value={formData.mb_bankuser || ''} 
+                  onChange={(e) => setFormData({...formData, mb_bankuser: e.target.value})}
+                  disabled={modalMode === 'view'}
+                  className={modalMode === 'view' ? 'bg-slate-100' : ''}
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>상태</Label>
+              </div>
+              <div className="w-[75%]">
+                {modalMode === 'view' ? (
+                  <Input 
+                    value={formData.mb_appr === 'Y' ? '승인' : formData.mb_appr === 'N' ? '대기' : formData.mb_appr === 'S' ? '중지' : '탈퇴'}
+                    disabled
+                    className="bg-slate-100"
+                  />
+                ) : (
+                  <Select 
+                    value={formData.mb_appr || 'Y'}
+                    onValueChange={(value) => setFormData({...formData, mb_appr: value})}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="N">승인대기</SelectItem>
+                      <SelectItem value="Y">승인</SelectItem>
+                      <SelectItem value="S">중지</SelectItem>
+                      <SelectItem value="E">탈퇴</SelectItem>
+                    </SelectContent>
+                  </Select>
+                )}
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>등급</Label>
+              </div>
+              <div className="w-[75%]">
+                <Input 
+                  type="number"
+                  step="0.01"
+                  value={formData.mb_level || '1.00'} 
+                  onChange={(e) => setFormData({...formData, mb_level: e.target.value})}
+                  disabled={modalMode === 'view'}
+                  className={modalMode === 'view' ? 'bg-slate-100' : ''}
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-[25%]">
+                <Label>출역횟수</Label>
+              </div>
+              <div className="w-[75%]">
+                <Input 
+                  type="number"
+                  value={formData.mb_wrkcnt || 0} 
+                  disabled
+                  className="bg-slate-100"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-2 pt-4 border-t">
+            {modalMode === 'view' && (
+              <Button onClick={handleEditClick} variant="outline">
+                수정
+              </Button>
+            )}
+            {modalMode !== 'view' && (
+              <Button onClick={handleSave} disabled={isLoading}>
+                저장
+              </Button>
+            )}
+            <Button onClick={() => setModalOpen(false)} variant="outline">
+              닫기
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
