@@ -84,16 +84,12 @@ export default function AdmDashboard() {
               <Building2 className="mr-2 h-4 w-4" />
               모누 타인력
             </Button>
-            <Button variant={location === '/adm/settings/logs' ? 'secondary' : 'ghost'} className="w-full justify-start" onClick={() => setLocation('/adm/settings/logs')}>
-              <Activity className="mr-2 h-4 w-4" />
-              로그 기록
-            </Button>
             
             {/* 시스템 설정 */}
             <Collapsible open={isSystemSettingsOpen} onOpenChange={setIsSystemSettingsOpen}>
               <CollapsibleTrigger asChild>
                 <Button 
-                  variant={location.startsWith('/adm/settings') && location !== '/adm/settings/logs' ? 'secondary' : 'ghost'}
+                  variant={location.startsWith('/adm/settings') ? 'secondary' : 'ghost'}
                   className="w-full justify-between"
                   onDoubleClick={(e) => {
                     e.preventDefault();
@@ -141,6 +137,14 @@ export default function AdmDashboard() {
                 >
                   <Settings className="mr-2 h-4 w-4" />
                   권한 관리
+                </Button>
+                <Button 
+                  variant={location === '/adm/settings/logs' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/logs')}
+                >
+                  <Activity className="mr-2 h-4 w-4" />
+                  로그 기록
                 </Button>
               </CollapsibleContent>
             </Collapsible>
