@@ -378,7 +378,6 @@ export default function AdmLinkMonu() {
                       <th className="px-4 py-2 text-left">번호</th>
                       <th className="px-4 py-2 text-left">구인자명</th>
                       <th className="px-4 py-2 text-left">제목</th>
-                      <th className="px-4 py-2 text-left">주소</th>
                       <th className="px-4 py-2 text-left">시급</th>
                       <th className="px-4 py-2 text-left">상태</th>
                       <th className="px-4 py-2 text-center">작업</th>
@@ -387,7 +386,7 @@ export default function AdmLinkMonu() {
                   <tbody>
                     {paginatedJobs.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
+                        <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
                           구인정보가 없습니다.
                         </td>
                       </tr>
@@ -396,15 +395,11 @@ export default function AdmLinkMonu() {
                         <tr key={job.idx || index} className="border-b hover:bg-slate-50">
                           <td className="px-4 py-2">{startIdx + index + 1}</td>
                           <td className="px-4 py-2">{job.username}</td>
-                          <td className="px-4 py-2">{job.title}</td>
-                          <td className="px-4 py-2 max-w-xs truncate">{job.addr1}</td>
+                          <td className="px-4 py-2 cursor-pointer text-blue-600 hover:underline" onClick={() => handleViewJob(job)} data-testid={`text-title-${job.idx}`}>{job.title}</td>
                           <td className="px-4 py-2">{job.paymoney}</td>
                           <td className="px-4 py-2">{getStatusLabel(job.status)}</td>
                           <td className="px-4 py-2 text-center">
                             <div className="flex gap-2 justify-center">
-                              <Button size="sm" variant="outline" onClick={() => handleViewJob(job)} data-testid={`button-view-${job.idx}`}>
-                                <Eye className="w-4 h-4" />
-                              </Button>
                               <Button size="sm" variant="outline" onClick={() => handleEditJob(job)} data-testid={`button-edit-${job.idx}`}>
                                 <Edit2 className="w-4 h-4" />
                               </Button>
