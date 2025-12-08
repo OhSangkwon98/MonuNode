@@ -201,11 +201,6 @@ export default function AdmLinkMonu() {
     setModalOpen(true);
   };
 
-  const handleViewJob = (job: JobData) => {
-    if (job.idx) {
-      setLocation(`/adm/job-detail/${job.idx}`);
-    }
-  };
 
   const handleSaveJob = async () => {
     if (!formData?.title) {
@@ -413,7 +408,7 @@ export default function AdmLinkMonu() {
                         <tr key={job.idx || index} className="border-b hover:bg-slate-50">
                           <td className="px-4 py-2">{startIdx + index + 1}</td>
                           <td className="px-4 py-2">{job.username}</td>
-                          <td className="px-4 py-2 cursor-pointer text-blue-600 hover:underline" onClick={() => handleViewJob(job)} data-testid={`text-title-${job.idx}`}>{job.title}</td>
+                          <td className="px-4 py-2 cursor-pointer text-blue-600 hover:underline" onClick={() => { setFormData(job); setModalMode('view'); setModalOpen(true); }} data-testid={`text-title-${job.idx}`}>{job.title}</td>
                           <td className="px-4 py-2 max-w-xs truncate">{job.addr1}</td>
                           <td className="px-4 py-2">{job.workdate ? `${job.workdate.slice(4, 6)}-${job.workdate.slice(6, 8)} ${job.wfdate?.slice(-4, -2)}:${job.wfdate?.slice(-2)} ~ ${job.wtdate?.slice(-4, -2)}:${job.wtdate?.slice(-2)}` : '-'}</td>
                           <td className="px-4 py-2">{job.paymoney}</td>
