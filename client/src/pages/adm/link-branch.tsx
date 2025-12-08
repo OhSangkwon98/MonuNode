@@ -86,13 +86,30 @@ export default function AdmLinkBranch() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<'add' | 'edit' | 'view'>('add');
   const [formData, setFormData] = useState<JobData | null>(null);
+  
+  const [payMethodOptions, setPayMethodOptions] = useState<Array<{code: string; codenm: string}>>([]);
 
   useEffect(() => {
     if (user && (user.mb_type === 'H' || user.mb_type === 'A')) {
       loadPageSize();
       loadJobs();
+      loadPayMethodOptions();
     }
   }, [user]);
+
+  const loadPayMethodOptions = async () => {
+    try {
+      const res = await fetch('/api/codes/group/2');
+      if (res.ok) {
+        const data = await res.json();
+        // Filter codes where code > 0
+        const filtered = data.filter((item: any) => parseInt(item.code) > 0);
+        setPayMethodOptions(filtered);
+      }
+    } catch (error) {
+      console.error("Failed to load pay method options", error);
+    }
+  };
 
   const loadPageSize = async () => {
     try {
@@ -579,11 +596,22 @@ export default function AdmLinkBranch() {
                 </div>
                 <div>
                   <Label>지급방법</Label>
-                  <Input 
-                    value={formData.paymethod} 
-                    onChange={(e) => setFormData({...formData, paymethod: e.target.value})}
+                  <Select 
+                    value={formData.paymethod}
+                    onValueChange={(value) => setFormData({...formData, paymethod: value})}
                     disabled={modalMode === 'view'}
-                  />
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {payMethodOptions.map((option) => (
+                        <SelectItem key={option.code} value={option.code}>
+                          {option.codenm}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
 
