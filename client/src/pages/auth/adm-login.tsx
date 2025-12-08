@@ -33,6 +33,13 @@ export default function AdmLogin() {
     },
   });
 
+  const handleCompositionEnd = (e: React.CompositionEvent<HTMLInputElement>, fieldName: 'mb_id' | 'mb_password') => {
+    const value = e.currentTarget.value;
+    const englishOnly = value.replace(/[ㄱ-ㅎ|ㅏ-ㅣ|가-힣]/g, '');
+    e.currentTarget.value = englishOnly;
+    form.setValue(fieldName, englishOnly);
+  };
+
   const onSubmit = async (data: LoginFormValues) => {
     setIsLoading(true);
     
@@ -95,6 +102,7 @@ export default function AdmLogin() {
               id="mb_id"
               placeholder="admin01"
               className="pl-9"
+              onCompositionEnd={(e) => handleCompositionEnd(e, 'mb_id')}
               {...form.register("mb_id")}
             />
           </div>
@@ -111,6 +119,7 @@ export default function AdmLogin() {
               id="mb_password"
               type="password"
               className="pl-9"
+              onCompositionEnd={(e) => handleCompositionEnd(e, 'mb_password')}
               {...form.register("mb_password")}
             />
           </div>
