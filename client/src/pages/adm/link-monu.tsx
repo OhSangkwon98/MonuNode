@@ -158,6 +158,10 @@ export default function AdmLinkMonu() {
               <Briefcase className="mr-2 h-4 w-4" />
               모누 인력
             </Button>
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_branch')}>
+              <Building2 className="mr-2 h-4 w-4" />
+              모누 타인력
+            </Button>
             <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/dashboard')}>
               <Activity className="mr-2 h-4 w-4" />
               로그 기록

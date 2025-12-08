@@ -156,6 +156,10 @@ export default function AdmLinkBranch() {
               <Code className="mr-2 h-4 w-4" />
               코드 관리
             </Button>
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_monu')}>
+              <Briefcase className="mr-2 h-4 w-4" />
+              모누 인력
+            </Button>
             <Button variant="secondary" className="w-full justify-start" onClick={() => loadJobs()}>
               <Building2 className="mr-2 h-4 w-4" />
               모누 타인력
