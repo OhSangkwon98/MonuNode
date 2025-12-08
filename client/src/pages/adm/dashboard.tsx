@@ -77,18 +77,14 @@ export default function AdmDashboard() {
               <Code className="mr-2 h-4 w-4" />
               코드 관리
             </Button>
-            {user.mb_type === 'J' && (
-              <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_monu')}>
-                <Briefcase className="mr-2 h-4 w-4" />
-                모누 인력
-              </Button>
-            )}
-            {user.mb_type === 'H' && (
-              <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_branch')}>
-                <Building2 className="mr-2 h-4 w-4" />
-                모누 타인력
-              </Button>
-            )}
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_monu')}>
+              <Briefcase className="mr-2 h-4 w-4" />
+              모누 인력
+            </Button>
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_branch')}>
+              <Building2 className="mr-2 h-4 w-4" />
+              모누 타인력
+            </Button>
             <Button variant="ghost" className="w-full justify-start">
               <Activity className="mr-2 h-4 w-4" />
               로그 기록
