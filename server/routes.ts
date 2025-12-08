@@ -371,5 +371,27 @@ export async function registerRoutes(
     }
   });
 
+  // Job APIs
+  app.get("/api/jobs", async (req, res) => {
+    try {
+      const jobs = await storage.getAllJobs();
+      res.json(jobs);
+    } catch (error) {
+      console.error("Get jobs error:", error);
+      res.status(500).json({ message: "구인 정보를 불러오는 중 오류가 발생했습니다." });
+    }
+  });
+
+  app.get("/api/jobs/user/:userId", async (req, res) => {
+    try {
+      const userId = req.params.userId;
+      const jobs = await storage.getJobsByUserId(userId);
+      res.json(jobs);
+    } catch (error) {
+      console.error("Get jobs by user error:", error);
+      res.status(500).json({ message: "구인 정보를 불러오는 중 오류가 발생했습니다." });
+    }
+  });
+
   return httpServer;
 }

@@ -1,7 +1,7 @@
 // @ts-ignore
 import { db } from "./db";
 import { eq } from "drizzle-orm";
-import { g5Member, g5Code, type Member, type InsertMember, type Code, type InsertCode } from "@shared/schema";
+import { g5Member, g5Code, g5Job, type Member, type InsertMember, type Code, type InsertCode, type Job } from "@shared/schema";
 import { sql } from "drizzle-orm";
 
 export interface IStorage {
@@ -17,6 +17,10 @@ export interface IStorage {
   createCode(code: InsertCode): Promise<Code>;
   updateCode(idx: number, code: Partial<Code>): Promise<Code | undefined>;
   deleteCode(idx: number): Promise<boolean>;
+  
+  // Job methods
+  getAllJobs(): Promise<Job[]>;
+  getJobsByUserId(userId: string): Promise<Job[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -101,6 +105,15 @@ export class DatabaseStorage implements IStorage {
   async deleteCode(idx: number): Promise<boolean> {
     const result = await db.delete(g5Code).where(eq(g5Code.idx, idx));
     return true;
+  }
+
+  // Job implementation
+  async getAllJobs(): Promise<Job[]> {
+    return await db.select().from(g5Job);
+  }
+
+  async getJobsByUserId(userId: string): Promise<Job[]> {
+    return await db.select().from(g5Job).where(eq(g5Job.userid, userId));
   }
 }
 
