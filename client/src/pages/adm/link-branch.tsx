@@ -267,15 +267,15 @@ export default function AdmLinkBranch() {
               <LayoutDashboard className="mr-2 h-4 w-4" />
               대시보드
             </Button>
-            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_member')}>
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link-member')}>
               <Users className="mr-2 h-4 w-4" />
               회원 관리
             </Button>
-            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_code')}>
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link-code')}>
               <Code className="mr-2 h-4 w-4" />
               코드 관리
             </Button>
-            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_monu')}>
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link-monu')}>
               <Briefcase className="mr-2 h-4 w-4" />
               모누 인력
             </Button>

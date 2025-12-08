@@ -125,7 +125,23 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateJob(idx: number, job: any): Promise<Job | undefined> {
-    await db.update(g5Job).set(job).where(eq(g5Job.idx, idx));
+    // Filter out fields that shouldn't be updated
+    const { idx: _, regdate, ...updateData } = job;
+    
+    // Convert numeric string fields to numbers if they exist
+    const cleanData: any = {};
+    for (const [key, value] of Object.entries(updateData)) {
+      if (value !== undefined && value !== null) {
+        // Convert numeric string fields
+        if (['workcount', 'setcount', 'mlevel', 'slevel'].includes(key) && typeof value === 'string') {
+          cleanData[key] = parseInt(value, 10) || value;
+        } else {
+          cleanData[key] = value;
+        }
+      }
+    }
+    
+    await db.update(g5Job).set(cleanData).where(eq(g5Job.idx, idx));
     const [jobData] = await db.select().from(g5Job).where(eq(g5Job.idx, idx));
     return jobData;
   }
