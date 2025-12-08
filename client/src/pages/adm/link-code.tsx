@@ -513,9 +513,6 @@ export default function AdmLinkCode() {
                                     <Button size="sm" variant="ghost" onClick={() => handleChangeSeq(index, 'down', false)}>
                                       <ArrowDown className="w-4 h-4" />
                                     </Button>
-                                    <Button size="sm" variant="ghost" onClick={() => handleDeleteCode(index, false)}>
-                                      <Trash2 className="w-4 h-4 text-destructive" />
-                                    </Button>
                                   </td>
                                 </>
                               )}
