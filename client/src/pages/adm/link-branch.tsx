@@ -5,6 +5,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { 
   LayoutDashboard,
   LogOut, 
@@ -17,23 +21,55 @@ import {
   Plus,
   Edit2,
   Trash2,
-  Save,
-  X
+  Eye
 } from 'lucide-react';
 
 interface JobData {
-  idx: number;
+  idx?: number;
+  unid: string;
+  userid: string;
   username: string;
+  comid: string;
+  comname: string;
+  custid: string;
+  custname: string;
+  siteid: string;
+  sitename: string;
+  transid: string;
+  transname: string;
   title: string;
-  paymoney: string;
-  addr1: string;
-  addr2: string;
-  workdate: string;
+  workcount: string;
+  setcount: number;
   wfdate: string;
   wtdate: string;
+  workdate: string;
+  workclose: string;
+  addr1: string;
+  addr2: string;
+  latitude: string;
+  longitude: string;
+  paymoney: string;
+  paymethod: string;
+  con_age: string;
+  con_fromage: string;
+  con_toage: string;
+  con_par: string;
+  con_blo: string;
+  con_sex: string;
+  con_con: string;
+  con_bee: string;
+  con_tax: string;
+  contact: string;
+  memo: string;
   status: string;
-  userid: string;
-  [key: string]: any;
+  distance: string;
+  mlevel: string;
+  slevel: string;
+  limit_type: string;
+  postingdt: string;
+  sigungu: string;
+  mgrade: string;
+  sgrade: string;
 }
 
 export default function AdmLinkBranch() {
@@ -46,8 +82,10 @@ export default function AdmLinkBranch() {
   const [pageSize, setPageSize] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchValue, setSearchValue] = useState('');
-  const [editingIdx, setEditingIdx] = useState<number | null>(null);
-  const [editForm, setEditForm] = useState<Partial<JobData> | null>(null);
+  
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<'add' | 'edit' | 'view'>('add');
+  const [formData, setFormData] = useState<JobData | null>(null);
 
   useEffect(() => {
     if (user && (user.mb_type === 'H' || user.mb_type === 'A')) {
@@ -69,11 +107,9 @@ export default function AdmLinkBranch() {
   };
 
   const loadJobs = async () => {
-    if (!user) return;
-    
     setIsLoading(true);
     try {
-      const res = await fetch(`/api/jobs/user/${user.mb_id}`);
+      const res = await fetch(`/api/jobs?userid=${user?.mb_id}`);
       if (res.ok) {
         const data = await res.json();
         setJobs(data);
@@ -91,25 +127,34 @@ export default function AdmLinkBranch() {
   };
 
   const handleAddJob = () => {
-    const newJob: Partial<JobData> = {
-      username: '',
-      title: '',
-      paymoney: '',
-      addr1: '',
-      addr2: '',
-      workdate: '',
-      wfdate: '',
-      wtdate: '',
-      status: 'A',
-      userid: user?.mb_id || '',
+    const newJob: JobData = {
       unid: user?.mb_unid || '',
+      userid: user?.mb_id || '',
+      username: user?.mb_name || '',
+      comid: '',
       comname: '',
+      custid: '',
       custname: '',
+      siteid: '',
       sitename: '',
+      transid: '',
       transname: '',
+      title: '',
       workcount: '',
       setcount: 0,
+      wfdate: '',
+      wtdate: '',
+      workdate: '',
+      workclose: 'N',
+      addr1: '',
+      addr2: '',
+      latitude: '',
+      longitude: '',
+      paymoney: '',
+      paymethod: '',
       con_age: 'N',
+      con_fromage: '',
+      con_toage: '',
       con_par: 'N',
       con_blo: 'Y',
       con_sex: 'A',
@@ -118,17 +163,35 @@ export default function AdmLinkBranch() {
       con_tax: 'Y',
       contact: '',
       memo: '',
+      status: 'A',
       distance: '',
       mlevel: '5',
-      slevel: '0'
+      slevel: '0',
+      limit_type: '',
+      postingdt: '',
+      sigungu: '',
+      mgrade: '',
+      sgrade: ''
     };
-    setJobs([...jobs, newJob as JobData]);
-    setEditingIdx(jobs.length);
-    setEditForm(newJob);
+    setFormData(newJob);
+    setModalMode('add');
+    setModalOpen(true);
   };
 
-  const handleSaveJob = async (index: number) => {
-    if (!editForm?.title) {
+  const handleEditJob = (job: JobData) => {
+    setFormData(job);
+    setModalMode('edit');
+    setModalOpen(true);
+  };
+
+  const handleViewJob = (job: JobData) => {
+    setFormData(job);
+    setModalMode('view');
+    setModalOpen(true);
+  };
+
+  const handleSaveJob = async () => {
+    if (!formData?.title) {
       toast({
         variant: "destructive",
         title: "오류",
@@ -139,25 +202,28 @@ export default function AdmLinkBranch() {
 
     try {
       setIsLoading(true);
-      const method = editForm.idx ? 'PATCH' : 'POST';
-      const endpoint = editForm.idx ? `/api/jobs/${editForm.idx}` : '/api/jobs';
+      const method = formData.idx ? 'PATCH' : 'POST';
+      const endpoint = formData.idx ? `/api/jobs/${formData.idx}` : '/api/jobs';
       
       const res = await fetch(endpoint, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(editForm)
+        body: JSON.stringify(formData)
       });
 
       if (res.ok) {
-        const savedJob = await res.json();
-        const updated = [...jobs];
-        updated[index] = savedJob;
-        setJobs(updated);
-        setEditingIdx(null);
-        setEditForm(null);
         toast({
           title: "성공",
           description: "구인 정보가 저장되었습니다."
+        });
+        setModalOpen(false);
+        loadJobs();
+      } else {
+        const error = await res.json();
+        toast({
+          variant: "destructive",
+          title: "오류",
+          description: error.message || "저장에 실패했습니다."
         });
       }
     } catch (error) {
@@ -171,24 +237,21 @@ export default function AdmLinkBranch() {
     }
   };
 
-  const handleDeleteJob = async (index: number) => {
-    const job = jobs[index];
-    if (!job.idx) {
-      setJobs(jobs.filter((_, i) => i !== index));
-      return;
-    }
+  const handleDeleteJob = async (idx?: number) => {
+    if (!idx) return;
 
     if (!confirm('삭제하시겠습니까?')) return;
 
     try {
       setIsLoading(true);
-      const res = await fetch(`/api/jobs/${job.idx}`, { method: 'DELETE' });
+      const res = await fetch(`/api/jobs/${idx}`, { method: 'DELETE' });
       if (res.ok) {
-        setJobs(jobs.filter((_, i) => i !== index));
         toast({
           title: "성공",
           description: "구인 정보가 삭제되었습니다."
         });
+        setModalOpen(false);
+        loadJobs();
       }
     } catch (error) {
       toast({
@@ -199,14 +262,6 @@ export default function AdmLinkBranch() {
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const formatWorkTime = (workdate: string, wfdate: string, wtdate: string) => {
-    const wfTime = wfdate.slice(-4);
-    const wtTime = wtdate.slice(-4);
-    const wfFormatted = wfTime.length === 4 ? `${wfTime.slice(0,2)}:${wfTime.slice(2)}` : wfTime;
-    const wtFormatted = wtTime.length === 4 ? `${wtTime.slice(0,2)}:${wtTime.slice(2)}` : wtTime;
-    return `${workdate} ${wfFormatted}~${wtFormatted}`;
   };
 
   const getStatusLabel = (status: string) => {
@@ -304,7 +359,7 @@ export default function AdmLinkBranch() {
               </Button>
             </CardHeader>
             <CardContent>
-              <div className="mb-4 p-4 bg-slate-50 rounded-lg flex gap-3 items-center">
+              <div className="mb-4">
                 <Input
                   placeholder="구인자명 또는 제목으로 검색"
                   value={searchValue}
@@ -312,80 +367,318 @@ export default function AdmLinkBranch() {
                     setSearchValue(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="text-sm"
-                  style={{ width: '300px' }}
                   data-testid="input-search"
                 />
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-sm" data-testid="table-jobs">
-                  <thead className="border-b bg-slate-50">
-                    <tr>
-                      <th className="text-left p-2 font-bold">구인자명</th>
-                      <th className="text-left p-2 font-bold">제목</th>
-                      <th className="text-right p-2 font-bold">금액</th>
-                      <th className="text-left p-2 font-bold">위치</th>
-                      <th className="text-left p-2 font-bold">근무시간</th>
-                      <th className="text-center p-2 font-bold">상태</th>
-                      <th className="text-center p-2 font-bold">작업</th>
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b bg-slate-100">
+                      <th className="px-4 py-2 text-left">번호</th>
+                      <th className="px-4 py-2 text-left">구인자명</th>
+                      <th className="px-4 py-2 text-left">제목</th>
+                      <th className="px-4 py-2 text-left">주소</th>
+                      <th className="px-4 py-2 text-left">시급</th>
+                      <th className="px-4 py-2 text-left">상태</th>
+                      <th className="px-4 py-2 text-center">작업</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredJobs.length === 0 ? (
+                    {paginatedJobs.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="text-center p-4 text-muted-foreground">
-                          조회된 구인 정보가 없습니다.
+                        <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
+                          구인정보가 없습니다.
                         </td>
                       </tr>
                     ) : (
-                      paginatedJobs.map((job, index) => {
-                        const actualIndex = jobs.indexOf(job);
-                        const isEditing = editingIdx === actualIndex;
-                        return (
-                          <tr key={actualIndex} className={`border-b hover:bg-slate-50 ${isEditing ? 'bg-blue-50' : ''}`} data-testid={`row-job-${job.idx}`}>
-                            {isEditing ? (
-                              <>
-                                <td className="p-2"><Input size={1} value={editForm?.username || ''} onChange={(e) => setEditForm({...editForm, username: e.target.value})} className="h-8" /></td>
-                                <td className="p-2"><Input value={editForm?.title || ''} onChange={(e) => setEditForm({...editForm, title: e.target.value})} className="h-8" /></td>
-                                <td className="p-2 text-right"><Input type="number" value={editForm?.paymoney || ''} onChange={(e) => setEditForm({...editForm, paymoney: e.target.value})} className="h-8" /></td>
-                                <td className="p-2"><Input value={editForm?.addr1 || ''} onChange={(e) => setEditForm({...editForm, addr1: e.target.value})} className="h-8" /></td>
-                                <td className="p-2"><Input value={editForm?.workdate || ''} onChange={(e) => setEditForm({...editForm, workdate: e.target.value})} className="h-8" /></td>
-                                <td className="p-2 text-center"><select className="border rounded px-1 py-1 h-8" value={editForm?.status || 'A'} onChange={(e) => setEditForm({...editForm, status: e.target.value})}><option value="W">승인대기</option><option value="A">승인</option><option value="D">삭제</option></select></td>
-                                <td className="p-2 text-center space-x-1"><Button size="sm" variant="default" onClick={() => handleSaveJob(actualIndex)} disabled={isLoading} data-testid="button-save"><Save className="w-4 h-4" /></Button><Button size="sm" variant="outline" onClick={() => { setEditingIdx(null); setEditForm(null); }} data-testid="button-cancel"><X className="w-4 h-4" /></Button></td>
-                              </>
-                            ) : (
-                              <>
-                                <td className="p-2">{job.username}</td>
-                                <td className="p-2">{job.title}</td>
-                                <td className="p-2 text-right">{job.paymoney ? `${Number(job.paymoney).toLocaleString()}원` : '-'}</td>
-                                <td className="p-2">{`${job.addr1} ${job.addr2}`.trim() || '-'}</td>
-                                <td className="p-2">{formatWorkTime(job.workdate, job.wfdate, job.wtdate)}</td>
-                                <td className="p-2 text-center"><span className={`px-2 py-1 rounded text-xs ${job.status === 'A' ? 'bg-green-100 text-green-800' : job.status === 'W' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}`}>{getStatusLabel(job.status)}</span></td>
-                                <td className="p-2 text-center space-x-1"><Button size="sm" variant="ghost" onClick={() => { setEditingIdx(actualIndex); setEditForm(job); }} data-testid={`button-edit-${job.idx}`}><Edit2 className="w-4 h-4" /></Button><Button size="sm" variant="ghost" onClick={() => handleDeleteJob(actualIndex)} data-testid={`button-delete-${job.idx}`}><Trash2 className="w-4 h-4 text-destructive" /></Button></td>
-                              </>
-                            )}
-                          </tr>
-                        );
-                      })
+                      paginatedJobs.map((job, index) => (
+                        <tr key={job.idx || index} className="border-b hover:bg-slate-50">
+                          <td className="px-4 py-2">{startIdx + index + 1}</td>
+                          <td className="px-4 py-2">{job.username}</td>
+                          <td className="px-4 py-2">{job.title}</td>
+                          <td className="px-4 py-2 max-w-xs truncate">{job.addr1}</td>
+                          <td className="px-4 py-2">{job.paymoney}</td>
+                          <td className="px-4 py-2">{getStatusLabel(job.status)}</td>
+                          <td className="px-4 py-2 text-center">
+                            <div className="flex gap-2 justify-center">
+                              <Button size="sm" variant="outline" onClick={() => handleViewJob(job)} data-testid={`button-view-${job.idx}`}>
+                                <Eye className="w-4 h-4" />
+                              </Button>
+                              <Button size="sm" variant="outline" onClick={() => handleEditJob(job)} data-testid={`button-edit-${job.idx}`}>
+                                <Edit2 className="w-4 h-4" />
+                              </Button>
+                              <Button size="sm" variant="outline" onClick={() => handleDeleteJob(job.idx)} data-testid={`button-delete-${job.idx}`}>
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
                     )}
                   </tbody>
                 </table>
               </div>
 
-              {filteredJobs.length > 0 && totalPages > 1 && (
-                <div className="flex items-center justify-center mt-4 pt-4 gap-2 flex-wrap">
-                  <Button size="sm" variant="outline" onClick={() => setCurrentPage(1)} disabled={currentPage === 1}>처음</Button>
-                  <Button size="sm" variant="outline" onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1}>이전</Button>
-                  {(() => { const pages = []; for (let i = Math.max(1, currentPage - 4); i <= Math.min(totalPages, currentPage + 5); i++) pages.push(i); return pages.map((num) => (<Button key={num} size="sm" variant={currentPage === num ? "default" : "outline"} onClick={() => setCurrentPage(num)} className="min-w-10">{num}</Button>)); })()}
-                  <Button size="sm" variant="outline" onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages}>다음</Button>
-                  <Button size="sm" variant="outline" onClick={() => setCurrentPage(totalPages)} disabled={currentPage === totalPages}>마지막</Button>
+              {totalPages > 1 && (
+                <div className="mt-6 flex items-center justify-center gap-2">
+                  <Button 
+                    size="sm" 
+                    variant="outline"
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(p => p - 1)}
+                  >
+                    이전
+                  </Button>
+                  <span className="px-4 py-2">
+                    {currentPage} / {totalPages}
+                  </span>
+                  <Button 
+                    size="sm" 
+                    variant="outline"
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage(p => p + 1)}
+                  >
+                    다음
+                  </Button>
                 </div>
               )}
             </CardContent>
           </Card>
         </main>
       </div>
+
+      {/* Job Modal */}
+      <Dialog open={modalOpen} onOpenChange={setModalOpen}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>
+              {modalMode === 'add' && '구인정보 추가'}
+              {modalMode === 'edit' && '구인정보 수정'}
+              {modalMode === 'view' && '구인정보 상세'}
+            </DialogTitle>
+            <DialogDescription>
+              {modalMode === 'view' ? '구인정보를 확인하세요.' : '구인정보를 입력하세요.'}
+            </DialogDescription>
+          </DialogHeader>
+
+          {formData && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>구인자명</Label>
+                  <Input 
+                    value={formData.username} 
+                    onChange={(e) => setFormData({...formData, username: e.target.value})}
+                    disabled={modalMode === 'view'}
+                  />
+                </div>
+                <div>
+                  <Label>제목</Label>
+                  <Input 
+                    value={formData.title} 
+                    onChange={(e) => setFormData({...formData, title: e.target.value})}
+                    disabled={modalMode === 'view'}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>회사명</Label>
+                  <Input 
+                    value={formData.comname} 
+                    onChange={(e) => setFormData({...formData, comname: e.target.value})}
+                    disabled={modalMode === 'view'}
+                  />
+                </div>
+                <div>
+                  <Label>고객사명</Label>
+                  <Input 
+                    value={formData.custname} 
+                    onChange={(e) => setFormData({...formData, custname: e.target.value})}
+                    disabled={modalMode === 'view'}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>주소1</Label>
+                  <Input 
+                    value={formData.addr1} 
+                    onChange={(e) => setFormData({...formData, addr1: e.target.value})}
+                    disabled={modalMode === 'view'}
+                  />
+                </div>
+                <div>
+                  <Label>주소2</Label>
+                  <Input 
+                    value={formData.addr2} 
+                    onChange={(e) => setFormData({...formData, addr2: e.target.value})}
+                    disabled={modalMode === 'view'}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>시금</Label>
+                  <Input 
+                    value={formData.paymoney} 
+                    onChange={(e) => setFormData({...formData, paymoney: e.target.value})}
+                    disabled={modalMode === 'view'}
+                  />
+                </div>
+                <div>
+                  <Label>지급방법</Label>
+                  <Input 
+                    value={formData.paymethod} 
+                    onChange={(e) => setFormData({...formData, paymethod: e.target.value})}
+                    disabled={modalMode === 'view'}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>근무날짜</Label>
+                  <Input 
+                    value={formData.workdate} 
+                    onChange={(e) => setFormData({...formData, workdate: e.target.value})}
+                    disabled={modalMode === 'view'}
+                    placeholder="YYYYMMDD"
+                  />
+                </div>
+                <div>
+                  <Label>근무시작</Label>
+                  <Input 
+                    value={formData.wfdate} 
+                    onChange={(e) => setFormData({...formData, wfdate: e.target.value})}
+                    disabled={modalMode === 'view'}
+                    placeholder="YYYYMMDDHHmm"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>근무종료</Label>
+                  <Input 
+                    value={formData.wtdate} 
+                    onChange={(e) => setFormData({...formData, wtdate: e.target.value})}
+                    disabled={modalMode === 'view'}
+                    placeholder="YYYYMMDDHHmm"
+                  />
+                </div>
+                <div>
+                  <Label>근무인원</Label>
+                  <Input 
+                    value={formData.workcount} 
+                    onChange={(e) => setFormData({...formData, workcount: e.target.value})}
+                    disabled={modalMode === 'view'}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>상태</Label>
+                  <Select 
+                    value={formData.status}
+                    onValueChange={(value) => setFormData({...formData, status: value})}
+                    disabled={modalMode === 'view'}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="W">승인대기</SelectItem>
+                      <SelectItem value="A">승인</SelectItem>
+                      <SelectItem value="D">삭제</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label>연령제한</Label>
+                  <Select 
+                    value={formData.con_age}
+                    onValueChange={(value) => setFormData({...formData, con_age: value})}
+                    disabled={modalMode === 'view'}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="N">제한없음</SelectItem>
+                      <SelectItem value="Y">제한있음</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>성별</Label>
+                  <Select 
+                    value={formData.con_sex}
+                    onValueChange={(value) => setFormData({...formData, con_sex: value})}
+                    disabled={modalMode === 'view'}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="M">남</SelectItem>
+                      <SelectItem value="F">여</SelectItem>
+                      <SelectItem value="A">무관</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label>연락처</Label>
+                  <Input 
+                    value={formData.contact} 
+                    onChange={(e) => setFormData({...formData, contact: e.target.value})}
+                    disabled={modalMode === 'view'}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <Label>메모</Label>
+                <Textarea 
+                  value={formData.memo} 
+                  onChange={(e) => setFormData({...formData, memo: e.target.value})}
+                  disabled={modalMode === 'view'}
+                  rows={3}
+                />
+              </div>
+            </div>
+          )}
+
+          <DialogFooter>
+            {modalMode !== 'view' && (
+              <Button onClick={handleSaveJob} disabled={isLoading}>
+                저장
+              </Button>
+            )}
+            {modalMode === 'view' && formData?.idx && (
+              <div className="flex gap-2">
+                <Button onClick={() => handleEditJob(formData)} variant="outline">
+                  수정
+                </Button>
+                <Button onClick={() => handleDeleteJob(formData.idx)} variant="destructive">
+                  삭제
+                </Button>
+              </div>
+            )}
+            <Button onClick={() => setModalOpen(false)} variant="outline">
+              닫기
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
