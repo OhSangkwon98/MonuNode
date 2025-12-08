@@ -202,9 +202,9 @@ export default function AdmLinkMonu() {
   };
 
   const handleViewJob = (job: JobData) => {
-    setFormData(job);
-    setModalMode('view');
-    setModalOpen(true);
+    if (job.idx) {
+      setLocation(`/adm/job-detail/${job.idx}`);
+    }
   };
 
   const handleSaveJob = async () => {
