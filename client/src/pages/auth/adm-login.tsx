@@ -50,12 +50,12 @@ export default function AdmLogin() {
         return;
       }
 
-      // 2. Check permissions for Admin login (A or J)
-      if (member.mb_type !== 'A' && member.mb_type !== 'J') {
+      // 2. Check permissions for Admin login (A, J, or H)
+      if (member.mb_type !== 'A' && member.mb_type !== 'J' && member.mb_type !== 'H') {
         toast({
           variant: "destructive",
           title: "접근 권한 없음",
-          description: "관리자 또는 운영자만 접근할 수 있습니다.",
+          description: "관리자, 운영자, 또는 파트너만 접근할 수 있습니다.",
         });
         setIsLoading(false);
         return;
