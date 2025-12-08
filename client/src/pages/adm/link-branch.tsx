@@ -88,12 +88,18 @@ export default function AdmLinkBranch() {
   const [formData, setFormData] = useState<JobData | null>(null);
   
   const [payMethodOptions, setPayMethodOptions] = useState<Array<{code: string; codenm: string}>>([]);
+  const [statusOptions, setStatusOptions] = useState<Array<{code: string; codenm: string}>>([]);
+  const [ageRestrictionOptions, setAgeRestrictionOptions] = useState<Array<{code: string; codenm: string}>>([]);
+  const [genderOptions, setGenderOptions] = useState<Array<{code: string; codenm: string}>>([]);
 
   useEffect(() => {
     if (user && (user.mb_type === 'H' || user.mb_type === 'A')) {
       loadPageSize();
       loadJobs();
       loadPayMethodOptions();
+      loadStatusOptions();
+      loadAgeRestrictionOptions();
+      loadGenderOptions();
     }
   }, [user]);
 
@@ -108,6 +114,45 @@ export default function AdmLinkBranch() {
       }
     } catch (error) {
       console.error("Failed to load pay method options", error);
+    }
+  };
+
+  const loadStatusOptions = async () => {
+    try {
+      const res = await fetch('/api/codes/group/3');
+      if (res.ok) {
+        const data = await res.json();
+        const filtered = data.filter((item: any) => parseInt(item.code) > 0);
+        setStatusOptions(filtered);
+      }
+    } catch (error) {
+      console.error("Failed to load status options", error);
+    }
+  };
+
+  const loadAgeRestrictionOptions = async () => {
+    try {
+      const res = await fetch('/api/codes/group/4');
+      if (res.ok) {
+        const data = await res.json();
+        const filtered = data.filter((item: any) => parseInt(item.code) > 0);
+        setAgeRestrictionOptions(filtered);
+      }
+    } catch (error) {
+      console.error("Failed to load age restriction options", error);
+    }
+  };
+
+  const loadGenderOptions = async () => {
+    try {
+      const res = await fetch('/api/codes/group/5');
+      if (res.ok) {
+        const data = await res.json();
+        const filtered = data.filter((item: any) => parseInt(item.code) > 0);
+        setGenderOptions(filtered);
+      }
+    } catch (error) {
+      console.error("Failed to load gender options", error);
     }
   };
 
@@ -517,12 +562,25 @@ export default function AdmLinkBranch() {
               {modalMode === 'view' && '구인정보 상세'}
             </DialogTitle>
             <DialogDescription>
-              {modalMode === 'view' ? '구인정보를 확인하세요.' : '구인정보를 입력하세요.'}
+              {modalMode === 'view' ? '구인정보를 확인하세요. 삭제' : '구인정보를 입력하세요.'}
             </DialogDescription>
           </DialogHeader>
 
           {formData && (
             <div className="space-y-2">
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                  <Label>로그인아이디</Label>
+                </div>
+                <div className="w-[75%]">
+                  <Input 
+                    value={formData.userid} 
+                    disabled
+                    className="bg-slate-100"
+                  />
+                </div>
+              </div>
+
               <div className="flex gap-4">
                 <div className="w-[25%]">
                   <Label>구인자명</Label>
@@ -707,9 +765,11 @@ export default function AdmLinkBranch() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="W">승인대기</SelectItem>
-                      <SelectItem value="A">승인</SelectItem>
-                      <SelectItem value="D">삭제</SelectItem>
+                      {statusOptions.map((option) => (
+                        <SelectItem key={option.code} value={option.code}>
+                          {option.codenm}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
@@ -729,8 +789,11 @@ export default function AdmLinkBranch() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="N">제한없음</SelectItem>
-                      <SelectItem value="Y">제한있음</SelectItem>
+                      {ageRestrictionOptions.map((option) => (
+                        <SelectItem key={option.code} value={option.code}>
+                          {option.codenm}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
@@ -750,9 +813,11 @@ export default function AdmLinkBranch() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="M">남</SelectItem>
-                      <SelectItem value="F">여</SelectItem>
-                      <SelectItem value="A">무관</SelectItem>
+                      {genderOptions.map((option) => (
+                        <SelectItem key={option.code} value={option.code}>
+                          {option.codenm}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
