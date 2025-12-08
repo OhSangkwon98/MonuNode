@@ -661,14 +661,21 @@ export default function AdmLinkMonu() {
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
-                  <Label>시금</Label>
+                  <Label>급여</Label>
                 </div>
                 <div className="w-[75%]">
-                  <Input 
-                    value={formData.paymoney} 
-                    onChange={(e) => setFormData({...formData, paymoney: e.target.value})}
-                    disabled={modalMode === 'view'}
-                  />
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={parseInt(formData.paymoney || '0').toLocaleString()}
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Input 
+                      value={formData.paymoney} 
+                      onChange={(e) => setFormData({...formData, paymoney: e.target.value})}
+                    />
+                  )}
                 </div>
               </div>
 
