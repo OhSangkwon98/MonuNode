@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
 import { sql } from "drizzle-orm";
-import { g5Member, g5Code } from "@shared/schema";
+import { g5Member, g5Code, g5Job } from "@shared/schema";
 
 async function seedDatabase() {
   try {
@@ -21,6 +21,58 @@ async function seedDatabase() {
         \`codeval\` varchar(10) NOT NULL DEFAULT '' COMMENT '서브코드 값',
         \`seq\` int(2) NOT NULL DEFAULT '0' COMMENT '그룹코드별 순서',
         \`used\` varchar(1) NOT NULL DEFAULT 'Y' COMMENT '사용여부 사용 Y, 미사용 N',
+        PRIMARY KEY (\`idx\`)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+    `);
+
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS \`g5_job\` (
+        \`idx\` int(11) NOT NULL AUTO_INCREMENT COMMENT '자동생성 idx',
+        \`unid\` varchar(7) NOT NULL DEFAULT '' COMMENT '등록자 unid',
+        \`userid\` varchar(50) NOT NULL DEFAULT '' COMMENT '등록자 id',
+        \`username\` varchar(50) NOT NULL DEFAULT '' COMMENT '사용자명',
+        \`comid\` varchar(13) NOT NULL DEFAULT '' COMMENT '구인대표업체id',
+        \`comname\` varchar(100) NOT NULL DEFAULT '' COMMENT '구인업체명',
+        \`custid\` varchar(7) NOT NULL DEFAULT '' COMMENT '거래처',
+        \`custname\` varchar(100) NOT NULL DEFAULT '' COMMENT '거래처명',
+        \`siteid\` varchar(7) NOT NULL DEFAULT '' COMMENT '거래처현장',
+        \`sitename\` varchar(100) NOT NULL DEFAULT '' COMMENT '거래처현장명',
+        \`transid\` varchar(7) NOT NULL DEFAULT '',
+        \`transname\` varchar(100) NOT NULL DEFAULT '',
+        \`title\` varchar(400) NOT NULL DEFAULT '' COMMENT '제목',
+        \`workcount\` varchar(2) NOT NULL DEFAULT '' COMMENT '구직인원',
+        \`setcount\` int(11) NOT NULL DEFAULT '0',
+        \`wfdate\` varchar(12) NOT NULL DEFAULT '' COMMENT '시작년월일시분',
+        \`wtdate\` varchar(12) NOT NULL DEFAULT '' COMMENT '종료년월일시분',
+        \`workdate\` varchar(8) NOT NULL DEFAULT '' COMMENT '작업일자',
+        \`workclose\` varchar(1) NOT NULL DEFAULT 'N' COMMENT '작업인원 완료여부 Y',
+        \`addr1\` varchar(100) NOT NULL DEFAULT '',
+        \`addr2\` varchar(100) NOT NULL DEFAULT '',
+        \`latitude\` varchar(20) NOT NULL DEFAULT '' COMMENT '위도',
+        \`longitude\` varchar(20) NOT NULL DEFAULT '' COMMENT '경도',
+        \`paymoney\` varchar(8) NOT NULL DEFAULT '' COMMENT '임금',
+        \`paymethod\` varchar(2) NOT NULL DEFAULT '' COMMENT '임금지불방법',
+        \`con_age\` varchar(1) NOT NULL DEFAULT 'N' COMMENT '나이제한여부',
+        \`con_fromage\` varchar(2) NOT NULL DEFAULT '' COMMENT '나이제한시작',
+        \`con_toage\` varchar(2) NOT NULL DEFAULT '' COMMENT '나이제한종료',
+        \`con_par\` varchar(1) NOT NULL DEFAULT 'N' COMMENT '주차가능여부',
+        \`con_blo\` varchar(1) NOT NULL DEFAULT 'Y' COMMENT '혈압',
+        \`con_sex\` varchar(1) NOT NULL DEFAULT 'A' COMMENT '성별 A(모두) ,M(남), W(여)',
+        \`con_con\` varchar(1) NOT NULL DEFAULT 'A' COMMENT '국적 A(모두), L(내국), F(외국)',
+        \`con_bee\` varchar(1) NOT NULL DEFAULT 'N' COMMENT '식비지원여부',
+        \`con_tax\` varchar(1) NOT NULL DEFAULT 'Y' COMMENT '세금포함',
+        \`contact\` varchar(200) NOT NULL DEFAULT '' COMMENT '구인자연락처',
+        \`memo\` varchar(1000) NOT NULL DEFAULT '' COMMENT '내용설명',
+        \`status\` varchar(1) NOT NULL DEFAULT 'A' COMMENT '문서상태 W(승인대기),A(승인),D(삭제)',
+        \`regdate\` datetime NOT NULL DEFAULT '0000-00-00 00:00:00' COMMENT '등록일',
+        \`distance\` varchar(45) NOT NULL DEFAULT '',
+        \`mlevel\` varchar(1) NOT NULL DEFAULT '5',
+        \`slevel\` varchar(1) NOT NULL DEFAULT '0',
+        \`limit_type\` varchar(1) NOT NULL DEFAULT '' COMMENT '구인등록시 구직자가 신규자 무관, 기존출력자 우선 First, 기존출력자만 Limit',
+        \`postingdt\` varchar(12) NOT NULL DEFAULT '' COMMENT '게시시간',
+        \`sigungu\` varchar(5) NOT NULL DEFAULT '',
+        \`mgrade\` varchar(1) NOT NULL DEFAULT '',
+        \`sgrade\` varchar(1) NOT NULL DEFAULT '',
         PRIMARY KEY (\`idx\`)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
     `);

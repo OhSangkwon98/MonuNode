@@ -48,3 +48,56 @@ export const g5Member = mysqlTable("g5_member", {
 export const insertMemberSchema = createInsertSchema(g5Member);
 export type InsertMember = z.infer<typeof insertMemberSchema>;
 export type Member = typeof g5Member.$inferSelect;
+
+export const g5Job = mysqlTable("g5_job", {
+  idx: serial("idx").primaryKey(),
+  unid: varchar("unid", { length: 7 }).notNull().default(''),
+  userid: varchar("userid", { length: 50 }).notNull().default(''),
+  username: varchar("username", { length: 50 }).notNull().default(''),
+  comid: varchar("comid", { length: 13 }).notNull().default(''),
+  comname: varchar("comname", { length: 100 }).notNull().default(''),
+  custid: varchar("custid", { length: 7 }).notNull().default(''),
+  custname: varchar("custname", { length: 100 }).notNull().default(''),
+  siteid: varchar("siteid", { length: 7 }).notNull().default(''),
+  sitename: varchar("sitename", { length: 100 }).notNull().default(''),
+  transid: varchar("transid", { length: 7 }).notNull().default(''),
+  transname: varchar("transname", { length: 100 }).notNull().default(''),
+  title: varchar("title", { length: 400 }).notNull().default(''),
+  workcount: varchar("workcount", { length: 2 }).notNull().default(''),
+  setcount: int("setcount").notNull().default(0),
+  wfdate: varchar("wfdate", { length: 12 }).notNull().default(''),
+  wtdate: varchar("wtdate", { length: 12 }).notNull().default(''),
+  workdate: varchar("workdate", { length: 8 }).notNull().default(''),
+  workclose: varchar("workclose", { length: 1 }).notNull().default('N'),
+  addr1: varchar("addr1", { length: 100 }).notNull().default(''),
+  addr2: varchar("addr2", { length: 100 }).notNull().default(''),
+  latitude: varchar("latitude", { length: 20 }).notNull().default(''),
+  longitude: varchar("longitude", { length: 20 }).notNull().default(''),
+  paymoney: varchar("paymoney", { length: 8 }).notNull().default(''),
+  paymethod: varchar("paymethod", { length: 2 }).notNull().default(''),
+  con_age: varchar("con_age", { length: 1 }).notNull().default('N'),
+  con_fromage: varchar("con_fromage", { length: 2 }).notNull().default(''),
+  con_toage: varchar("con_toage", { length: 2 }).notNull().default(''),
+  con_par: varchar("con_par", { length: 1 }).notNull().default('N'),
+  con_blo: varchar("con_blo", { length: 1 }).notNull().default('Y'),
+  con_sex: varchar("con_sex", { length: 1 }).notNull().default('A'),
+  con_con: varchar("con_con", { length: 1 }).notNull().default('A'),
+  con_bee: varchar("con_bee", { length: 1 }).notNull().default('N'),
+  con_tax: varchar("con_tax", { length: 1 }).notNull().default('Y'),
+  contact: varchar("contact", { length: 200 }).notNull().default(''),
+  memo: varchar("memo", { length: 1000 }).notNull().default(''),
+  status: varchar("status", { length: 1 }).notNull().default('A'),
+  regdate: datetime("regdate").notNull().default(new Date()),
+  distance: varchar("distance", { length: 45 }).notNull().default(''),
+  mlevel: varchar("mlevel", { length: 1 }).notNull().default('5'),
+  slevel: varchar("slevel", { length: 1 }).notNull().default('0'),
+  limit_type: varchar("limit_type", { length: 1 }).notNull().default(''),
+  postingdt: varchar("postingdt", { length: 12 }).notNull().default(''),
+  sigungu: varchar("sigungu", { length: 5 }).notNull().default(''),
+  mgrade: varchar("mgrade", { length: 1 }).notNull().default(''),
+  sgrade: varchar("sgrade", { length: 1 }).notNull().default(''),
+});
+
+export const insertJobSchema = createInsertSchema(g5Job);
+export type InsertJob = z.infer<typeof insertJobSchema>;
+export type Job = typeof g5Job.$inferSelect;
