@@ -125,37 +125,128 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createJob(job: any): Promise<Job> {
-    const [result] = await db.insert(g5Job).values(job);
+    // Call stored procedure to insert job
+    // TODO: Update procedure name and parameters based on your stored procedure
+    const result = await db.execute(sql`
+      CALL sp_insert_job(
+        ${job.unid},
+        ${job.userid},
+        ${job.username},
+        ${job.comid},
+        ${job.comname},
+        ${job.custid},
+        ${job.custname},
+        ${job.siteid},
+        ${job.sitename},
+        ${job.transid},
+        ${job.transname},
+        ${job.title},
+        ${job.workcount},
+        ${job.setcount},
+        ${job.wfdate},
+        ${job.wtdate},
+        ${job.workdate},
+        ${job.workclose},
+        ${job.addr1},
+        ${job.addr2},
+        ${job.latitude},
+        ${job.longitude},
+        ${job.paymoney},
+        ${job.paymethod},
+        ${job.con_age},
+        ${job.con_fromage},
+        ${job.con_toage},
+        ${job.con_par},
+        ${job.con_blo},
+        ${job.con_sex},
+        ${job.con_con},
+        ${job.con_bee},
+        ${job.con_tax},
+        ${job.contact},
+        ${job.memo},
+        ${job.status},
+        ${job.distance},
+        ${job.mlevel},
+        ${job.slevel},
+        ${job.limit_type},
+        ${job.postingdt},
+        ${job.sigungu},
+        ${job.mgrade},
+        ${job.sgrade}
+      )
+    `);
     
-    // Use insertId to fetch the created job
-    const [jobData] = await db.select().from(g5Job).where(eq(g5Job.idx, result.insertId));
-    return jobData;
+    // Fetch the created job (you may need to adjust based on your procedure output)
+    const jobs = await this.getAllJobs();
+    return jobs[jobs.length - 1];
   }
 
   async updateJob(idx: number, job: any): Promise<Job | undefined> {
-    // Filter out fields that shouldn't be updated
+    // Call stored procedure to update job
+    // TODO: Update procedure name and parameters based on your stored procedure
     const { idx: _, regdate, ...updateData } = job;
     
-    // Convert numeric string fields to numbers if they exist
-    const cleanData: any = {};
-    for (const [key, value] of Object.entries(updateData)) {
-      if (value !== undefined && value !== null) {
-        // Convert numeric string fields
-        if (['workcount', 'setcount', 'mlevel', 'slevel'].includes(key) && typeof value === 'string') {
-          cleanData[key] = parseInt(value, 10) || value;
-        } else {
-          cleanData[key] = value;
-        }
-      }
-    }
+    const result = await db.execute(sql`
+      CALL sp_update_job(
+        ${idx},
+        ${updateData.unid},
+        ${updateData.userid},
+        ${updateData.username},
+        ${updateData.comid},
+        ${updateData.comname},
+        ${updateData.custid},
+        ${updateData.custname},
+        ${updateData.siteid},
+        ${updateData.sitename},
+        ${updateData.transid},
+        ${updateData.transname},
+        ${updateData.title},
+        ${updateData.workcount},
+        ${updateData.setcount},
+        ${updateData.wfdate},
+        ${updateData.wtdate},
+        ${updateData.workdate},
+        ${updateData.workclose},
+        ${updateData.addr1},
+        ${updateData.addr2},
+        ${updateData.latitude},
+        ${updateData.longitude},
+        ${updateData.paymoney},
+        ${updateData.paymethod},
+        ${updateData.con_age},
+        ${updateData.con_fromage},
+        ${updateData.con_toage},
+        ${updateData.con_par},
+        ${updateData.con_blo},
+        ${updateData.con_sex},
+        ${updateData.con_con},
+        ${updateData.con_bee},
+        ${updateData.con_tax},
+        ${updateData.contact},
+        ${updateData.memo},
+        ${updateData.status},
+        ${updateData.distance},
+        ${updateData.mlevel},
+        ${updateData.slevel},
+        ${updateData.limit_type},
+        ${updateData.postingdt},
+        ${updateData.sigungu},
+        ${updateData.mgrade},
+        ${updateData.sgrade}
+      )
+    `);
     
-    await db.update(g5Job).set(cleanData).where(eq(g5Job.idx, idx));
+    // Fetch the updated job
     const [jobData] = await db.select().from(g5Job).where(eq(g5Job.idx, idx));
     return jobData;
   }
 
   async deleteJob(idx: number): Promise<boolean> {
-    await db.delete(g5Job).where(eq(g5Job.idx, idx));
+    // Call stored procedure to delete job
+    // TODO: Update procedure name based on your stored procedure
+    const result = await db.execute(sql`
+      CALL sp_delete_job(${idx})
+    `);
     return true;
   }
 }
