@@ -36,10 +36,10 @@ function Router() {
       <Route path="/usr/login" component={UsrLogin} />
       
       <Route path="/adm/dashboard" component={AdmDashboard} />
-      <Route path="/adm/link_code" component={AdmLinkCode} />
-      <Route path="/adm/link_member" component={AdmLinkMember} />
-      <Route path="/adm/link_monu" component={AdmLinkMonu} />
-      <Route path="/adm/link_branch" component={AdmLinkBranch} />
+      <Route path="/adm/link-code" component={AdmLinkCode} />
+      <Route path="/adm/link-member" component={AdmLinkMember} />
+      <Route path="/adm/link-monu" component={AdmLinkMonu} />
+      <Route path="/adm/link-branch" component={AdmLinkBranch} />
       <Route path="/usr/dashboard" component={UsrDashboard} />
       
       <Route path="/" component={() => null} /> {/* Handled by useEffect */}
