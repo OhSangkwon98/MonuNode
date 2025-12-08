@@ -20,6 +20,8 @@ export interface IStorage {
   
   // Job methods
   getAllJobs(): Promise<Job[]>;
+  getJobs(limit: number, offset: number): Promise<Job[]>;
+  getJobsCount(): Promise<number>;
   getJobsByUserId(userId: string): Promise<Job[]>;
 }
 
@@ -110,6 +112,16 @@ export class DatabaseStorage implements IStorage {
   // Job implementation
   async getAllJobs(): Promise<Job[]> {
     return await db.select().from(g5Job);
+  }
+
+  async getJobs(limit: number, offset: number): Promise<Job[]> {
+    return await db.select().from(g5Job).limit(limit).offset(offset);
+  }
+
+  async getJobsCount(): Promise<number> {
+    const result = await db.execute(sql`SELECT COUNT(*) as count FROM g5_job`);
+    // @ts-ignore
+    return result[0][0].count;
   }
 
   async getJobsByUserId(userId: string): Promise<Job[]> {

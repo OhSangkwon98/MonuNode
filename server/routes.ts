@@ -408,16 +408,25 @@ export async function registerRoutes(
     try {
       const comidFilter = req.query.comid as string;
       const comidExclude = req.query.comidNot as string;
+      const limit = parseInt(req.query.limit as string) || 50;
+      const offset = parseInt(req.query.offset as string) || 0;
 
       let jobs;
+      let total = 0;
+
       if (comidFilter) {
         jobs = await storage.getJobsByComid(comidFilter);
+        total = jobs.length;
+        jobs = jobs.slice(offset, offset + limit);
       } else if (comidExclude) {
         jobs = await storage.getJobsByComidNot(comidExclude);
+        total = jobs.length;
+        jobs = jobs.slice(offset, offset + limit);
       } else {
-        jobs = await storage.getAllJobs();
+        jobs = await storage.getJobs(limit, offset);
+        total = await storage.getJobsCount();
       }
-      res.json(jobs);
+      res.json({ jobs, total, limit, offset });
     } catch (error) {
       console.error("Get jobs error:", error);
       res.status(500).json({ message: "구인 정보를 불러오는 중 오류가 발생했습니다." });

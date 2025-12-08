@@ -79,8 +79,9 @@ export default function AdmLinkMonu() {
   
   const [jobs, setJobs] = useState<JobData[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(50);
   const [currentPage, setCurrentPage] = useState(1);
+  const [totalJobs, setTotalJobs] = useState(0);
   const [searchValue, setSearchValue] = useState('');
   
   const [modalOpen, setModalOpen] = useState(false);
@@ -168,14 +169,16 @@ export default function AdmLinkMonu() {
     }
   };
 
-  const loadJobs = async () => {
+  const loadJobs = async (page: number = 1) => {
     setIsLoading(true);
     try {
-      const res = await fetch('/api/jobs?comid=N000001');
+      const offset = (page - 1) * pageSize;
+      const res = await fetch(`/api/jobs?comid=N000001&limit=${pageSize}&offset=${offset}`);
       if (res.ok) {
         const data = await res.json();
-        setJobs(data);
-        setCurrentPage(1);
+        setJobs(data.jobs || []);
+        setTotalJobs(data.total || 0);
+        setCurrentPage(page);
       }
     } catch (error) {
       toast({
