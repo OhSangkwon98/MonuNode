@@ -408,26 +408,85 @@ export default function AdmLinkMonu() {
                 </table>
               </div>
 
-              {totalPages > 1 && (
-                <div className="mt-6 flex items-center justify-center gap-2">
-                  <Button 
-                    size="sm" 
+              {filteredJobs.length > 0 && (
+                <div className="flex items-center justify-center mt-4 pt-4 gap-2 flex-wrap">
+                  <Button
+                    size="sm"
                     variant="outline"
+                    onClick={() => setCurrentPage(1)}
                     disabled={currentPage === 1}
-                    onClick={() => setCurrentPage(p => p - 1)}
+                  >
+                    처음
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                    disabled={currentPage === 1}
                   >
                     이전
                   </Button>
-                  <span className="px-4 py-2">
-                    {currentPage} / {totalPages}
-                  </span>
-                  <Button 
-                    size="sm" 
+                  
+                  {(() => {
+                    const pageNumbers = [];
+                    const maxVisiblePages = 10;
+                    let startPage = Math.max(1, currentPage - 4);
+                    let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+                    
+                    if (endPage - startPage < maxVisiblePages - 1) {
+                      startPage = Math.max(1, endPage - maxVisiblePages + 1);
+                    }
+                    
+                    if (startPage > 1) {
+                      pageNumbers.push(1);
+                      if (startPage > 2) {
+                        pageNumbers.push('...');
+                      }
+                    }
+                    
+                    for (let i = startPage; i <= endPage; i++) {
+                      pageNumbers.push(i);
+                    }
+                    
+                    if (endPage < totalPages) {
+                      if (endPage < totalPages - 1) {
+                        pageNumbers.push('...');
+                      }
+                      pageNumbers.push(totalPages);
+                    }
+                    
+                    return pageNumbers.map((num, idx) => 
+                      num === '...' ? (
+                        <span key={idx} className="text-sm text-muted-foreground">...</span>
+                      ) : (
+                        <Button
+                          key={idx}
+                          size="sm"
+                          variant={currentPage === num ? "default" : "outline"}
+                          onClick={() => setCurrentPage(num as number)}
+                          className="min-w-10"
+                        >
+                          {num}
+                        </Button>
+                      )
+                    );
+                  })()}
+                  
+                  <Button
+                    size="sm"
                     variant="outline"
+                    onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    onClick={() => setCurrentPage(p => p + 1)}
                   >
                     다음
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setCurrentPage(totalPages)}
+                    disabled={currentPage === totalPages}
+                  >
+                    마지막
                   </Button>
                 </div>
               )}
