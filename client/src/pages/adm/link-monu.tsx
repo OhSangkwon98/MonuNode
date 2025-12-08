@@ -398,14 +398,6 @@ export default function AdmLinkMonu() {
               <Building2 className="mr-2 h-4 w-4" />
               모누 타인력
             </Button>
-            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/dashboard')}>
-              <Activity className="mr-2 h-4 w-4" />
-              로그 기록
-            </Button>
-            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/dashboard')}>
-              <Settings className="mr-2 h-4 w-4" />
-              시스템 설정
-            </Button>
           </nav>
         </aside>
 
