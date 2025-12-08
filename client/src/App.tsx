@@ -19,6 +19,7 @@ import SettingsCode from "@/pages/adm/settings/code";
 import SettingsMenu from "@/pages/adm/settings/menu";
 import SettingsEnvironment from "@/pages/adm/settings/environment";
 import SettingsPermissions from "@/pages/adm/settings/permissions";
+import SettingsLogs from "@/pages/adm/settings/logs";
 import UsrDashboard from "@/pages/usr/dashboard";
 import PreviewPage from "@/pages/preview";
 
@@ -48,6 +49,7 @@ function Router() {
       <Route path="/adm/settings/menu" component={SettingsMenu} />
       <Route path="/adm/settings/environment" component={SettingsEnvironment} />
       <Route path="/adm/settings/permissions" component={SettingsPermissions} />
+      <Route path="/adm/settings/logs" component={SettingsLogs} />
       <Route path="/usr/dashboard" component={UsrDashboard} />
       
       <Route path="/" component={() => null} /> {/* Handled by useEffect */}

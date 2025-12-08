@@ -21,7 +21,7 @@ import {
 
 export default function AdmDashboard() {
   const { user, logout } = useAuth();
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
   const [isSystemSettingsOpen, setIsSystemSettingsOpen] = useState(false);
 
   // Protect route
@@ -68,32 +68,28 @@ export default function AdmDashboard() {
         {/* Sidebar */}
         <aside className="w-64 bg-white border-r hidden md:block">
           <nav className="p-4 space-y-1">
-            <Button variant="secondary" className="w-full justify-start">
+            <Button variant={location === '/adm/dashboard' ? 'secondary' : 'ghost'} className="w-full justify-start">
               <LayoutDashboard className="mr-2 h-4 w-4" />
               대시보드
             </Button>
-            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link-member')}>
+            <Button variant={location === '/adm/link-member' ? 'secondary' : 'ghost'} className="w-full justify-start" onClick={() => setLocation('/adm/link-member')}>
               <Users className="mr-2 h-4 w-4" />
               회원 관리
             </Button>
-            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link-monu')}>
+            <Button variant={location === '/adm/link-monu' ? 'secondary' : 'ghost'} className="w-full justify-start" onClick={() => setLocation('/adm/link-monu')}>
               <Briefcase className="mr-2 h-4 w-4" />
               모누 인력
             </Button>
-            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link-branch')}>
+            <Button variant={location === '/adm/link-branch' ? 'secondary' : 'ghost'} className="w-full justify-start" onClick={() => setLocation('/adm/link-branch')}>
               <Building2 className="mr-2 h-4 w-4" />
               모누 타인력
-            </Button>
-            <Button variant="ghost" className="w-full justify-start">
-              <Activity className="mr-2 h-4 w-4" />
-              로그 기록
             </Button>
             
             {/* 시스템 설정 */}
             <Collapsible open={isSystemSettingsOpen} onOpenChange={setIsSystemSettingsOpen}>
               <CollapsibleTrigger asChild>
                 <Button 
-                  variant="ghost" 
+                  variant={location.startsWith('/adm/settings') ? 'secondary' : 'ghost'}
                   className="w-full justify-between"
                   onDoubleClick={(e) => {
                     e.preventDefault();
@@ -110,21 +106,45 @@ export default function AdmDashboard() {
                 </Button>
               </CollapsibleTrigger>
               <CollapsibleContent className="space-y-1 pl-4 mt-1">
-                <Button variant="ghost" className="w-full justify-start pl-4 text-sm" onClick={() => setLocation('/adm/settings/code')}>
+                <Button 
+                  variant={location === '/adm/settings/code' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/code')}
+                >
                   <Code className="mr-2 h-4 w-4" />
                   코드관리
                 </Button>
-                <Button variant="ghost" className="w-full justify-start pl-4 text-sm" onClick={() => setLocation('/adm/settings/menu')}>
+                <Button 
+                  variant={location === '/adm/settings/menu' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/menu')}
+                >
                   <Settings className="mr-2 h-4 w-4" />
                   메뉴관리
                 </Button>
-                <Button variant="ghost" className="w-full justify-start pl-4 text-sm" onClick={() => setLocation('/adm/settings/environment')}>
+                <Button 
+                  variant={location === '/adm/settings/environment' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/environment')}
+                >
                   <Settings className="mr-2 h-4 w-4" />
                   환경 설정
                 </Button>
-                <Button variant="ghost" className="w-full justify-start pl-4 text-sm" onClick={() => setLocation('/adm/settings/permissions')}>
+                <Button 
+                  variant={location === '/adm/settings/permissions' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/permissions')}
+                >
                   <Settings className="mr-2 h-4 w-4" />
                   권한 관리
+                </Button>
+                <Button 
+                  variant={location === '/adm/settings/logs' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/logs')}
+                >
+                  <Activity className="mr-2 h-4 w-4" />
+                  로그 기록
                 </Button>
               </CollapsibleContent>
             </Collapsible>
