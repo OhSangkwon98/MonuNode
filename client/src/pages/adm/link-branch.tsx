@@ -529,10 +529,10 @@ export default function AdmLinkBranch() {
           {formData && (
             <div className="space-y-2">
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>구인자명</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.username} 
                     onChange={(e) => setFormData({...formData, username: e.target.value})}
@@ -542,10 +542,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>제목</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.title} 
                     onChange={(e) => setFormData({...formData, title: e.target.value})}
@@ -555,10 +555,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>회사명</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.comname} 
                     onChange={(e) => setFormData({...formData, comname: e.target.value})}
@@ -568,10 +568,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>고객사명</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.custname} 
                     onChange={(e) => setFormData({...formData, custname: e.target.value})}
@@ -581,10 +581,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>주소1</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.addr1} 
                     onChange={(e) => setFormData({...formData, addr1: e.target.value})}
@@ -594,10 +594,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>주소2</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.addr2} 
                     onChange={(e) => setFormData({...formData, addr2: e.target.value})}
@@ -607,10 +607,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>시금</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.paymoney} 
                     onChange={(e) => setFormData({...formData, paymoney: e.target.value})}
@@ -620,10 +620,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>지급방법</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Select 
                     value={formData.paymethod}
                     onValueChange={(value) => setFormData({...formData, paymethod: value})}
@@ -644,10 +644,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>근무날짜</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.workdate} 
                     onChange={(e) => setFormData({...formData, workdate: e.target.value})}
@@ -658,10 +658,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>근무시작</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.wfdate} 
                     onChange={(e) => setFormData({...formData, wfdate: e.target.value})}
@@ -672,10 +672,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>근무종료</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.wtdate} 
                     onChange={(e) => setFormData({...formData, wtdate: e.target.value})}
@@ -686,10 +686,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>근무인원</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.workcount} 
                     onChange={(e) => setFormData({...formData, workcount: e.target.value})}
@@ -699,10 +699,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>상태</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Select 
                     value={formData.status}
                     onValueChange={(value) => setFormData({...formData, status: value})}
@@ -721,10 +721,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>연령제한</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Select 
                     value={formData.con_age}
                     onValueChange={(value) => setFormData({...formData, con_age: value})}
@@ -742,10 +742,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>성별</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Select 
                     value={formData.con_sex}
                     onValueChange={(value) => setFormData({...formData, con_sex: value})}
@@ -764,10 +764,10 @@ export default function AdmLinkBranch() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-[30%]">
+                <div className="w-[25%]">
                   <Label>연락처</Label>
                 </div>
-                <div className="w-[70%]">
+                <div className="w-[75%]">
                   <Input 
                     value={formData.contact} 
                     onChange={(e) => setFormData({...formData, contact: e.target.value})}
