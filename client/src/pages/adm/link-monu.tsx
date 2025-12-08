@@ -437,7 +437,7 @@ export default function AdmLinkMonu() {
                       <th className="px-4 py-2 text-left">제목</th>
                       <th className="px-4 py-2 text-left">주소</th>
                       <th className="px-4 py-2 text-left">근무시간</th>
-                      <th className="px-4 py-2 text-left">시급</th>
+                      <th className="px-4 py-2 text-left">급여</th>
                       <th className="px-4 py-2 text-left">상태</th>
                     </tr>
                   </thead>
@@ -456,7 +456,7 @@ export default function AdmLinkMonu() {
                           <td className="px-4 py-2 cursor-pointer text-blue-600 hover:underline" onClick={() => { setFormData(job); setModalMode('view'); setModalOpen(true); }} data-testid={`text-title-${job.idx}`}>{job.title}</td>
                           <td className="px-4 py-2 max-w-xs truncate">{job.addr1}</td>
                           <td className="px-4 py-2">{job.workdate ? `${job.workdate.slice(4, 6)}-${job.workdate.slice(6, 8)} ${job.wfdate?.slice(-4, -2)}:${job.wfdate?.slice(-2)} ~ ${job.wtdate?.slice(-4, -2)}:${job.wtdate?.slice(-2)}` : '-'}</td>
-                          <td className="px-4 py-2">{job.paymoney}</td>
+                          <td className="px-4 py-2">{parseInt(job.paymoney || '0').toLocaleString()}</td>
                           <td className="px-4 py-2">{getStatusLabel(job.status)}</td>
                         </tr>
                       ))
