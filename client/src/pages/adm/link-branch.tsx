@@ -379,6 +379,7 @@ export default function AdmLinkBranch() {
                       <th className="px-4 py-2 text-left">구인자명</th>
                       <th className="px-4 py-2 text-left">제목</th>
                       <th className="px-4 py-2 text-left">주소</th>
+                      <th className="px-4 py-2 text-left">근무시간</th>
                       <th className="px-4 py-2 text-left">시급</th>
                       <th className="px-4 py-2 text-left">상태</th>
                     </tr>
@@ -386,7 +387,7 @@ export default function AdmLinkBranch() {
                   <tbody>
                     {paginatedJobs.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                        <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
                           구인정보가 없습니다.
                         </td>
                       </tr>
@@ -397,6 +398,7 @@ export default function AdmLinkBranch() {
                           <td className="px-4 py-2">{job.username}</td>
                           <td className="px-4 py-2 cursor-pointer text-blue-600 hover:underline" onClick={() => handleViewJob(job)} data-testid={`text-title-${job.idx}`}>{job.title}</td>
                           <td className="px-4 py-2 max-w-xs truncate">{job.addr1}</td>
+                          <td className="px-4 py-2">{job.wfdate?.slice(-4) ? `${job.wfdate.slice(-4, -2)}:${job.wfdate.slice(-2)} ~ ${job.wtdate?.slice(-4, -2)}:${job.wtdate?.slice(-2)}` : '-'}</td>
                           <td className="px-4 py-2">{job.paymoney}</td>
                           <td className="px-4 py-2">{getStatusLabel(job.status)}</td>
                         </tr>
