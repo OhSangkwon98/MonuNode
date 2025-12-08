@@ -13,7 +13,12 @@ import {
   Activity,
   Settings,
   Briefcase,
-  Building2
+  Building2,
+  Plus,
+  Edit2,
+  Trash2,
+  Save,
+  X
 } from 'lucide-react';
 
 interface JobData {
@@ -28,6 +33,7 @@ interface JobData {
   wtdate: string;
   status: string;
   userid: string;
+  [key: string]: any;
 }
 
 export default function AdmLinkBranch() {
@@ -40,6 +46,8 @@ export default function AdmLinkBranch() {
   const [pageSize, setPageSize] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchValue, setSearchValue] = useState('');
+  const [editingIdx, setEditingIdx] = useState<number | null>(null);
+  const [editForm, setEditForm] = useState<Partial<JobData> | null>(null);
 
   useEffect(() => {
     if (user && (user.mb_type === 'H' || user.mb_type === 'A')) {
@@ -76,6 +84,117 @@ export default function AdmLinkBranch() {
         variant: "destructive",
         title: "오류",
         description: "구인 정보를 불러오는 중 오류가 발생했습니다."
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleAddJob = () => {
+    const newJob: Partial<JobData> = {
+      username: '',
+      title: '',
+      paymoney: '',
+      addr1: '',
+      addr2: '',
+      workdate: '',
+      wfdate: '',
+      wtdate: '',
+      status: 'A',
+      userid: user?.mb_id || '',
+      unid: user?.mb_unid || '',
+      comname: '',
+      custname: '',
+      sitename: '',
+      transname: '',
+      workcount: '',
+      setcount: 0,
+      con_age: 'N',
+      con_par: 'N',
+      con_blo: 'Y',
+      con_sex: 'A',
+      con_con: 'A',
+      con_bee: 'N',
+      con_tax: 'Y',
+      contact: '',
+      memo: '',
+      distance: '',
+      mlevel: '5',
+      slevel: '0'
+    };
+    setJobs([...jobs, newJob as JobData]);
+    setEditingIdx(jobs.length);
+    setEditForm(newJob);
+  };
+
+  const handleSaveJob = async (index: number) => {
+    if (!editForm?.title) {
+      toast({
+        variant: "destructive",
+        title: "오류",
+        description: "제목을 입력해주세요."
+      });
+      return;
+    }
+
+    try {
+      setIsLoading(true);
+      const method = editForm.idx ? 'PATCH' : 'POST';
+      const endpoint = editForm.idx ? `/api/jobs/${editForm.idx}` : '/api/jobs';
+      
+      const res = await fetch(endpoint, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editForm)
+      });
+
+      if (res.ok) {
+        const savedJob = await res.json();
+        const updated = [...jobs];
+        updated[index] = savedJob;
+        setJobs(updated);
+        setEditingIdx(null);
+        setEditForm(null);
+        toast({
+          title: "성공",
+          description: "구인 정보가 저장되었습니다."
+        });
+      }
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "오류",
+        description: "구인 정보를 저장하는 중 오류가 발생했습니다."
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleDeleteJob = async (index: number) => {
+    const job = jobs[index];
+    if (!job.idx) {
+      setJobs(jobs.filter((_, i) => i !== index));
+      return;
+    }
+
+    if (!confirm('삭제하시겠습니까?')) return;
+
+    try {
+      setIsLoading(true);
+      const res = await fetch(`/api/jobs/${job.idx}`, { method: 'DELETE' });
+      if (res.ok) {
+        setJobs(jobs.filter((_, i) => i !== index));
+        toast({
+          title: "성공",
+          description: "구인 정보가 삭제되었습니다."
+        });
+      }
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "오류",
+        description: "구인 정보를 삭제하는 중 오류가 발생했습니다."
       });
     } finally {
       setIsLoading(false);
@@ -179,6 +298,10 @@ export default function AdmLinkBranch() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>모누 타인력 - 총 {filteredJobs.length}건</CardTitle>
+              <Button size="sm" onClick={handleAddJob} data-testid="button-add-job">
+                <Plus className="w-4 h-4 mr-2" />
+                추가
+              </Button>
             </CardHeader>
             <CardContent>
               <div className="mb-4 p-4 bg-slate-50 rounded-lg flex gap-3 items-center">
@@ -205,34 +328,46 @@ export default function AdmLinkBranch() {
                       <th className="text-left p-2 font-bold">위치</th>
                       <th className="text-left p-2 font-bold">근무시간</th>
                       <th className="text-center p-2 font-bold">상태</th>
+                      <th className="text-center p-2 font-bold">작업</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredJobs.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="text-center p-4 text-muted-foreground">
+                        <td colSpan={7} className="text-center p-4 text-muted-foreground">
                           조회된 구인 정보가 없습니다.
                         </td>
                       </tr>
                     ) : (
-                      paginatedJobs.map((job) => (
-                        <tr key={job.idx} className="border-b hover:bg-slate-50" data-testid={`row-job-${job.idx}`}>
-                          <td className="p-2">{job.username}</td>
-                          <td className="p-2">{job.title}</td>
-                          <td className="p-2 text-right">{job.paymoney ? `${Number(job.paymoney).toLocaleString()}원` : '-'}</td>
-                          <td className="p-2">{`${job.addr1} ${job.addr2}`.trim() || '-'}</td>
-                          <td className="p-2">{formatWorkTime(job.workdate, job.wfdate, job.wtdate)}</td>
-                          <td className="p-2 text-center">
-                            <span className={`px-2 py-1 rounded text-xs ${
-                              job.status === 'A' ? 'bg-green-100 text-green-800' :
-                              job.status === 'W' ? 'bg-yellow-100 text-yellow-800' :
-                              'bg-red-100 text-red-800'
-                            }`}>
-                              {getStatusLabel(job.status)}
-                            </span>
-                          </td>
-                        </tr>
-                      ))
+                      paginatedJobs.map((job, index) => {
+                        const actualIndex = jobs.indexOf(job);
+                        const isEditing = editingIdx === actualIndex;
+                        return (
+                          <tr key={actualIndex} className={`border-b hover:bg-slate-50 ${isEditing ? 'bg-blue-50' : ''}`} data-testid={`row-job-${job.idx}`}>
+                            {isEditing ? (
+                              <>
+                                <td className="p-2"><Input size={1} value={editForm?.username || ''} onChange={(e) => setEditForm({...editForm, username: e.target.value})} className="h-8" /></td>
+                                <td className="p-2"><Input value={editForm?.title || ''} onChange={(e) => setEditForm({...editForm, title: e.target.value})} className="h-8" /></td>
+                                <td className="p-2 text-right"><Input type="number" value={editForm?.paymoney || ''} onChange={(e) => setEditForm({...editForm, paymoney: e.target.value})} className="h-8" /></td>
+                                <td className="p-2"><Input value={editForm?.addr1 || ''} onChange={(e) => setEditForm({...editForm, addr1: e.target.value})} className="h-8" /></td>
+                                <td className="p-2"><Input value={editForm?.workdate || ''} onChange={(e) => setEditForm({...editForm, workdate: e.target.value})} className="h-8" /></td>
+                                <td className="p-2 text-center"><select className="border rounded px-1 py-1 h-8" value={editForm?.status || 'A'} onChange={(e) => setEditForm({...editForm, status: e.target.value})}><option value="W">승인대기</option><option value="A">승인</option><option value="D">삭제</option></select></td>
+                                <td className="p-2 text-center space-x-1"><Button size="sm" variant="default" onClick={() => handleSaveJob(actualIndex)} disabled={isLoading} data-testid="button-save"><Save className="w-4 h-4" /></Button><Button size="sm" variant="outline" onClick={() => { setEditingIdx(null); setEditForm(null); }} data-testid="button-cancel"><X className="w-4 h-4" /></Button></td>
+                              </>
+                            ) : (
+                              <>
+                                <td className="p-2">{job.username}</td>
+                                <td className="p-2">{job.title}</td>
+                                <td className="p-2 text-right">{job.paymoney ? `${Number(job.paymoney).toLocaleString()}원` : '-'}</td>
+                                <td className="p-2">{`${job.addr1} ${job.addr2}`.trim() || '-'}</td>
+                                <td className="p-2">{formatWorkTime(job.workdate, job.wfdate, job.wtdate)}</td>
+                                <td className="p-2 text-center"><span className={`px-2 py-1 rounded text-xs ${job.status === 'A' ? 'bg-green-100 text-green-800' : job.status === 'W' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}`}>{getStatusLabel(job.status)}</span></td>
+                                <td className="p-2 text-center space-x-1"><Button size="sm" variant="ghost" onClick={() => { setEditingIdx(actualIndex); setEditForm(job); }} data-testid={`button-edit-${job.idx}`}><Edit2 className="w-4 h-4" /></Button><Button size="sm" variant="ghost" onClick={() => handleDeleteJob(actualIndex)} data-testid={`button-delete-${job.idx}`}><Trash2 className="w-4 h-4 text-destructive" /></Button></td>
+                              </>
+                            )}
+                          </tr>
+                        );
+                      })
                     )}
                   </tbody>
                 </table>
@@ -240,66 +375,11 @@ export default function AdmLinkBranch() {
 
               {filteredJobs.length > 0 && totalPages > 1 && (
                 <div className="flex items-center justify-center mt-4 pt-4 gap-2 flex-wrap">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setCurrentPage(1)}
-                    disabled={currentPage === 1}
-                  >
-                    처음
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                    disabled={currentPage === 1}
-                  >
-                    이전
-                  </Button>
-                  
-                  {(() => {
-                    const pageNumbers = [];
-                    const maxVisiblePages = 10;
-                    let startPage = Math.max(1, currentPage - 4);
-                    let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
-                    
-                    if (endPage - startPage < maxVisiblePages - 1) {
-                      startPage = Math.max(1, endPage - maxVisiblePages + 1);
-                    }
-                    
-                    for (let i = startPage; i <= endPage; i++) {
-                      pageNumbers.push(i);
-                    }
-                    
-                    return pageNumbers.map((num) => (
-                      <Button
-                        key={num}
-                        size="sm"
-                        variant={currentPage === num ? "default" : "outline"}
-                        onClick={() => setCurrentPage(num)}
-                        className="min-w-10"
-                      >
-                        {num}
-                      </Button>
-                    ));
-                  })()}
-                  
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                    disabled={currentPage === totalPages}
-                  >
-                    다음
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setCurrentPage(totalPages)}
-                    disabled={currentPage === totalPages}
-                  >
-                    마지막
-                  </Button>
+                  <Button size="sm" variant="outline" onClick={() => setCurrentPage(1)} disabled={currentPage === 1}>처음</Button>
+                  <Button size="sm" variant="outline" onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1}>이전</Button>
+                  {(() => { const pages = []; for (let i = Math.max(1, currentPage - 4); i <= Math.min(totalPages, currentPage + 5); i++) pages.push(i); return pages.map((num) => (<Button key={num} size="sm" variant={currentPage === num ? "default" : "outline"} onClick={() => setCurrentPage(num)} className="min-w-10">{num}</Button>)); })()}
+                  <Button size="sm" variant="outline" onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages}>다음</Button>
+                  <Button size="sm" variant="outline" onClick={() => setCurrentPage(totalPages)} disabled={currentPage === totalPages}>마지막</Button>
                 </div>
               )}
             </CardContent>

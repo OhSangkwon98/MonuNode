@@ -123,6 +123,17 @@ export class DatabaseStorage implements IStorage {
     const [jobData] = await db.select().from(g5Job).where(eq(g5Job.idx, result.insertId));
     return jobData;
   }
+
+  async updateJob(idx: number, job: any): Promise<Job | undefined> {
+    await db.update(g5Job).set(job).where(eq(g5Job.idx, idx));
+    const [jobData] = await db.select().from(g5Job).where(eq(g5Job.idx, idx));
+    return jobData;
+  }
+
+  async deleteJob(idx: number): Promise<boolean> {
+    await db.delete(g5Job).where(eq(g5Job.idx, idx));
+    return true;
+  }
 }
 
 export const storage = new DatabaseStorage();

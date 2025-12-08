@@ -425,5 +425,40 @@ export async function registerRoutes(
     }
   });
 
+  app.post("/api/jobs", async (req, res) => {
+    try {
+      const job = await storage.createJob(req.body);
+      res.status(201).json(job);
+    } catch (error) {
+      console.error("Create job error:", error);
+      res.status(500).json({ message: "구인 정보를 생성하는 중 오류가 발생했습니다." });
+    }
+  });
+
+  app.patch("/api/jobs/:idx", async (req, res) => {
+    try {
+      const idx = parseInt(req.params.idx);
+      const updated = await storage.updateJob(idx, req.body);
+      if (!updated) {
+        return res.status(404).json({ message: "구인 정보를 찾을 수 없습니다." });
+      }
+      res.json(updated);
+    } catch (error) {
+      console.error("Update job error:", error);
+      res.status(500).json({ message: "구인 정보를 수정하는 중 오류가 발생했습니다." });
+    }
+  });
+
+  app.delete("/api/jobs/:idx", async (req, res) => {
+    try {
+      const idx = parseInt(req.params.idx);
+      const deleted = await storage.deleteJob(idx);
+      res.json({ success: deleted });
+    } catch (error) {
+      console.error("Delete job error:", error);
+      res.status(500).json({ message: "구인 정보를 삭제하는 중 오류가 발생했습니다." });
+    }
+  });
+
   return httpServer;
 }
