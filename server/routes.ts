@@ -285,8 +285,13 @@ export async function registerRoutes(
   // Member management APIs
   app.get("/api/members", async (req, res) => {
     try {
-      const members = await storage.getAllMembers();
-      res.json(members);
+      const limit = parseInt(req.query.limit as string) || 50;
+      const offset = parseInt(req.query.offset as string) || 0;
+
+      const members = await storage.getMembers(limit, offset);
+      const total = await storage.getMembersCount();
+
+      res.json({ members, total, limit, offset });
     } catch (error) {
       console.error("Get members error:", error);
       res.status(500).json({ message: "회원을 불러오는 중 오류가 발생했습니다." });

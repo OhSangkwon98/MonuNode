@@ -59,8 +59,9 @@ export default function AdmLinkMember() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<'add' | 'edit' | 'view'>('add');
   const [formData, setFormData] = useState<Partial<MemberData>>({});
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(50);
   const [currentPage, setCurrentPage] = useState(1);
+  const [totalMembers, setTotalMembers] = useState(0);
   const [searchType, setSearchType] = useState('mb_name');
   const [searchValue, setSearchValue] = useState('');
   const [bankOptions, setBankOptions] = useState<Array<{code: string; codenm: string}>>([]);
@@ -98,14 +99,16 @@ export default function AdmLinkMember() {
     }
   };
 
-  const loadMembers = async () => {
+  const loadMembers = async (page: number = 1) => {
     setIsLoading(true);
     try {
-      const res = await fetch('/api/members');
+      const offset = (page - 1) * pageSize;
+      const res = await fetch(`/api/members?limit=${pageSize}&offset=${offset}`);
       if (res.ok) {
         const data = await res.json();
-        setMembers(data);
-        setCurrentPage(1);
+        setMembers(data.members || []);
+        setTotalMembers(data.total || 0);
+        setCurrentPage(page);
       }
     } catch (error) {
       toast({

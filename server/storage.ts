@@ -8,6 +8,8 @@ export interface IStorage {
   // Member methods
   getMember(id: string): Promise<Member | undefined>;
   getAllMembers(): Promise<Member[]>;
+  getMembers(limit: number, offset: number): Promise<Member[]>;
+  getMembersCount(): Promise<number>;
   createMember(member: InsertMember): Promise<Member>;
   updateMember(idx: number, member: Partial<Member>): Promise<Member | undefined>;
   
@@ -59,6 +61,16 @@ export class DatabaseStorage implements IStorage {
 
   async getAllMembers(): Promise<Member[]> {
     return await db.select().from(g5Member);
+  }
+
+  async getMembers(limit: number, offset: number): Promise<Member[]> {
+    return await db.select().from(g5Member).limit(limit).offset(offset);
+  }
+
+  async getMembersCount(): Promise<number> {
+    const result = await db.execute(sql`SELECT COUNT(*) as count FROM g5_member`);
+    // @ts-ignore
+    return result[0][0].count;
   }
 
   async createMember(insertMember: InsertMember): Promise<Member> {
