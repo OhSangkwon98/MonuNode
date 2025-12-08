@@ -41,7 +41,7 @@ function Router() {
       <Route path="/adm/link-member" component={AdmLinkMember} />
       <Route path="/adm/link-monu" component={AdmLinkMonu} />
       <Route path="/adm/link-branch" component={AdmLinkBranch} />
-      <Route path="/adm/job-detail/:idx" component={JobDetail as any} />
+      <Route path="/adm/job-detail/:idx" component={JobDetail} />
       <Route path="/usr/dashboard" component={UsrDashboard} />
       
       <Route path="/" component={() => null} /> {/* Handled by useEffect */}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/auth';
-import { useLocation } from 'wouter';
+import { useLocation, RouteComponentProps } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -58,7 +58,8 @@ interface JobData {
   sgrade: string;
 }
 
-export default function JobDetail({ idx }: { idx: string }) {
+export default function JobDetail(props: RouteComponentProps<{ idx: string }>) {
+  const idx = props.params.idx;
   const { user, logout } = useAuth();
   const [location, setLocation] = useLocation();
   const { toast } = useToast();
