@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/auth';
-import { useLocation, RouteComponentProps } from 'wouter';
+import { useLocation, useRoute } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -58,8 +58,9 @@ interface JobData {
   sgrade: string;
 }
 
-export default function JobDetail(props: RouteComponentProps<{ idx: string }>) {
-  const idx = props.params.idx;
+export default function JobDetail() {
+  const [match, params] = useRoute('/adm/job-detail/:idx');
+  const idx = params?.idx || '';
   const { user, logout } = useAuth();
   const [location, setLocation] = useLocation();
   const { toast } = useToast();
@@ -70,11 +71,11 @@ export default function JobDetail(props: RouteComponentProps<{ idx: string }>) {
   const [payMethodOptions, setPayMethodOptions] = useState<Array<{code: string; codenm: string}>>([]);
 
   useEffect(() => {
-    if (user && (user.mb_type === 'J' || user.mb_type === 'A' || user.mb_type === 'H')) {
+    if (user && (user.mb_type === 'J' || user.mb_type === 'A' || user.mb_type === 'H') && idx && match) {
       loadJobDetail();
       loadPayMethodOptions();
     }
-  }, [user, idx]);
+  }, [user, idx, match]);
 
   const loadPayMethodOptions = async () => {
     try {
