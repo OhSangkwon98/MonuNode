@@ -59,7 +59,7 @@ export default function AdmLinkCode() {
       const res = await fetch('/api/codes/parent');
       if (res.ok) {
         const data = await res.json();
-        setParentCodes(data.sort((a: CodeData, b: CodeData) => a.seq - b.seq));
+        setParentCodes(data.sort((a: CodeData, b: CodeData) => a.group - b.group));
       }
     } catch (error) {
       toast({

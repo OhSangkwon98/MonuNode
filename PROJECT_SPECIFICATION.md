@@ -16,6 +16,29 @@
 
 ---
 
+## 🎯 최근 완료된 작업 (Session 18 - 최종 업데이트)
+
+### 7️⃣ 코드분류 정렬 기준 변경 (Code Classification Sort Order)
+**상태:** ✅ 완료
+
+**목적:** 코드관리 페이지에서 코드분류(parent codes) 정렬 기준을 `group asc`로 설정
+
+**변경 사항:**
+- 파일: `client/src/pages/adm/link-code.tsx`
+- 정렬 기준: `seq` → `group` (오름차순)
+- 효과: 코드분류가 group 번호 순서대로 정렬됨
+
+**코드 변경:**
+```typescript
+// Before
+setParentCodes(data.sort((a: CodeData, b: CodeData) => a.seq - b.seq));
+
+// After
+setParentCodes(data.sort((a: CodeData, b: CodeData) => a.group - b.group));
+```
+
+---
+
 ## 🎯 최근 완료된 작업 (Session 18)
 
 ### 1️⃣ 은행 코드 로드 기능 (Add Bank Options)
