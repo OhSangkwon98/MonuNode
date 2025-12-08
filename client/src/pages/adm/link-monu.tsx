@@ -378,9 +378,9 @@ export default function AdmLinkMonu() {
                       <th className="px-4 py-2 text-left">번호</th>
                       <th className="px-4 py-2 text-left">구인자명</th>
                       <th className="px-4 py-2 text-left">제목</th>
+                      <th className="px-4 py-2 text-left">주소</th>
                       <th className="px-4 py-2 text-left">시급</th>
                       <th className="px-4 py-2 text-left">상태</th>
-                      <th className="px-4 py-2 text-center">작업</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -396,18 +396,9 @@ export default function AdmLinkMonu() {
                           <td className="px-4 py-2">{startIdx + index + 1}</td>
                           <td className="px-4 py-2">{job.username}</td>
                           <td className="px-4 py-2 cursor-pointer text-blue-600 hover:underline" onClick={() => handleViewJob(job)} data-testid={`text-title-${job.idx}`}>{job.title}</td>
+                          <td className="px-4 py-2 max-w-xs truncate">{job.addr1}</td>
                           <td className="px-4 py-2">{job.paymoney}</td>
                           <td className="px-4 py-2">{getStatusLabel(job.status)}</td>
-                          <td className="px-4 py-2 text-center">
-                            <div className="flex gap-2 justify-center">
-                              <Button size="sm" variant="outline" onClick={() => handleEditJob(job)} data-testid={`button-edit-${job.idx}`}>
-                                <Edit2 className="w-4 h-4" />
-                              </Button>
-                              <Button size="sm" variant="outline" onClick={() => handleDeleteJob(job.idx)} data-testid={`button-delete-${job.idx}`}>
-                                <Trash2 className="w-4 h-4" />
-                              </Button>
-                            </div>
-                          </td>
                         </tr>
                       ))
                     )}
