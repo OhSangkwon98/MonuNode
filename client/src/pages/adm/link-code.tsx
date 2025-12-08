@@ -48,7 +48,7 @@ export default function AdmLinkCode() {
   const [editForm, setEditForm] = useState<Partial<CodeData> | null>(null);
 
   useEffect(() => {
-    if (user && (user.mb_type === 'A' || user.mb_type === 'J')) {
+    if (user && (user.mb_type === 'A' || user.mb_type === 'J' || user.mb_type === 'H')) {
       loadParentCodes();
     }
   }, []);
@@ -235,7 +235,7 @@ export default function AdmLinkCode() {
     }
   };
 
-  if (!user || (user.mb_type !== 'A' && user.mb_type !== 'J')) {
+  if (!user || (user.mb_type !== 'A' && user.mb_type !== 'J' && user.mb_type !== 'H')) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">

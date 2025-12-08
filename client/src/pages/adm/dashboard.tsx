@@ -69,40 +69,30 @@ export default function AdmDashboard() {
               <LayoutDashboard className="mr-2 h-4 w-4" />
               대시보드
             </Button>
-            {(user.mb_type === 'A' || user.mb_type === 'J') && (
-              <>
-                <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_member')}>
-                  <Users className="mr-2 h-4 w-4" />
-                  회원 관리
-                </Button>
-                <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_code')}>
-                  <Code className="mr-2 h-4 w-4" />
-                  코드 관리
-                </Button>
-                <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_monu')}>
-                  <Briefcase className="mr-2 h-4 w-4" />
-                  모누 인력
-                </Button>
-                <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_branch')}>
-                  <Building2 className="mr-2 h-4 w-4" />
-                  모누 타인력
-                </Button>
-                <Button variant="ghost" className="w-full justify-start">
-                  <Activity className="mr-2 h-4 w-4" />
-                  로그 기록
-                </Button>
-                <Button variant="ghost" className="w-full justify-start">
-                  <Settings className="mr-2 h-4 w-4" />
-                  시스템 설정
-                </Button>
-              </>
-            )}
-            {user.mb_type === 'H' && (
-              <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_branch')}>
-                <Building2 className="mr-2 h-4 w-4" />
-                모누 타인력
-              </Button>
-            )}
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_member')}>
+              <Users className="mr-2 h-4 w-4" />
+              회원 관리
+            </Button>
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_code')}>
+              <Code className="mr-2 h-4 w-4" />
+              코드 관리
+            </Button>
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_monu')}>
+              <Briefcase className="mr-2 h-4 w-4" />
+              모누 인력
+            </Button>
+            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link_branch')}>
+              <Building2 className="mr-2 h-4 w-4" />
+              모누 타인력
+            </Button>
+            <Button variant="ghost" className="w-full justify-start">
+              <Activity className="mr-2 h-4 w-4" />
+              로그 기록
+            </Button>
+            <Button variant="ghost" className="w-full justify-start">
+              <Settings className="mr-2 h-4 w-4" />
+              시스템 설정
+            </Button>
           </nav>
         </aside>
 

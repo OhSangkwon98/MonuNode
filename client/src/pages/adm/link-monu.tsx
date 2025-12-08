@@ -42,7 +42,7 @@ export default function AdmLinkMonu() {
   const [searchValue, setSearchValue] = useState('');
 
   useEffect(() => {
-    if (user && (user.mb_type === 'J' || user.mb_type === 'A')) {
+    if (user && (user.mb_type === 'J' || user.mb_type === 'A' || user.mb_type === 'H')) {
       loadPageSize();
       loadJobs();
     }
@@ -97,7 +97,7 @@ export default function AdmLinkMonu() {
     }
   };
 
-  if (!user || (user.mb_type !== 'J' && user.mb_type !== 'A')) {
+  if (!user || (user.mb_type !== 'J' && user.mb_type !== 'A' && user.mb_type !== 'H')) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
