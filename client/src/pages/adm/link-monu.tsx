@@ -762,7 +762,7 @@ export default function AdmLinkMonu() {
                     disabled={modalMode === 'view'}
                   >
                     <SelectTrigger>
-                      <SelectValue />
+                      <SelectValue placeholder="상태를 선택하세요" />
                     </SelectTrigger>
                     <SelectContent>
                       {statusOptions.map((option) => (
@@ -786,7 +786,7 @@ export default function AdmLinkMonu() {
                     disabled={modalMode === 'view'}
                   >
                     <SelectTrigger>
-                      <SelectValue />
+                      <SelectValue placeholder="연령제한을 선택하세요" />
                     </SelectTrigger>
                     <SelectContent>
                       {ageRestrictionOptions.map((option) => (
@@ -810,7 +810,7 @@ export default function AdmLinkMonu() {
                     disabled={modalMode === 'view'}
                   >
                     <SelectTrigger>
-                      <SelectValue />
+                      <SelectValue placeholder="성별을 선택하세요" />
                     </SelectTrigger>
                     <SelectContent>
                       {genderOptions.map((option) => (
