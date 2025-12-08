@@ -394,9 +394,6 @@ export default function AdmLinkCode() {
                                     }}>
                                       <Edit2 className="w-4 h-4" />
                                     </Button>
-                                    <Button size="sm" variant="ghost" onClick={() => handleDeleteCode(index, true)}>
-                                      <Trash2 className="w-4 h-4 text-destructive" />
-                                    </Button>
                                   </td>
                                 </>
                               )}
