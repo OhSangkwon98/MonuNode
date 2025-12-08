@@ -109,7 +109,7 @@ export default function AdmLinkMonu() {
   const loadJobs = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch('/api/jobs?comid=N00001');
+      const res = await fetch('/api/jobs?comid=N000001');
       if (res.ok) {
         const data = await res.json();
         setJobs(data);
