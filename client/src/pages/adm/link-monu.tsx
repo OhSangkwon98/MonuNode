@@ -561,9 +561,6 @@ export default function AdmLinkMonu() {
               {modalMode === 'edit' && '구인정보 수정'}
               {modalMode === 'view' && '구인정보 상세'}
             </DialogTitle>
-            <DialogDescription>
-              {modalMode === 'view' ? '구인정보를 확인하세요. 삭제' : '구인정보를 입력하세요.'}
-            </DialogDescription>
           </DialogHeader>
 
           {formData && (
