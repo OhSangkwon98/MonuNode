@@ -42,7 +42,7 @@ export default function AdmLinkBranch() {
   const [searchValue, setSearchValue] = useState('');
 
   useEffect(() => {
-    if (user && user.mb_type === 'H') {
+    if (user && (user.mb_type === 'H' || user.mb_type === 'A')) {
       loadPageSize();
       loadJobs();
     }
@@ -99,7 +99,7 @@ export default function AdmLinkBranch() {
     }
   };
 
-  if (!user || user.mb_type !== 'H') {
+  if (!user || (user.mb_type !== 'H' && user.mb_type !== 'A')) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
