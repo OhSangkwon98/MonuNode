@@ -125,10 +125,11 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createJob(job: any): Promise<Job> {
-    // Call stored procedure to insert job
-    // TODO: Update procedure name and parameters based on your stored procedure
+    // Call stored procedure with 'create' action
     const result = await db.execute(sql`
-      CALL sp_insert_job(
+      CALL sp_pro_job(
+        'create',
+        NULL,
         ${job.unid},
         ${job.userid},
         ${job.username},
@@ -176,18 +177,18 @@ export class DatabaseStorage implements IStorage {
       )
     `);
     
-    // Fetch the created job (you may need to adjust based on your procedure output)
+    // Fetch the created job
     const jobs = await this.getAllJobs();
     return jobs[jobs.length - 1];
   }
 
   async updateJob(idx: number, job: any): Promise<Job | undefined> {
-    // Call stored procedure to update job
-    // TODO: Update procedure name and parameters based on your stored procedure
+    // Call stored procedure with 'update' action
     const { idx: _, regdate, ...updateData } = job;
     
     const result = await db.execute(sql`
-      CALL sp_update_job(
+      CALL sp_pro_job(
+        'update',
         ${idx},
         ${updateData.unid},
         ${updateData.userid},
@@ -242,10 +243,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteJob(idx: number): Promise<boolean> {
-    // Call stored procedure to delete job
-    // TODO: Update procedure name based on your stored procedure
+    // Call stored procedure with 'delete' action
     const result = await db.execute(sql`
-      CALL sp_delete_job(${idx})
+      CALL sp_pro_job('delete', ${idx})
     `);
     return true;
   }
