@@ -116,6 +116,14 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(g5Job).where(eq(g5Job.userid, userId));
   }
 
+  async getJobsByComid(comid: string): Promise<Job[]> {
+    return await db.select().from(g5Job).where(eq(g5Job.comid, comid));
+  }
+
+  async getJobsByComidNot(comid: string): Promise<Job[]> {
+    return await db.select().from(g5Job).where(sql`${g5Job.comid} != ${comid}`);
+  }
+
   async createJob(job: any): Promise<Job> {
     const [result] = await db.insert(g5Job).values(job);
     

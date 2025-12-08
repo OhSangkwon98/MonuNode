@@ -109,7 +109,7 @@ export default function AdmLinkBranch() {
   const loadJobs = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch(`/api/jobs?userid=${user?.mb_id}`);
+      const res = await fetch('/api/jobs?comidNot=N00001');
       if (res.ok) {
         const data = await res.json();
         setJobs(data);
