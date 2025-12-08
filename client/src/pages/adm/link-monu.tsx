@@ -862,14 +862,9 @@ export default function AdmLinkMonu() {
               </Button>
             )}
             {modalMode === 'view' && formData?.idx && (
-              <div className="flex gap-2">
-                <Button onClick={() => handleEditJob(formData)} variant="outline">
-                  수정
-                </Button>
-                <Button onClick={() => handleDeleteJob(formData.idx)} variant="destructive">
-                  삭제
-                </Button>
-              </div>
+              <Button onClick={() => handleEditJob(formData)} variant="outline">
+                수정
+              </Button>
             )}
             <Button onClick={() => setModalOpen(false)} variant="outline">
               닫기
