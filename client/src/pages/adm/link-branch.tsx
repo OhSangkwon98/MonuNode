@@ -527,18 +527,25 @@ export default function AdmLinkBranch() {
           </DialogHeader>
 
           {formData && (
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
+            <div className="space-y-2">
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>구인자명</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.username} 
                     onChange={(e) => setFormData({...formData, username: e.target.value})}
                     disabled={modalMode === 'view'}
                   />
                 </div>
-                <div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>제목</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.title} 
                     onChange={(e) => setFormData({...formData, title: e.target.value})}
@@ -547,17 +554,24 @@ export default function AdmLinkBranch() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>회사명</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.comname} 
                     onChange={(e) => setFormData({...formData, comname: e.target.value})}
                     disabled={modalMode === 'view'}
                   />
                 </div>
-                <div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>고객사명</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.custname} 
                     onChange={(e) => setFormData({...formData, custname: e.target.value})}
@@ -566,17 +580,24 @@ export default function AdmLinkBranch() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>주소1</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.addr1} 
                     onChange={(e) => setFormData({...formData, addr1: e.target.value})}
                     disabled={modalMode === 'view'}
                   />
                 </div>
-                <div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>주소2</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.addr2} 
                     onChange={(e) => setFormData({...formData, addr2: e.target.value})}
@@ -585,17 +606,24 @@ export default function AdmLinkBranch() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>시금</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.paymoney} 
                     onChange={(e) => setFormData({...formData, paymoney: e.target.value})}
                     disabled={modalMode === 'view'}
                   />
                 </div>
-                <div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>지급방법</Label>
+                </div>
+                <div className="w-[70%]">
                   <Select 
                     value={formData.paymethod}
                     onValueChange={(value) => setFormData({...formData, paymethod: value})}
@@ -615,9 +643,11 @@ export default function AdmLinkBranch() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>근무날짜</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.workdate} 
                     onChange={(e) => setFormData({...formData, workdate: e.target.value})}
@@ -625,8 +655,13 @@ export default function AdmLinkBranch() {
                     placeholder="YYYYMMDD"
                   />
                 </div>
-                <div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>근무시작</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.wfdate} 
                     onChange={(e) => setFormData({...formData, wfdate: e.target.value})}
@@ -636,9 +671,11 @@ export default function AdmLinkBranch() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>근무종료</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.wtdate} 
                     onChange={(e) => setFormData({...formData, wtdate: e.target.value})}
@@ -646,8 +683,13 @@ export default function AdmLinkBranch() {
                     placeholder="YYYYMMDDHHmm"
                   />
                 </div>
-                <div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>근무인원</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.workcount} 
                     onChange={(e) => setFormData({...formData, workcount: e.target.value})}
@@ -656,9 +698,11 @@ export default function AdmLinkBranch() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>상태</Label>
+                </div>
+                <div className="w-[70%]">
                   <Select 
                     value={formData.status}
                     onValueChange={(value) => setFormData({...formData, status: value})}
@@ -674,8 +718,13 @@ export default function AdmLinkBranch() {
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>연령제한</Label>
+                </div>
+                <div className="w-[70%]">
                   <Select 
                     value={formData.con_age}
                     onValueChange={(value) => setFormData({...formData, con_age: value})}
@@ -692,9 +741,11 @@ export default function AdmLinkBranch() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>성별</Label>
+                </div>
+                <div className="w-[70%]">
                   <Select 
                     value={formData.con_sex}
                     onValueChange={(value) => setFormData({...formData, con_sex: value})}
@@ -710,8 +761,13 @@ export default function AdmLinkBranch() {
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[30%]">
                   <Label>연락처</Label>
+                </div>
+                <div className="w-[70%]">
                   <Input 
                     value={formData.contact} 
                     onChange={(e) => setFormData({...formData, contact: e.target.value})}
@@ -720,13 +776,13 @@ export default function AdmLinkBranch() {
                 </div>
               </div>
 
-              <div>
-                <Label>메모</Label>
+              <div className="w-full">
                 <Textarea 
                   value={formData.memo} 
                   onChange={(e) => setFormData({...formData, memo: e.target.value})}
                   disabled={modalMode === 'view'}
                   rows={3}
+                  placeholder="메모"
                 />
               </div>
             </div>
