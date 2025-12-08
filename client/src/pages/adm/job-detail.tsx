@@ -59,10 +59,10 @@ interface JobData {
 }
 
 export default function JobDetail() {
-  const [match, params] = useRoute('/adm/job-detail/:idx');
-  const idx = params?.idx || '';
+  const [location] = useLocation();
+  const idx = location?.split('/').pop() || '';
   const { user, logout } = useAuth();
-  const [location, setLocation] = useLocation();
+  const [, setLocation] = useLocation();
   const { toast } = useToast();
 
   const [formData, setFormData] = useState<JobData | null>(null);
@@ -71,11 +71,11 @@ export default function JobDetail() {
   const [payMethodOptions, setPayMethodOptions] = useState<Array<{code: string; codenm: string}>>([]);
 
   useEffect(() => {
-    if (user && (user.mb_type === 'J' || user.mb_type === 'A' || user.mb_type === 'H') && idx && match) {
+    if (user && (user.mb_type === 'J' || user.mb_type === 'A' || user.mb_type === 'H') && idx) {
       loadJobDetail();
       loadPayMethodOptions();
     }
-  }, [user, idx, match]);
+  }, [user, idx]);
 
   const loadPayMethodOptions = async () => {
     try {
