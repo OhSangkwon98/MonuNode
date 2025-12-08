@@ -9,6 +9,9 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { format, addDays, parseISO } from 'date-fns';
 import { 
   LayoutDashboard,
   LogOut, 
@@ -739,22 +742,29 @@ export default function AdmLinkBranch() {
                   <Label>지급방법</Label>
                 </div>
                 <div className="w-[75%]">
-                  <Select 
-                    value={formData.paymethod}
-                    onValueChange={(value) => setFormData({...formData, paymethod: value})}
-                    disabled={modalMode === 'view'}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {payMethodOptions.map((option) => (
-                        <SelectItem key={option.code} value={option.code}>
-                          {option.codenm}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={formData.paymethod} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Select 
+                      value={formData.paymethod}
+                      onValueChange={(value) => setFormData({...formData, paymethod: value})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {payMethodOptions.map((option) => (
+                          <SelectItem key={option.code} value={option.code}>
+                            {option.codenm}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
                 </div>
               </div>
 
@@ -763,12 +773,38 @@ export default function AdmLinkBranch() {
                   <Label>근무날짜</Label>
                 </div>
                 <div className="w-[75%]">
-                  <Input 
-                    value={formData.workdate} 
-                    onChange={(e) => setFormData({...formData, workdate: e.target.value})}
-                    disabled={modalMode === 'view'}
-                    placeholder="YYYYMMDD"
-                  />
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={formData.workdate ? formData.workdate.slice(0, 4) + '-' + formData.workdate.slice(4, 6) + '-' + formData.workdate.slice(6, 8) : ''} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button variant="outline" className="w-full justify-start text-left">
+                          {formData.workdate ? format(parseISO(formData.workdate.slice(0, 4) + '-' + formData.workdate.slice(4, 6) + '-' + formData.workdate.slice(6, 8)), 'yyyy-MM-dd') : '날짜선택'}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={formData.workdate ? parseISO(formData.workdate.slice(0, 4) + '-' + formData.workdate.slice(4, 6) + '-' + formData.workdate.slice(6, 8)) : undefined}
+                          onSelect={(date) => {
+                            if (date) {
+                              setFormData({...formData, workdate: format(date, 'yyyyMMdd')});
+                            }
+                          }}
+                          disabled={(date) => {
+                            const today = new Date();
+                            today.setHours(0, 0, 0, 0);
+                            const maxDate = addDays(new Date(today), 3);
+                            return date < today || date > maxDate;
+                          }}
+                        />
+                      </PopoverContent>
+                    </Popover>
+                  )}
                 </div>
               </div>
 
@@ -777,12 +813,55 @@ export default function AdmLinkBranch() {
                   <Label>근무시작</Label>
                 </div>
                 <div className="w-[75%]">
-                  <Input 
-                    value={formData.wfdate} 
-                    onChange={(e) => setFormData({...formData, wfdate: e.target.value})}
-                    disabled={modalMode === 'view'}
-                    placeholder="YYYYMMDDHHmm"
-                  />
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={formData.wfdate ? formData.wfdate.slice(8, 10) + ':' + formData.wfdate.slice(10, 12) : ''} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <div className="flex gap-2">
+                      <Select
+                        value={formData.wfdate ? formData.wfdate.slice(8, 10) : '00'}
+                        onValueChange={(value) => {
+                          const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
+                          const minutes = formData.wfdate?.slice(10, 12) || '00';
+                          setFormData({...formData, wfdate: baseDate + value + minutes});
+                        }}
+                      >
+                        <SelectTrigger className="w-20">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {Array.from({length: 12}, (_, i) => i * 2).map((hour) => (
+                            <SelectItem key={hour} value={String(hour).padStart(2, '0')}>
+                              {String(hour).padStart(2, '0')}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <span className="flex items-center">:</span>
+                      <Select
+                        value={formData.wfdate ? formData.wfdate.slice(10, 12) : '00'}
+                        onValueChange={(value) => {
+                          const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
+                          const hours = formData.wfdate?.slice(8, 10) || '00';
+                          setFormData({...formData, wfdate: baseDate + hours + value});
+                        }}
+                      >
+                        <SelectTrigger className="w-20">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {Array.from({length: 6}, (_, i) => i * 10).map((minute) => (
+                            <SelectItem key={minute} value={String(minute).padStart(2, '0')}>
+                              {String(minute).padStart(2, '0')}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -791,12 +870,55 @@ export default function AdmLinkBranch() {
                   <Label>근무종료</Label>
                 </div>
                 <div className="w-[75%]">
-                  <Input 
-                    value={formData.wtdate} 
-                    onChange={(e) => setFormData({...formData, wtdate: e.target.value})}
-                    disabled={modalMode === 'view'}
-                    placeholder="YYYYMMDDHHmm"
-                  />
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={formData.wtdate ? formData.wtdate.slice(8, 10) + ':' + formData.wtdate.slice(10, 12) : ''} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <div className="flex gap-2">
+                      <Select
+                        value={formData.wtdate ? formData.wtdate.slice(8, 10) : '00'}
+                        onValueChange={(value) => {
+                          const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
+                          const minutes = formData.wtdate?.slice(10, 12) || '00';
+                          setFormData({...formData, wtdate: baseDate + value + minutes});
+                        }}
+                      >
+                        <SelectTrigger className="w-20">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {Array.from({length: 12}, (_, i) => i * 2).map((hour) => (
+                            <SelectItem key={hour} value={String(hour).padStart(2, '0')}>
+                              {String(hour).padStart(2, '0')}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <span className="flex items-center">:</span>
+                      <Select
+                        value={formData.wtdate ? formData.wtdate.slice(10, 12) : '00'}
+                        onValueChange={(value) => {
+                          const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
+                          const hours = formData.wtdate?.slice(8, 10) || '00';
+                          setFormData({...formData, wtdate: baseDate + hours + value});
+                        }}
+                      >
+                        <SelectTrigger className="w-20">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {Array.from({length: 6}, (_, i) => i * 10).map((minute) => (
+                            <SelectItem key={minute} value={String(minute).padStart(2, '0')}>
+                              {String(minute).padStart(2, '0')}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -805,11 +927,29 @@ export default function AdmLinkBranch() {
                   <Label>근무인원</Label>
                 </div>
                 <div className="w-[75%]">
-                  <Input 
-                    value={formData.workcount} 
-                    onChange={(e) => setFormData({...formData, workcount: e.target.value})}
-                    disabled={modalMode === 'view'}
-                  />
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={formData.workcount} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Select 
+                      value={formData.workcount}
+                      onValueChange={(value) => setFormData({...formData, workcount: value})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="인원선택" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {Array.from({length: 15}, (_, i) => i + 1).map((num) => (
+                          <SelectItem key={num} value={String(num)}>
+                            {num}명
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
                 </div>
               </div>
 
@@ -818,22 +958,29 @@ export default function AdmLinkBranch() {
                   <Label>상태</Label>
                 </div>
                 <div className="w-[75%]">
-                  <Select 
-                    value={formData.status}
-                    onValueChange={(value) => setFormData({...formData, status: value})}
-                    disabled={modalMode === 'view'}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="상태를 선택하세요" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {statusOptions.map((option) => (
-                        <SelectItem key={option.code} value={option.code}>
-                          {option.codenm}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={formData.status} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Select 
+                      value={formData.status}
+                      onValueChange={(value) => setFormData({...formData, status: value})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="상태를 선택하세요" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {statusOptions.map((option) => (
+                          <SelectItem key={option.code} value={option.code}>
+                            {option.codenm}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
                 </div>
               </div>
 
@@ -842,22 +989,29 @@ export default function AdmLinkBranch() {
                   <Label>연령제한</Label>
                 </div>
                 <div className="w-[75%]">
-                  <Select 
-                    value={formData.con_age}
-                    onValueChange={(value) => setFormData({...formData, con_age: value})}
-                    disabled={modalMode === 'view'}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="연령제한을 선택하세요" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {ageRestrictionOptions.map((option) => (
-                        <SelectItem key={option.code} value={option.code}>
-                          {option.codenm}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={formData.con_age} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Select 
+                      value={formData.con_age}
+                      onValueChange={(value) => setFormData({...formData, con_age: value})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="연령제한을 선택하세요" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {ageRestrictionOptions.map((option) => (
+                          <SelectItem key={option.code} value={option.code}>
+                            {option.codenm}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
                 </div>
               </div>
 
@@ -866,22 +1020,29 @@ export default function AdmLinkBranch() {
                   <Label>성별</Label>
                 </div>
                 <div className="w-[75%]">
-                  <Select 
-                    value={formData.con_sex}
-                    onValueChange={(value) => setFormData({...formData, con_sex: value})}
-                    disabled={modalMode === 'view'}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="성별을 선택하세요" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {genderOptions.map((option) => (
-                        <SelectItem key={option.code} value={option.code}>
-                          {option.codenm}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={formData.con_sex} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Select 
+                      value={formData.con_sex}
+                      onValueChange={(value) => setFormData({...formData, con_sex: value})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="성별을 선택하세요" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {genderOptions.map((option) => (
+                          <SelectItem key={option.code} value={option.code}>
+                            {option.codenm}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
                 </div>
               </div>
 
@@ -892,8 +1053,9 @@ export default function AdmLinkBranch() {
                 <div className="w-[75%]">
                   <Input 
                     value={formData.contact} 
-                    onChange={(e) => setFormData({...formData, contact: e.target.value})}
+                    onChange={(e) => setFormData({...formData, contact: e.target.value.replace(/\D/g, '')})}
                     disabled={modalMode === 'view'}
+                    placeholder="숫자만 입력"
                   />
                 </div>
               </div>
