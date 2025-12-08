@@ -122,7 +122,7 @@ export default function AdmLinkMonu() {
       const res = await fetch('/api/codes/group/3');
       if (res.ok) {
         const data = await res.json();
-        const filtered = data.filter((item: any) => parseInt(item.code) > 0);
+        const filtered = data.filter((item: any) => item.code !== "0");
         setStatusOptions(filtered);
       }
     } catch (error) {
@@ -135,7 +135,7 @@ export default function AdmLinkMonu() {
       const res = await fetch('/api/codes/group/4');
       if (res.ok) {
         const data = await res.json();
-        const filtered = data.filter((item: any) => parseInt(item.code) > 0);
+        const filtered = data.filter((item: any) => item.code !== "0");
         setAgeRestrictionOptions(filtered);
       }
     } catch (error) {
@@ -148,7 +148,7 @@ export default function AdmLinkMonu() {
       const res = await fetch('/api/codes/group/5');
       if (res.ok) {
         const data = await res.json();
-        const filtered = data.filter((item: any) => parseInt(item.code) > 0);
+        const filtered = data.filter((item: any) => item.code !== "0");
         setGenderOptions(filtered);
       }
     } catch (error) {
