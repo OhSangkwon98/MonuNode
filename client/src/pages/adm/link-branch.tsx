@@ -21,8 +21,10 @@ import {
   Plus,
   Edit2,
   Trash2,
-  Eye
+  Eye,
+  ChevronDown
 } from 'lucide-react';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
 interface JobData {
   idx?: number;
@@ -74,7 +76,7 @@ interface JobData {
 
 export default function AdmLinkBranch() {
   const { user, logout } = useAuth();
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
   const { toast } = useToast();
   
   const [jobs, setJobs] = useState<JobData[]>([]);
@@ -83,6 +85,7 @@ export default function AdmLinkBranch() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalJobs, setTotalJobs] = useState(0);
   const [searchValue, setSearchValue] = useState('');
+  const [isSystemSettingsOpen, setIsSystemSettingsOpen] = useState(false);
   
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<'add' | 'edit' | 'view'>('add');
@@ -386,10 +389,6 @@ export default function AdmLinkBranch() {
               <Users className="mr-2 h-4 w-4" />
               회원 관리
             </Button>
-            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link-code')}>
-              <Code className="mr-2 h-4 w-4" />
-              코드 관리
-            </Button>
             <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link-monu')}>
               <Briefcase className="mr-2 h-4 w-4" />
               모누 인력
@@ -398,6 +397,70 @@ export default function AdmLinkBranch() {
               <Building2 className="mr-2 h-4 w-4" />
               모누 타인력
             </Button>
+
+            {/* 시스템 설정 */}
+            <Collapsible open={isSystemSettingsOpen} onOpenChange={setIsSystemSettingsOpen}>
+              <CollapsibleTrigger asChild>
+                <Button 
+                  variant={location.startsWith('/adm/settings') ? 'secondary' : 'ghost'}
+                  className="w-full justify-between"
+                  onDoubleClick={(e) => {
+                    e.preventDefault();
+                    setIsSystemSettingsOpen(!isSystemSettingsOpen);
+                  }}
+                >
+                  <div className="flex items-center">
+                    <Settings className="mr-2 h-4 w-4" />
+                    시스템 설정
+                  </div>
+                  <ChevronDown 
+                    className={`h-4 w-4 transition-transform ${isSystemSettingsOpen ? 'rotate-180' : ''}`}
+                  />
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent className="space-y-1 pl-4 mt-1">
+                <Button 
+                  variant={location === '/adm/settings/code' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/code')}
+                >
+                  <Code className="mr-2 h-4 w-4" />
+                  코드관리
+                </Button>
+                <Button 
+                  variant={location === '/adm/settings/menu' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/menu')}
+                >
+                  <Settings className="mr-2 h-4 w-4" />
+                  메뉴관리
+                </Button>
+                <Button 
+                  variant={location === '/adm/settings/environment' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/environment')}
+                >
+                  <Settings className="mr-2 h-4 w-4" />
+                  환경 설정
+                </Button>
+                <Button 
+                  variant={location === '/adm/settings/permissions' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/permissions')}
+                >
+                  <Settings className="mr-2 h-4 w-4" />
+                  권한 관리
+                </Button>
+                <Button 
+                  variant={location === '/adm/settings/logs' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/logs')}
+                >
+                  <Activity className="mr-2 h-4 w-4" />
+                  로그 기록
+                </Button>
+              </CollapsibleContent>
+            </Collapsible>
           </nav>
         </aside>
 
