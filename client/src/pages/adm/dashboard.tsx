@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { getRoleName } from '@/lib/api';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { 
   LayoutDashboard, 
   Users, 
@@ -20,6 +21,7 @@ import {
 export default function AdmDashboard() {
   const { user, logout } = useAuth();
   const [, setLocation] = useLocation();
+  const [isSystemSettingsOpen, setIsSystemSettingsOpen] = useState(false);
 
   // Protect route
   if (!user || (user.mb_type !== 'A' && user.mb_type !== 'J' && user.mb_type !== 'H')) {
@@ -87,25 +89,34 @@ export default function AdmDashboard() {
             </Button>
             
             {/* 시스템 설정 */}
-            <div className="pt-2 mt-2 border-t">
-              <div className="text-xs font-semibold text-slate-600 px-2 py-1 mb-1">시스템 설정</div>
-              <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/code')}>
-                <Code className="mr-2 h-4 w-4" />
-                코드관리
-              </Button>
-              <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/menu')}>
-                <Settings className="mr-2 h-4 w-4" />
-                메뉴관리
-              </Button>
-              <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/environment')}>
-                <Settings className="mr-2 h-4 w-4" />
-                환경 설정
-              </Button>
-              <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/permissions')}>
-                <Settings className="mr-2 h-4 w-4" />
-                권한 관리
-              </Button>
-            </div>
+            <Collapsible open={isSystemSettingsOpen} onOpenChange={setIsSystemSettingsOpen} className="pt-2 mt-2 border-t">
+              <CollapsibleTrigger asChild>
+                <div 
+                  className="text-xs font-semibold text-slate-600 px-2 py-1 mb-1 cursor-pointer hover:bg-slate-100 rounded"
+                  onDoubleClick={() => setIsSystemSettingsOpen(!isSystemSettingsOpen)}
+                >
+                  시스템 설정
+                </div>
+              </CollapsibleTrigger>
+              <CollapsibleContent className="space-y-1">
+                <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/code')}>
+                  <Code className="mr-2 h-4 w-4" />
+                  코드관리
+                </Button>
+                <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/menu')}>
+                  <Settings className="mr-2 h-4 w-4" />
+                  메뉴관리
+                </Button>
+                <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/environment')}>
+                  <Settings className="mr-2 h-4 w-4" />
+                  환경 설정
+                </Button>
+                <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/permissions')}>
+                  <Settings className="mr-2 h-4 w-4" />
+                  권한 관리
+                </Button>
+              </CollapsibleContent>
+            </Collapsible>
           </nav>
         </aside>
 
