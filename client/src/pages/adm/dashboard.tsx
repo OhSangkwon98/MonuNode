@@ -73,10 +73,6 @@ export default function AdmDashboard() {
               <Users className="mr-2 h-4 w-4" />
               회원 관리
             </Button>
-            <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link-code')}>
-              <Code className="mr-2 h-4 w-4" />
-              코드 관리
-            </Button>
             <Button variant="ghost" className="w-full justify-start" onClick={() => setLocation('/adm/link-monu')}>
               <Briefcase className="mr-2 h-4 w-4" />
               모누 인력
@@ -89,10 +85,27 @@ export default function AdmDashboard() {
               <Activity className="mr-2 h-4 w-4" />
               로그 기록
             </Button>
-            <Button variant="ghost" className="w-full justify-start">
-              <Settings className="mr-2 h-4 w-4" />
-              시스템 설정
-            </Button>
+            
+            {/* 시스템 설정 */}
+            <div className="pt-2 mt-2 border-t">
+              <div className="text-xs font-semibold text-slate-600 px-2 py-1 mb-1">시스템 설정</div>
+              <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/code')}>
+                <Code className="mr-2 h-4 w-4" />
+                코드관리
+              </Button>
+              <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/menu')}>
+                <Settings className="mr-2 h-4 w-4" />
+                메뉴관리
+              </Button>
+              <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/environment')}>
+                <Settings className="mr-2 h-4 w-4" />
+                환경 설정
+              </Button>
+              <Button variant="ghost" className="w-full justify-start pl-6 text-sm" onClick={() => setLocation('/adm/settings/permissions')}>
+                <Settings className="mr-2 h-4 w-4" />
+                권한 관리
+              </Button>
+            </div>
           </nav>
         </aside>
 

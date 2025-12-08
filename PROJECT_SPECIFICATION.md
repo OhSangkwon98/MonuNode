@@ -16,7 +16,54 @@
 
 ---
 
-## 🎯 최근 완료된 작업 (Session 18 - 최종 업데이트)
+## 🎯 최근 완료된 작업 (Session 18-19 - 최종 업데이트)
+
+### 8️⃣ 시스템 설정 하위메뉴 추가 (System Settings Submenu)
+**상태:** ✅ 완료
+
+**목적:** 관리자 대시보드의 좌측 메뉴 "시스템 설정"을 확장 가능한 메뉴로 변경
+
+**구현 구조:**
+```
+시스템 설정
+├─ 코드관리 (/adm/settings/code)
+├─ 메뉴관리 (/adm/settings/menu)
+├─ 환경 설정 (/adm/settings/environment)
+└─ 권한 관리 (/adm/settings/permissions)
+```
+
+**변경 사항:**
+- 파일: `client/src/pages/adm/dashboard.tsx`
+  - "시스템 설정" 섹션 추가 (separator line으로 구분)
+  - 4개 하위메뉴 버튼 추가
+  - 메뉴 들여쓰기 스타일 적용 (pl-6)
+
+- 파일: `client/src/pages/adm/settings/code.tsx` (신규)
+  - 기존 link-code.tsx의 코드 관리 기능을 settings 경로로 이동
+  - 동일한 기능 유지 (코드 분류, 코드 목록 관리)
+
+- 파일: `client/src/pages/adm/settings/menu.tsx` (신규)
+  - 메뉴관리 페이지 (placeholder, 추후 구현)
+
+- 파일: `client/src/pages/adm/settings/environment.tsx` (신규)
+  - 환경 설정 페이지 (placeholder, 추후 구현)
+
+- 파일: `client/src/pages/adm/settings/permissions.tsx` (신규)
+  - 권한 관리 페이지 (placeholder, 추후 구현)
+
+- 파일: `client/src/App.tsx`
+  - 4개 새로운 라우트 추가
+  - Import 문 추가
+
+**API 경로:**
+| 페이지 | 경로 | 상태 |
+|--------|------|------|
+| 코드관리 | `/adm/settings/code` | ✅ 완성 |
+| 메뉴관리 | `/adm/settings/menu` | 🔧 준비중 |
+| 환경 설정 | `/adm/settings/environment` | 🔧 준비중 |
+| 권한 관리 | `/adm/settings/permissions` | 🔧 준비중 |
+
+---
 
 ### 7️⃣ 코드분류 정렬 기준 변경 (Code Classification Sort Order)
 **상태:** ✅ 완료

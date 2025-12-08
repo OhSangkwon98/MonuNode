@@ -15,6 +15,10 @@ import AdmLinkCode from "@/pages/adm/link-code";
 import AdmLinkMember from "@/pages/adm/link-member";
 import AdmLinkMonu from "@/pages/adm/link-monu";
 import AdmLinkBranch from "@/pages/adm/link-branch";
+import SettingsCode from "@/pages/adm/settings/code";
+import SettingsMenu from "@/pages/adm/settings/menu";
+import SettingsEnvironment from "@/pages/adm/settings/environment";
+import SettingsPermissions from "@/pages/adm/settings/permissions";
 import UsrDashboard from "@/pages/usr/dashboard";
 import PreviewPage from "@/pages/preview";
 
@@ -40,6 +44,10 @@ function Router() {
       <Route path="/adm/link-member" component={AdmLinkMember} />
       <Route path="/adm/link-monu" component={AdmLinkMonu} />
       <Route path="/adm/link-branch" component={AdmLinkBranch} />
+      <Route path="/adm/settings/code" component={SettingsCode} />
+      <Route path="/adm/settings/menu" component={SettingsMenu} />
+      <Route path="/adm/settings/environment" component={SettingsEnvironment} />
+      <Route path="/adm/settings/permissions" component={SettingsPermissions} />
       <Route path="/usr/dashboard" component={UsrDashboard} />
       
       <Route path="/" component={() => null} /> {/* Handled by useEffect */}
