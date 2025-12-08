@@ -574,7 +574,7 @@ export default function AdmLinkMonu() {
                 </div>
                 <div className="w-[75%]">
                   <Input 
-                    value={formData.userid} 
+                    value={user?.mb_id || ''} 
                     disabled
                     className="bg-slate-100"
                   />
