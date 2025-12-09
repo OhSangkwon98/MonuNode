@@ -858,7 +858,7 @@ export default function AdmLinkMonu() {
                       value={formData.paymethod}
                       onValueChange={(value) => setFormData({...formData, paymethod: value})}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger className="w-40">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -1026,7 +1026,7 @@ export default function AdmLinkMonu() {
                       value={formData.workcount}
                       onValueChange={(value) => setFormData({...formData, workcount: value})}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger className="w-24">
                         <SelectValue placeholder="인원선택" />
                       </SelectTrigger>
                       <SelectContent className="max-h-[240px] overflow-y-auto">
