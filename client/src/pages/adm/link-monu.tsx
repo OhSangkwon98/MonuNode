@@ -602,12 +602,12 @@ export default function AdmLinkMonu() {
                           <td className="px-4 py-2">{job.username}</td>
                           <td className="px-4 py-2 cursor-pointer text-blue-600 hover:underline" onClick={() => { setFormData(job); setModalMode('view'); setModalOpen(true); }} data-testid={`text-title-${job.idx}`}>{job.title}</td>
                           <td className="px-4 py-2">{job.workcount}</td>
-                          <td className="px-4 py-2">{job.mlevel}~{job.slevel}</td>
+                          <td className="px-4 py-2">{job.mlevel}.{job.slevel}</td>
                           <td className="px-4 py-2">{job.con_age === 'Y' ? `${job.con_fromage}~${job.con_toage}` : '-'}</td>
                           <td className="px-4 py-2 max-w-xs truncate">{job.addr1}</td>
                           <td className="px-4 py-2">{job.workdate ? `${job.workdate.slice(4, 6)}-${job.workdate.slice(6, 8)} ${job.wfdate?.slice(-4, -2)}:${job.wfdate?.slice(-2)} ~ ${job.wtdate?.slice(-4, -2)}:${job.wtdate?.slice(-2)}` : '-'}</td>
                           <td className="px-4 py-2">{parseInt(job.paymoney || '0').toLocaleString()}</td>
-                          <td className="px-4 py-2">{job.regdate ? job.regdate.slice(0, 10) : (job.postingdt ? job.postingdt.slice(0, 10) : '-')}</td>
+                          <td className="px-4 py-2">{job.regdate ? `${job.regdate.slice(2, 4)}-${job.regdate.slice(4, 6)}-${job.regdate.slice(6, 8)} ${job.regdate.slice(8, 10)}:${job.regdate.slice(10, 12)}` : (job.postingdt ? `${job.postingdt.slice(2, 4)}-${job.postingdt.slice(4, 6)}-${job.postingdt.slice(6, 8)} ${job.postingdt.slice(8, 10)}:${job.postingdt.slice(10, 12)}` : '-')}</td>
                           <td className="px-4 py-2">{getStatusLabel(job.status)}</td>
                         </tr>
                       ))
