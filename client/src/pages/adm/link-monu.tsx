@@ -1242,7 +1242,7 @@ export default function AdmLinkMonu() {
                       onValueChange={(value) => setFormData({...formData, con_bee: value})}
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder="선택" />
+                        <SelectValue placeholder="선택">{getCodeName(beeOptions, formData.con_bee || '2')}</SelectValue>
                       </SelectTrigger>
                       <SelectContent className="max-h-[240px] overflow-y-auto">
                         {beeOptions.map((option) => (
@@ -1273,7 +1273,7 @@ export default function AdmLinkMonu() {
                       onValueChange={(value) => setFormData({...formData, con_par: value})}
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder="선택" />
+                        <SelectValue placeholder="선택">{getCodeName(parOptions, formData.con_par || '2')}</SelectValue>
                       </SelectTrigger>
                       <SelectContent className="max-h-[240px] overflow-y-auto">
                         {parOptions.map((option) => (
@@ -1304,7 +1304,7 @@ export default function AdmLinkMonu() {
                       onValueChange={(value) => setFormData({...formData, con_blo: value})}
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder="선택" />
+                        <SelectValue placeholder="선택">{getCodeName(bloOptions, formData.con_blo || '2')}</SelectValue>
                       </SelectTrigger>
                       <SelectContent className="max-h-[240px] overflow-y-auto">
                         {bloOptions.map((option) => (
@@ -1335,7 +1335,7 @@ export default function AdmLinkMonu() {
                       onValueChange={(value) => setFormData({...formData, con_tax: value})}
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder="선택" />
+                        <SelectValue placeholder="선택">{getCodeName(taxOptions, formData.con_tax || '1')}</SelectValue>
                       </SelectTrigger>
                       <SelectContent className="max-h-[240px] overflow-y-auto">
                         {taxOptions.map((option) => (
@@ -1366,7 +1366,7 @@ export default function AdmLinkMonu() {
                       onValueChange={(value) => setFormData({...formData, con_con: value})}
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder="선택" />
+                        <SelectValue placeholder="선택">{getCodeName(conOptions, formData.con_con || '1')}</SelectValue>
                       </SelectTrigger>
                       <SelectContent className="max-h-[240px] overflow-y-auto">
                         {conOptions.map((option) => (
