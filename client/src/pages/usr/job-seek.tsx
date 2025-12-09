@@ -200,10 +200,15 @@ export default function UsrJobSeek() {
                 <div 
                   key={job.idx} 
                   data-testid={`job-card-${job.idx}`}
-                  className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                  className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden"
                   onClick={() => setLocation(`/usr/job-detail/${job.idx}`)}
                 >
-                  <div>
+                  {job.workclose === 'Y' && (
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <span className="text-6xl font-bold text-red-500/30 rotate-[-15deg] select-none">마감</span>
+                    </div>
+                  )}
+                  <div className={job.workclose === 'Y' ? 'opacity-60' : ''}>
                     <h3 className="text-lg font-bold text-slate-900 mb-2 truncate" data-testid={`job-title-${job.idx}`}>
                       {job.title}
                     </h3>
