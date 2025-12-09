@@ -205,7 +205,7 @@ export default function UsrJobStaff() {
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <h3 className="text-lg font-bold text-slate-900 mb-2" data-testid={`job-title-${job.idx}`}>
+                      <h3 className="text-lg font-bold text-slate-900 mb-2 truncate" data-testid={`job-title-${job.idx}`}>
                         {job.title}
                       </h3>
                       <p className="text-sm text-slate-600 mb-3" data-testid={`job-company-${job.idx}`}>
@@ -214,7 +214,7 @@ export default function UsrJobStaff() {
                       <div className="space-y-2 text-sm">
                         <div className="flex items-center gap-2 text-slate-700">
                           <MapPin size={16} className="text-blue-600 flex-shrink-0" />
-                          <span data-testid={`job-addr-${job.idx}`}>{job.addr1}</span>
+                          <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
                         </div>
                         <div className="flex items-center gap-2 text-slate-700">
                           <span className="text-blue-600 flex-shrink-0 font-bold text-sm">₩</span>
