@@ -210,54 +210,39 @@ export class DatabaseStorage implements IStorage {
     // Call stored procedure with 'update' action
     const { idx: _, regdate, ...updateData } = job;
     
+    // Extract hour and minute from wfdate (YYYYMMDDhhmm format)
+    const wfdate = updateData.wfdate || '';
+    const frhour = wfdate.slice(8, 10) || '00';
+    const frmin = wfdate.slice(10, 12) || '00';
+    
+    // Extract hour and minute from wtdate (YYYYMMDDhhmm format)
+    const wtdate = updateData.wtdate || '';
+    const tohour = wtdate.slice(8, 10) || '00';
+    const tomin = wtdate.slice(10, 12) || '00';
+    
+    // Extract workdate (YYYYMMDD format)
+    const workdate = updateData.workdate || wfdate.slice(0, 8) || '';
+    
     const result = await db.execute(sql`
       CALL sp_pro_job(
-        'update',
+        'UPDATE',
         ${idx},
-        ${updateData.unid},
         ${updateData.userid},
-        ${updateData.username},
-        ${updateData.comid},
-        ${updateData.comname},
-        ${updateData.custid},
-        ${updateData.custname},
-        ${updateData.siteid},
-        ${updateData.sitename},
-        ${updateData.transid},
-        ${updateData.transname},
         ${updateData.title},
-        ${updateData.workcount},
-        ${updateData.setcount},
-        ${updateData.wfdate},
-        ${updateData.wtdate},
-        ${updateData.workdate},
-        ${updateData.workclose},
         ${updateData.addr1},
         ${updateData.addr2},
-        ${updateData.latitude},
-        ${updateData.longitude},
         ${updateData.paymoney},
+        ${updateData.workcount},
         ${updateData.paymethod},
         ${updateData.con_age},
-        ${updateData.con_fromage},
-        ${updateData.con_toage},
-        ${updateData.con_par},
-        ${updateData.con_blo},
-        ${updateData.con_sex},
-        ${updateData.con_con},
-        ${updateData.con_bee},
-        ${updateData.con_tax},
         ${updateData.contact},
         ${updateData.memo},
         ${updateData.status},
-        ${updateData.distance},
-        ${updateData.mlevel},
-        ${updateData.slevel},
-        ${updateData.limit_type},
-        ${updateData.postingdt},
-        ${updateData.sigungu},
-        ${updateData.mgrade},
-        ${updateData.sgrade}
+        ${workdate},
+        ${frhour},
+        ${frmin},
+        ${tohour},
+        ${tomin}
       )
     `);
     
