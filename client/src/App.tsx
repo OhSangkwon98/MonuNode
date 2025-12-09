@@ -21,6 +21,7 @@ import SettingsEnvironment from "@/pages/adm/settings/environment";
 import SettingsPermissions from "@/pages/adm/settings/permissions";
 import SettingsLogs from "@/pages/adm/settings/logs";
 import UsrDashboard from "@/pages/usr/dashboard";
+import UsrJobList from "@/pages/usr/joblist";
 import PreviewPage from "@/pages/preview";
 
 function Router() {
@@ -51,6 +52,7 @@ function Router() {
       <Route path="/adm/settings/permissions" component={SettingsPermissions} />
       <Route path="/adm/settings/logs" component={SettingsLogs} />
       <Route path="/usr/dashboard" component={UsrDashboard} />
+      <Route path="/usr/joblist" component={UsrJobList} />
       
       <Route path="/" component={() => null} /> {/* Handled by useEffect */}
       

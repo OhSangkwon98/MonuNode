@@ -10,7 +10,8 @@ import {
   CreditCard, 
   LogOut, 
   Bell,
-  FileText
+  FileText,
+  Briefcase
 } from 'lucide-react';
 
 export default function UsrDashboard() {
@@ -121,6 +122,10 @@ export default function UsrDashboard() {
               <Button variant="outline" className="h-24 flex flex-col gap-2 bg-white hover:bg-blue-50 hover:border-blue-200 hover:text-blue-700 border-dashed">
                 <User className="w-6 h-6" />
                 <span>1:1 문의</span>
+              </Button>
+              <Button variant="outline" onClick={() => setLocation('/usr/joblist')} className="h-24 flex flex-col gap-2 bg-white hover:bg-blue-50 hover:border-blue-200 hover:text-blue-700 border-dashed">
+                <Briefcase className="w-6 h-6" />
+                <span>모누</span>
               </Button>
             </div>
 
