@@ -98,6 +98,7 @@ export default function AdmLinkMonu() {
   const [statusOptions, setStatusOptions] = useState<Array<{code: string; codenm: string}>>([]);
   const [ageRestrictionOptions, setAgeRestrictionOptions] = useState<Array<{code: string; codenm: string}>>([]);
   const [genderOptions, setGenderOptions] = useState<Array<{code: string; codenm: string}>>([]);
+  const [workdatePickerOpen, setWorkdatePickerOpen] = useState(false);
 
   useEffect(() => {
     if (user && (user.mb_type === 'J' || user.mb_type === 'A' || user.mb_type === 'H')) {
@@ -786,7 +787,7 @@ export default function AdmLinkMonu() {
                     <div className="space-y-2">
                       <div className="flex gap-2 items-center">
                         <div className="flex-1">
-                          <Popover>
+                          <Popover open={workdatePickerOpen} onOpenChange={setWorkdatePickerOpen}>
                             <PopoverTrigger asChild>
                               <Button variant="outline" className="w-full justify-start text-left">
                                 {formData.workdate ? format(parseISO(formData.workdate.slice(0, 4) + '-' + formData.workdate.slice(4, 6) + '-' + formData.workdate.slice(6, 8)), 'yyyy-MM-dd') : '날짜선택'}
@@ -799,6 +800,7 @@ export default function AdmLinkMonu() {
                                 onSelect={(date) => {
                                   if (date) {
                                     setFormData({...formData, workdate: format(date, 'yyyyMMdd')});
+                                    setWorkdatePickerOpen(false);
                                   }
                                 }}
                                 disabled={(date) => {
