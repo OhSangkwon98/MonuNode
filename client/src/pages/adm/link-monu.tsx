@@ -806,19 +806,6 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label>주소2</Label>
-                </div>
-                <div className="w-[75%]">
-                  <Input 
-                    value={formData.addr2} 
-                    onChange={(e) => setFormData({...formData, addr2: e.target.value})}
-                    disabled={modalMode === 'view'}
-                  />
-                </div>
-              </div>
-
               <Separator className="my-2" />
 
               <div className="flex gap-4">
@@ -840,6 +827,8 @@ export default function AdmLinkMonu() {
                   )}
                 </div>
               </div>
+
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1006,6 +995,8 @@ export default function AdmLinkMonu() {
                   )}
                 </div>
               </div>
+
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
