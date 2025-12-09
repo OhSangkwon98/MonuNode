@@ -27,6 +27,29 @@ export default function UsrJobSeek() {
   }, []);
 
   useEffect(() => {
+    if (!loading && displayedJobs.length > 0) {
+      const savedScroll = sessionStorage.getItem('job-seek-scroll');
+      const savedCount = sessionStorage.getItem('job-seek-count');
+      if (savedScroll && savedCount) {
+        const count = parseInt(savedCount);
+        if (displayedJobs.length >= count) {
+          setTimeout(() => {
+            window.scrollTo(0, parseInt(savedScroll));
+            sessionStorage.removeItem('job-seek-scroll');
+            sessionStorage.removeItem('job-seek-count');
+          }, 100);
+        }
+      }
+    }
+  }, [loading, displayedJobs.length]);
+
+  const handleJobClick = (jobIdx: number) => {
+    sessionStorage.setItem('job-seek-scroll', window.scrollY.toString());
+    sessionStorage.setItem('job-seek-count', displayedJobs.length.toString());
+    setLocation(`/usr/job-seek-detail/${jobIdx}`);
+  };
+
+  useEffect(() => {
     const fetchPageSize = async () => {
       try {
         const response = await fetch('/api/config/list-page-size');
@@ -52,8 +75,10 @@ export default function UsrJobSeek() {
         const data = await response.json();
         const approvedJobs = data.jobs.filter((job: Job) => job.status === 'A');
         setJobs(approvedJobs);
-        setDisplayedJobs(approvedJobs.slice(0, pageSize));
-        setHasMore(approvedJobs.length > pageSize);
+        const savedCount = sessionStorage.getItem('job-seek-count');
+        const initialCount = savedCount ? Math.max(parseInt(savedCount), pageSize) : pageSize;
+        setDisplayedJobs(approvedJobs.slice(0, initialCount));
+        setHasMore(approvedJobs.length > initialCount);
       } catch (err) {
         setError(err instanceof Error ? err.message : '오류가 발생했습니다.');
       } finally {
@@ -133,7 +158,7 @@ export default function UsrJobSeek() {
                 key={job.idx} 
                 data-testid={`job-card-${job.idx}`}
                 className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden"
-                onClick={() => setLocation(`/usr/job-seek-detail/${job.idx}`)}
+                onClick={() => handleJobClick(job.idx)}
               >
                 {job.workclose === 'Y' && (
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">

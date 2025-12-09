@@ -29,6 +29,29 @@ export default function UsrJobMy() {
   }, []);
 
   useEffect(() => {
+    if (!loading && displayedJobs.length > 0) {
+      const savedScroll = sessionStorage.getItem('job-my-scroll');
+      const savedCount = sessionStorage.getItem('job-my-count');
+      if (savedScroll && savedCount) {
+        const count = parseInt(savedCount);
+        if (displayedJobs.length >= count) {
+          setTimeout(() => {
+            window.scrollTo(0, parseInt(savedScroll));
+            sessionStorage.removeItem('job-my-scroll');
+            sessionStorage.removeItem('job-my-count');
+          }, 100);
+        }
+      }
+    }
+  }, [loading, displayedJobs.length]);
+
+  const handleJobClick = (jobIdx: number) => {
+    sessionStorage.setItem('job-my-scroll', window.scrollY.toString());
+    sessionStorage.setItem('job-my-count', displayedJobs.length.toString());
+    setLocation(`/usr/job-my-detail/${jobIdx}`);
+  };
+
+  useEffect(() => {
     const fetchPageSize = async () => {
       try {
         const response = await fetch('/api/config/list-page-size');
@@ -54,8 +77,10 @@ export default function UsrJobMy() {
         }
         const data = await response.json();
         setJobs(data);
-        setDisplayedJobs(data.slice(0, pageSize));
-        setHasMore(data.length > pageSize);
+        const savedCount = sessionStorage.getItem('job-my-count');
+        const initialCount = savedCount ? Math.max(parseInt(savedCount), pageSize) : pageSize;
+        setDisplayedJobs(data.slice(0, initialCount));
+        setHasMore(data.length > initialCount);
       } catch (err) {
         setError(err instanceof Error ? err.message : '오류가 발생했습니다.');
       } finally {
@@ -135,7 +160,7 @@ export default function UsrJobMy() {
                 key={job.idx} 
                 data-testid={`job-card-${job.idx}`}
                 className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden"
-                onClick={() => setLocation(`/usr/job-my-detail/${job.idx}`)}
+                onClick={() => handleJobClick(job.idx)}
               >
                 {job.workclose === 'Y' && (
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">

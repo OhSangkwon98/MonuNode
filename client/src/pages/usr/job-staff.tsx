@@ -21,10 +21,35 @@ export default function UsrJobStaff() {
   const [refreshKey, setRefreshKey] = useState(0);
   const observerRef = useRef<IntersectionObserver | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const handleRefresh = useCallback(() => {
     setRefreshKey(prev => prev + 1);
   }, []);
+
+  // Restore scroll position after data loads
+  useEffect(() => {
+    if (!loading && displayedJobs.length > 0) {
+      const savedScroll = sessionStorage.getItem('job-staff-scroll');
+      const savedCount = sessionStorage.getItem('job-staff-count');
+      if (savedScroll && savedCount) {
+        const count = parseInt(savedCount);
+        if (displayedJobs.length >= count) {
+          setTimeout(() => {
+            window.scrollTo(0, parseInt(savedScroll));
+            sessionStorage.removeItem('job-staff-scroll');
+            sessionStorage.removeItem('job-staff-count');
+          }, 100);
+        }
+      }
+    }
+  }, [loading, displayedJobs.length]);
+
+  const handleJobClick = (jobIdx: number) => {
+    sessionStorage.setItem('job-staff-scroll', window.scrollY.toString());
+    sessionStorage.setItem('job-staff-count', displayedJobs.length.toString());
+    setLocation(`/usr/job-detail/${jobIdx}`);
+  };
 
   useEffect(() => {
     const fetchPageSize = async () => {
@@ -52,8 +77,10 @@ export default function UsrJobStaff() {
         const data = await response.json();
         const approvedJobs = data.jobs.filter((job: Job) => job.status === 'A');
         setJobs(approvedJobs);
-        setDisplayedJobs(approvedJobs.slice(0, pageSize));
-        setHasMore(approvedJobs.length > pageSize);
+        const savedCount = sessionStorage.getItem('job-staff-count');
+        const initialCount = savedCount ? Math.max(parseInt(savedCount), pageSize) : pageSize;
+        setDisplayedJobs(approvedJobs.slice(0, initialCount));
+        setHasMore(approvedJobs.length > initialCount);
       } catch (err) {
         setError(err instanceof Error ? err.message : '오류가 발생했습니다.');
       } finally {
@@ -133,7 +160,7 @@ export default function UsrJobStaff() {
                 key={job.idx} 
                 data-testid={`job-card-${job.idx}`}
                 className={`bg-white p-6 rounded-lg shadow-sm relative overflow-hidden ${job.workclose === 'Y' ? 'cursor-not-allowed' : 'hover:shadow-md transition-shadow cursor-pointer'}`}
-                onClick={() => job.workclose !== 'Y' && setLocation(`/usr/job-detail/${job.idx}`)}
+                onClick={() => job.workclose !== 'Y' && handleJobClick(job.idx)}
               >
                 {job.workclose === 'Y' && (
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
