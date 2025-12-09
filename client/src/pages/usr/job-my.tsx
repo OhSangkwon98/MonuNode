@@ -219,14 +219,13 @@ export default function UsrJobMy() {
                         <MapPin size={16} className="text-blue-600 flex-shrink-0" />
                         <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-700">
+                      <div className="flex items-center gap-2 text-slate-700 flex-wrap">
                         <span className="text-blue-600 flex-shrink-0 font-bold text-sm">₩</span>
                         <span data-testid={`job-pay-${job.idx}`}>{parseInt(job.paymoney || '0').toLocaleString()}원</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-slate-700">
+                        <span className="text-slate-400">|</span>
                         <Calendar size={16} className="text-blue-600 flex-shrink-0" />
                         <span data-testid={`job-date-${job.idx}`}>
-                          {job.workdate ? `${job.workdate.slice(4, 6)}-${job.workdate.slice(6, 8)} ${job.wfdate?.slice(8, 10)}:${job.wfdate?.slice(10, 12)} ~ ${job.wtdate?.slice(8, 10)}:${job.wtdate?.slice(10, 12)}` : '시간 미정'}
+                          {job.workdate ? `${job.wfdate?.slice(8, 10)}:${job.wfdate?.slice(10, 12)} ~ ${job.wtdate?.slice(8, 10)}:${job.wtdate?.slice(10, 12)}` : '시간 미정'}
                         </span>
                       </div>
                     </div>
