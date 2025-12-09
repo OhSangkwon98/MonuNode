@@ -921,7 +921,7 @@ export default function AdmLinkMonu() {
                       <SelectTrigger>
                         <SelectValue placeholder="인원선택" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="max-h-[240px] overflow-y-auto">
                         {Array.from({length: 15}, (_, i) => i + 1).map((num) => (
                           <SelectItem key={num} value={String(num)}>
                             {num}명
