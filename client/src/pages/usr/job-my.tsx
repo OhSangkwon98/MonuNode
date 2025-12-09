@@ -215,7 +215,7 @@ export default function UsrJobMy() {
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center gap-2 text-slate-700">
                         <MapPin size={16} className="text-blue-600 flex-shrink-0" />
-                        <span data-testid={`job-addr-${job.idx}`} className="line-clamp-2">{job.addr1}</span>
+                        <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
                       </div>
                       <div className="flex items-center gap-2 text-slate-700 flex-wrap">
                         <Users size={16} className="text-blue-600 flex-shrink-0" />
