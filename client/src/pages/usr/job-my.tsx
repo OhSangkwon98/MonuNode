@@ -138,7 +138,7 @@ export default function UsrJobMy() {
               구인정보
             </Button>
             <Button
-              onClick={() => setLocation('/usr/job-my')}
+              onClick={() => window.location.href = '/usr/job-my'}
               variant="outline"
               size="sm"
               className="text-sm bg-blue-50 border-blue-300"

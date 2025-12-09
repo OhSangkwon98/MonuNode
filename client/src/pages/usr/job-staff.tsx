@@ -130,7 +130,7 @@ export default function UsrJobStaff() {
 
           <div className="flex items-center gap-2">
             <Button
-              onClick={() => setLocation('/usr/job-staff')}
+              onClick={() => window.location.href = '/usr/job-staff'}
               variant="outline"
               size="sm"
               className="text-sm bg-blue-50 border-blue-300"
