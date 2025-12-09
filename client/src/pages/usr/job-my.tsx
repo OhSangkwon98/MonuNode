@@ -28,21 +28,26 @@ export default function UsrJobMy() {
     setRefreshKey(prev => prev + 1);
   }, []);
 
+  // Save scroll position when unmounting
   useEffect(() => {
-    const handlePopState = () => {
+    return () => {
+      sessionStorage.setItem('job-my-scroll', window.scrollY.toString());
+    };
+  }, []);
+
+  // Restore scroll position after data is loaded
+  useEffect(() => {
+    if (!loading && displayedJobs.length > 0) {
       const savedScroll = sessionStorage.getItem('job-my-scroll');
       if (savedScroll) {
         setTimeout(() => {
           window.scrollTo(0, parseInt(savedScroll));
+          // Clear it after restoring so it only happens once per back-navigation
           sessionStorage.removeItem('job-my-scroll');
-          sessionStorage.removeItem('job-my-count');
         }, 100);
       }
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+    }
+  }, [loading, displayedJobs.length]);
 
   const handleJobClick = (jobIdx: number) => {
     sessionStorage.setItem('job-my-scroll', window.scrollY.toString());

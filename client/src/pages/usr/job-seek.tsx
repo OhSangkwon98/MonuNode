@@ -26,21 +26,26 @@ export default function UsrJobSeek() {
     setRefreshKey(prev => prev + 1);
   }, []);
 
+  // Save scroll position when unmounting
   useEffect(() => {
-    const handlePopState = () => {
+    return () => {
+      sessionStorage.setItem('job-seek-scroll', window.scrollY.toString());
+    };
+  }, []);
+
+  // Restore scroll position after data is loaded
+  useEffect(() => {
+    if (!loading && displayedJobs.length > 0) {
       const savedScroll = sessionStorage.getItem('job-seek-scroll');
       if (savedScroll) {
         setTimeout(() => {
           window.scrollTo(0, parseInt(savedScroll));
+          // Clear it after restoring so it only happens once per back-navigation
           sessionStorage.removeItem('job-seek-scroll');
-          sessionStorage.removeItem('job-seek-count');
         }, 100);
       }
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+    }
+  }, [loading, displayedJobs.length]);
 
   const handleJobClick = (jobIdx: number) => {
     sessionStorage.setItem('job-seek-scroll', window.scrollY.toString());
