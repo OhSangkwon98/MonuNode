@@ -1,32 +1,46 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'wouter';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
-import { 
-  ArrowLeft,
-  Navigation,
-  CheckCircle
-} from 'lucide-react';
-import type { Job } from '@shared/schema';
-import UsrJobLayout from './components/usr-job-layout';
+import React, { useState, useEffect } from "react";
+import { useParams } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { ArrowLeft, Navigation, CheckCircle } from "lucide-react";
+import type { Job } from "@shared/schema";
+import UsrJobLayout from "./components/usr-job-layout";
 
 export default function UsrJobDetail() {
   const params = useParams<{ idx: string }>();
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
-  const [payMethodOptions, setPayMethodOptions] = useState<Array<{code: string; codenm: string}>>([]);
-  const [statusOptions, setStatusOptions] = useState<Array<{code: string; codenm: string}>>([]);
-  const [ageRestrictionOptions, setAgeRestrictionOptions] = useState<Array<{code: string; codenm: string}>>([]);
-  const [genderOptions, setGenderOptions] = useState<Array<{code: string; codenm: string}>>([]);
-  const [beeOptions, setBeeOptions] = useState<Array<{code: string; codenm: string}>>([]);
-  const [parOptions, setParOptions] = useState<Array<{code: string; codenm: string}>>([]);
-  const [bloOptions, setBloOptions] = useState<Array<{code: string; codenm: string}>>([]);
-  const [taxOptions, setTaxOptions] = useState<Array<{code: string; codenm: string}>>([]);
-  const [conOptions, setConOptions] = useState<Array<{code: string; codenm: string}>>([]);
+  const [payMethodOptions, setPayMethodOptions] = useState<
+    Array<{ code: string; codenm: string }>
+  >([]);
+  const [statusOptions, setStatusOptions] = useState<
+    Array<{ code: string; codenm: string }>
+  >([]);
+  const [ageRestrictionOptions, setAgeRestrictionOptions] = useState<
+    Array<{ code: string; codenm: string }>
+  >([]);
+  const [genderOptions, setGenderOptions] = useState<
+    Array<{ code: string; codenm: string }>
+  >([]);
+  const [beeOptions, setBeeOptions] = useState<
+    Array<{ code: string; codenm: string }>
+  >([]);
+  const [parOptions, setParOptions] = useState<
+    Array<{ code: string; codenm: string }>
+  >([]);
+  const [bloOptions, setBloOptions] = useState<
+    Array<{ code: string; codenm: string }>
+  >([]);
+  const [taxOptions, setTaxOptions] = useState<
+    Array<{ code: string; codenm: string }>
+  >([]);
+  const [conOptions, setConOptions] = useState<
+    Array<{ code: string; codenm: string }>
+  >([]);
 
   useEffect(() => {
     loadCodeOptions();
@@ -37,21 +51,33 @@ export default function UsrJobDetail() {
 
   const loadCodeOptions = async () => {
     try {
-      const [payRes, statusRes, ageRes, genderRes, beeRes, parRes, bloRes, taxRes, conRes] = await Promise.all([
-        fetch('/api/codes/group/2'),
-        fetch('/api/codes/group/3'),
-        fetch('/api/codes/group/4'),
-        fetch('/api/codes/group/5'),
-        fetch('/api/codes/group/7'),
-        fetch('/api/codes/group/8'),
-        fetch('/api/codes/group/10'),
-        fetch('/api/codes/group/9'),
-        fetch('/api/codes/group/11')
+      const [
+        payRes,
+        statusRes,
+        ageRes,
+        genderRes,
+        beeRes,
+        parRes,
+        bloRes,
+        taxRes,
+        conRes,
+      ] = await Promise.all([
+        fetch("/api/codes/group/2"),
+        fetch("/api/codes/group/3"),
+        fetch("/api/codes/group/4"),
+        fetch("/api/codes/group/5"),
+        fetch("/api/codes/group/7"),
+        fetch("/api/codes/group/8"),
+        fetch("/api/codes/group/10"),
+        fetch("/api/codes/group/9"),
+        fetch("/api/codes/group/11"),
       ]);
 
       if (payRes.ok) {
         const data = await payRes.json();
-        setPayMethodOptions(data.filter((item: any) => parseInt(item.code) > 0));
+        setPayMethodOptions(
+          data.filter((item: any) => parseInt(item.code) > 0),
+        );
       }
       if (statusRes.ok) {
         const data = await statusRes.json();
@@ -95,19 +121,22 @@ export default function UsrJobDetail() {
       setLoading(true);
       const response = await fetch(`/api/jobs/${idx}`);
       if (!response.ok) {
-        throw new Error('구인 정보를 불러올 수 없습니다.');
+        throw new Error("구인 정보를 불러올 수 없습니다.");
       }
       const data = await response.json();
       setJob(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : '오류가 발생했습니다.');
+      setError(err instanceof Error ? err.message : "오류가 발생했습니다.");
     } finally {
       setLoading(false);
     }
   };
 
-  const getCodeName = (options: Array<{code: string; codenm: string}>, code: string) => {
-    const found = options.find(opt => opt.code === code);
+  const getCodeName = (
+    options: Array<{ code: string; codenm: string }>,
+    code: string,
+  ) => {
+    const found = options.find((opt) => opt.code === code);
     return found ? found.codenm : code;
   };
 
@@ -115,30 +144,38 @@ export default function UsrJobDetail() {
     <UsrJobLayout activeTab="staff">
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center gap-2 mb-6">
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="sm"
             onClick={() => window.history.back()}
           >
             <ArrowLeft size={16} className="mr-1" />
             뒤로
           </Button>
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="sm"
-            onClick={() => {/* TODO: 일선택 기능 */}}
+            onClick={() => {
+              /* TODO: 일선택 기능 */
+            }}
           >
             <CheckCircle size={16} className="mr-1" />
             일선택
           </Button>
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="sm"
             onClick={() => {
               if (job?.lat && job?.lng) {
-                window.open(`https://map.kakao.com/link/to/${encodeURIComponent(job.addr1 || '목적지')},${job.lat},${job.lng}`, '_blank');
+                window.open(
+                  `https://map.kakao.com/link/to/${encodeURIComponent(job.addr1 || "목적지")},${job.lat},${job.lng}`,
+                  "_blank",
+                );
               } else if (job?.addr1) {
-                window.open(`https://map.kakao.com/link/search/${encodeURIComponent(job.addr1)}`, '_blank');
+                window.open(
+                  `https://map.kakao.com/link/search/${encodeURIComponent(job.addr1)}`,
+                  "_blank",
+                );
               }
             }}
           >
@@ -148,9 +185,7 @@ export default function UsrJobDetail() {
         </div>
 
         {loading && (
-          <div className="text-center py-12 text-slate-500">
-            로딩 중...
-          </div>
+          <div className="text-center py-12 text-slate-500">로딩 중...</div>
         )}
 
         {error && (
@@ -215,7 +250,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">급여</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-paymoney">{parseInt(job.paymoney || '0').toLocaleString()}원</span>
+                  <span data-testid="job-detail-paymoney">
+                    {parseInt(job.paymoney || "0").toLocaleString()}원
+                  </span>
                 </div>
               </div>
 
@@ -226,7 +263,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">지급방법</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-paymethod">{getCodeName(payMethodOptions, job.paymethod || '')}</span>
+                  <span data-testid="job-detail-paymethod">
+                    {getCodeName(payMethodOptions, job.paymethod || "")}
+                  </span>
                 </div>
               </div>
 
@@ -240,8 +279,7 @@ export default function UsrJobDetail() {
                   <span data-testid="job-detail-workdate">
                     {job.workdate && job.wfdate && job.wtdate
                       ? `${job.workdate.slice(0, 4)}-${job.workdate.slice(4, 6)}-${job.workdate.slice(6, 8)} ${job.wfdate.slice(8, 10)}:${job.wfdate.slice(10, 12)} ~ ${job.wtdate.slice(8, 10)}:${job.wtdate.slice(10, 12)}`
-                      : '-'
-                    }
+                      : "-"}
                   </span>
                 </div>
               </div>
@@ -253,7 +291,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">근무인원</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-workcount">{job.workcount}명</span>
+                  <span data-testid="job-detail-workcount">
+                    {job.workcount}명
+                  </span>
                 </div>
               </div>
 
@@ -264,7 +304,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">상태</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-status">{getCodeName(statusOptions, job.status || '')}</span>
+                  <span data-testid="job-detail-status">
+                    {getCodeName(statusOptions, job.status || "")}
+                  </span>
                 </div>
               </div>
 
@@ -276,9 +318,9 @@ export default function UsrJobDetail() {
                 </div>
                 <div className="w-[75%]">
                   <span data-testid="job-detail-age">
-                    {job.con_age === 'Y' 
-                      ? `${job.con_fromage}세 ~ ${job.con_toage}세` 
-                      : getCodeName(ageRestrictionOptions, job.con_age || '')}
+                    {job.con_age === "Y"
+                      ? `${job.con_fromage}세 ~ ${job.con_toage}세`
+                      : getCodeName(ageRestrictionOptions, job.con_age || "")}
                   </span>
                 </div>
               </div>
@@ -290,7 +332,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">성별</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-sex">{getCodeName(genderOptions, job.con_sex || '')}</span>
+                  <span data-testid="job-detail-sex">
+                    {getCodeName(genderOptions, job.con_sex || "")}
+                  </span>
                 </div>
               </div>
 
@@ -301,7 +345,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">등급</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-level">{job.mlevel}.{job.slevel}</span>
+                  <span data-testid="job-detail-level">
+                    {job.mlevel}.{job.slevel}
+                  </span>
                 </div>
               </div>
 
@@ -312,7 +358,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">식비</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-bee">{getCodeName(beeOptions, job.con_bee || '')}</span>
+                  <span data-testid="job-detail-bee">
+                    {getCodeName(beeOptions, job.con_bee || "")}
+                  </span>
                 </div>
               </div>
 
@@ -323,7 +371,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">주차</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-par">{getCodeName(parOptions, job.con_par || '')}</span>
+                  <span data-testid="job-detail-par">
+                    {getCodeName(parOptions, job.con_par || "")}
+                  </span>
                 </div>
               </div>
 
@@ -334,7 +384,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">혈압</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-blo">{getCodeName(bloOptions, job.con_blo || '')}</span>
+                  <span data-testid="job-detail-blo">
+                    {getCodeName(bloOptions, job.con_blo || "")}
+                  </span>
                 </div>
               </div>
 
@@ -345,7 +397,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">세금공제</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-tax">{getCodeName(taxOptions, job.con_tax || '')}</span>
+                  <span data-testid="job-detail-tax">
+                    {getCodeName(taxOptions, job.con_tax || "")}
+                  </span>
                 </div>
               </div>
 
@@ -356,7 +410,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">대상국적</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-con">{getCodeName(conOptions, job.con_con || '')}</span>
+                  <span data-testid="job-detail-con">
+                    {getCodeName(conOptions, job.con_con || "")}
+                  </span>
                 </div>
               </div>
 
@@ -367,7 +423,9 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">연락처</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-contact">{job.contact || '-'}</span>
+                  <span data-testid="job-detail-contact">
+                    {job.contact || "-"}
+                  </span>
                 </div>
               </div>
 
@@ -378,7 +436,7 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">메모</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-memo">{job.memo || '-'}</span>
+                  <span data-testid="job-detail-memo">{job.memo || "-"}</span>
                 </div>
               </div>
             </CardContent>
