@@ -23,9 +23,11 @@ export default function UsrJobMy() {
   const [refreshKey, setRefreshKey] = useState(0);
   const observerRef = useRef<IntersectionObserver | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
+  const scrollRestoredRef = useRef(false);
 
   const handleRefresh = useCallback(() => {
     setRefreshKey(prev => prev + 1);
+    scrollRestoredRef.current = false;
   }, []);
 
   // Save scroll position when unmounting
@@ -37,12 +39,13 @@ export default function UsrJobMy() {
 
   // Restore scroll position after data is loaded
   useEffect(() => {
-    if (!loading && displayedJobs.length > 0) {
+    if (!loading && displayedJobs.length > 0 && !scrollRestoredRef.current) {
       const savedScroll = sessionStorage.getItem('job-my-scroll');
       if (savedScroll) {
+        scrollRestoredRef.current = true;
         setTimeout(() => {
           window.scrollTo(0, parseInt(savedScroll));
-        }, 50);
+        }, 100);
       }
     }
   }, [loading, displayedJobs.length]);
