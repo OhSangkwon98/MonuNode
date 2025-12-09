@@ -8,7 +8,6 @@ import {
   Settings,
   Briefcase,
   MapPin,
-  DollarSign,
   Users,
   Calendar,
   Loader2
@@ -218,7 +217,7 @@ export default function UsrJobStaff() {
                           <span data-testid={`job-addr-${job.idx}`}>{job.addr1}</span>
                         </div>
                         <div className="flex items-center gap-2 text-slate-700">
-                          <DollarSign size={16} className="text-blue-600 flex-shrink-0" />
+                          <span className="text-blue-600 flex-shrink-0 font-bold text-sm">₩</span>
                           <span data-testid={`job-pay-${job.idx}`}>{parseInt(job.paymoney || '0').toLocaleString()}원</span>
                         </div>
                       </div>
