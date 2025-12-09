@@ -826,7 +826,7 @@ export default function AdmLinkMonu() {
                             <SelectTrigger className="w-16">
                               <SelectValue />
                             </SelectTrigger>
-                            <SelectContent>
+                            <SelectContent className="max-h-[240px] overflow-y-auto">
                               {Array.from({length: 24}, (_, i) => i).map((hour) => (
                                 <SelectItem key={hour} value={String(hour).padStart(2, '0')}>
                                   {String(hour).padStart(2, '0')}
@@ -846,7 +846,7 @@ export default function AdmLinkMonu() {
                             <SelectTrigger className="w-16">
                               <SelectValue />
                             </SelectTrigger>
-                            <SelectContent>
+                            <SelectContent className="max-h-[240px] overflow-y-auto">
                               {Array.from({length: 6}, (_, i) => i * 10).map((minute) => (
                                 <SelectItem key={minute} value={String(minute).padStart(2, '0')}>
                                   {String(minute).padStart(2, '0')}
@@ -867,7 +867,7 @@ export default function AdmLinkMonu() {
                             <SelectTrigger className="w-16">
                               <SelectValue />
                             </SelectTrigger>
-                            <SelectContent>
+                            <SelectContent className="max-h-[240px] overflow-y-auto">
                               {Array.from({length: 24}, (_, i) => i).map((hour) => (
                                 <SelectItem key={hour} value={String(hour).padStart(2, '0')}>
                                   {String(hour).padStart(2, '0')}
@@ -887,7 +887,7 @@ export default function AdmLinkMonu() {
                             <SelectTrigger className="w-16">
                               <SelectValue />
                             </SelectTrigger>
-                            <SelectContent>
+                            <SelectContent className="max-h-[240px] overflow-y-auto">
                               {Array.from({length: 6}, (_, i) => i * 10).map((minute) => (
                                 <SelectItem key={minute} value={String(minute).padStart(2, '0')}>
                                   {String(minute).padStart(2, '0')}
