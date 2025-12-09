@@ -204,22 +204,18 @@ export default function UsrJobMy() {
                   onClick={() => setLocation(`/usr/job-detail/${job.idx}`)}
                 >
                   <div>
-                    <h3 className="text-lg font-bold text-slate-900 mb-1 truncate" data-testid={`job-title-${job.idx}`}>
+                    <h3 className="text-lg font-bold text-slate-900 mb-2 truncate" data-testid={`job-title-${job.idx}`}>
                       {job.title}
                     </h3>
-                    <div className="flex items-center gap-2 text-slate-700 text-sm mb-2">
-                      <Users size={16} className="text-blue-600 flex-shrink-0" />
-                      <span data-testid={`job-count-${job.idx}`}>{job.workcount}명 모집</span>
-                    </div>
-                    <p className="text-sm text-slate-600 mb-3" data-testid={`job-company-${job.idx}`}>
-                      {job.comname}
-                    </p>
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center gap-2 text-slate-700">
                         <MapPin size={16} className="text-blue-600 flex-shrink-0" />
                         <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
                       </div>
                       <div className="flex items-center gap-2 text-slate-700 flex-wrap">
+                        <Users size={16} className="text-blue-600 flex-shrink-0" />
+                        <span data-testid={`job-count-${job.idx}`}>{job.workcount}명</span>
+                        <span className="text-slate-400">|</span>
                         <span className="text-blue-600 flex-shrink-0 font-bold text-sm">₩</span>
                         <span data-testid={`job-pay-${job.idx}`}>{parseInt(job.paymoney || '0').toLocaleString()}원</span>
                         <span className="text-slate-400">|</span>
