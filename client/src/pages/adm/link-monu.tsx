@@ -731,6 +731,8 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
+              <Separator className="my-2" />
+
               <div className="flex gap-4">
                 <div className="w-[25%]">
                   <Label>구인자명</Label>
@@ -743,6 +745,8 @@ export default function AdmLinkMonu() {
                   />
                 </div>
               </div>
+
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -757,6 +761,8 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
+              <Separator className="my-2" />
+
               <div className="flex gap-4">
                 <div className="w-[25%]">
                   <Label>회사명</Label>
@@ -770,6 +776,8 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
+              <Separator className="my-2" />
+
               <div className="flex gap-4">
                 <div className="w-[25%]">
                   <Label>고객사명</Label>
@@ -782,6 +790,8 @@ export default function AdmLinkMonu() {
                   />
                 </div>
               </div>
+
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -808,6 +818,8 @@ export default function AdmLinkMonu() {
                   />
                 </div>
               </div>
+
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -859,6 +871,8 @@ export default function AdmLinkMonu() {
                   )}
                 </div>
               </div>
+
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1024,7 +1038,7 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1054,7 +1068,7 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1122,7 +1136,7 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1152,7 +1166,7 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1235,7 +1249,7 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1265,7 +1279,7 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1295,7 +1309,7 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1325,7 +1339,7 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1355,7 +1369,7 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1385,7 +1399,7 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
-              <Separator className="my-4" />
+              <Separator className="my-2" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
