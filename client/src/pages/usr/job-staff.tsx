@@ -203,30 +203,25 @@ export default function UsrJobStaff() {
                   className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer"
                   onClick={() => setLocation(`/usr/job-detail/${job.idx}`)}
                 >
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <h3 className="text-lg font-bold text-slate-900 mb-2 truncate" data-testid={`job-title-${job.idx}`}>
-                        {job.title}
-                      </h3>
-                      <p className="text-sm text-slate-600 mb-3" data-testid={`job-company-${job.idx}`}>
-                        {job.comname}
-                      </p>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex items-center gap-2 text-slate-700">
-                          <MapPin size={16} className="text-blue-600 flex-shrink-0" />
-                          <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-slate-700">
-                          <span className="text-blue-600 flex-shrink-0 font-bold text-sm">₩</span>
-                          <span data-testid={`job-pay-${job.idx}`}>{parseInt(job.paymoney || '0').toLocaleString()}원</span>
-                        </div>
-                      </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 mb-1 truncate" data-testid={`job-title-${job.idx}`}>
+                      {job.title}
+                    </h3>
+                    <div className="flex items-center gap-2 text-slate-700 text-sm mb-2">
+                      <Users size={16} className="text-blue-600 flex-shrink-0" />
+                      <span data-testid={`job-count-${job.idx}`}>{job.workcount}명 모집</span>
                     </div>
-
+                    <p className="text-sm text-slate-600 mb-3" data-testid={`job-company-${job.idx}`}>
+                      {job.comname}
+                    </p>
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center gap-2 text-slate-700">
-                        <Users size={16} className="text-blue-600 flex-shrink-0" />
-                        <span data-testid={`job-count-${job.idx}`}>{job.workcount}명 모집</span>
+                        <MapPin size={16} className="text-blue-600 flex-shrink-0" />
+                        <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-slate-700">
+                        <span className="text-blue-600 flex-shrink-0 font-bold text-sm">₩</span>
+                        <span data-testid={`job-pay-${job.idx}`}>{parseInt(job.paymoney || '0').toLocaleString()}원</span>
                       </div>
                       <div className="flex items-center gap-2 text-slate-700">
                         <Calendar size={16} className="text-blue-600 flex-shrink-0" />
