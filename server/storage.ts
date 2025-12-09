@@ -235,6 +235,14 @@ export class DatabaseStorage implements IStorage {
         ${updateData.workcount},
         ${updateData.paymethod},
         ${updateData.con_age},
+        ${updateData.con_fromage},
+        ${updateData.con_toage},
+        ${updateData.con_par},
+        ${updateData.con_blo},
+        ${updateData.con_sex},
+        ${updateData.con_con},
+        ${updateData.con_bee},
+        ${updateData.con_tax},
         ${updateData.contact},
         ${updateData.memo},
         ${updateData.status},
@@ -242,7 +250,11 @@ export class DatabaseStorage implements IStorage {
         ${frhour},
         ${frmin},
         ${tohour},
-        ${tomin}
+        ${tomin},
+        ${updateData.mlevel},
+        ${updateData.slevel},
+        ${updateData.mgrade},
+        ${updateData.sgrade}
       )
     `);
     

@@ -98,6 +98,11 @@ export default function AdmLinkBranch() {
   const [statusOptions, setStatusOptions] = useState<Array<{code: string; codenm: string}>>([]);
   const [ageRestrictionOptions, setAgeRestrictionOptions] = useState<Array<{code: string; codenm: string}>>([]);
   const [genderOptions, setGenderOptions] = useState<Array<{code: string; codenm: string}>>([]);
+  const [beeOptions, setBeeOptions] = useState<Array<{code: string; codenm: string}>>([]);
+  const [parOptions, setParOptions] = useState<Array<{code: string; codenm: string}>>([]);
+  const [bloOptions, setBloOptions] = useState<Array<{code: string; codenm: string}>>([]);
+  const [taxOptions, setTaxOptions] = useState<Array<{code: string; codenm: string}>>([]);
+  const [conOptions, setConOptions] = useState<Array<{code: string; codenm: string}>>([]);
   const [workdatePickerOpen, setWorkdatePickerOpen] = useState(false);
 
   useEffect(() => {
@@ -108,6 +113,11 @@ export default function AdmLinkBranch() {
       loadStatusOptions();
       loadAgeRestrictionOptions();
       loadGenderOptions();
+      loadBeeOptions();
+      loadParOptions();
+      loadBloOptions();
+      loadTaxOptions();
+      loadConOptions();
     }
   }, [user]);
 
@@ -161,6 +171,71 @@ export default function AdmLinkBranch() {
       }
     } catch (error) {
       console.error("Failed to load gender options", error);
+    }
+  };
+
+  const loadBeeOptions = async () => {
+    try {
+      const res = await fetch('/api/codes/group/7');
+      if (res.ok) {
+        const data = await res.json();
+        const filtered = data.filter((item: any) => item.seq > 0);
+        setBeeOptions(filtered);
+      }
+    } catch (error) {
+      console.error("Failed to load bee options", error);
+    }
+  };
+
+  const loadParOptions = async () => {
+    try {
+      const res = await fetch('/api/codes/group/8');
+      if (res.ok) {
+        const data = await res.json();
+        const filtered = data.filter((item: any) => item.seq > 0);
+        setParOptions(filtered);
+      }
+    } catch (error) {
+      console.error("Failed to load par options", error);
+    }
+  };
+
+  const loadBloOptions = async () => {
+    try {
+      const res = await fetch('/api/codes/group/10');
+      if (res.ok) {
+        const data = await res.json();
+        const filtered = data.filter((item: any) => item.seq > 0);
+        setBloOptions(filtered);
+      }
+    } catch (error) {
+      console.error("Failed to load blo options", error);
+    }
+  };
+
+  const loadTaxOptions = async () => {
+    try {
+      const res = await fetch('/api/codes/group/9');
+      if (res.ok) {
+        const data = await res.json();
+        const filtered = data.filter((item: any) => item.seq > 0);
+        setTaxOptions(filtered);
+      }
+    } catch (error) {
+      console.error("Failed to load tax options", error);
+    }
+  };
+
+  const loadConOptions = async () => {
+    try {
+      const res = await fetch('/api/codes/group/11');
+      if (res.ok) {
+        const data = await res.json();
+        const filtered = data.filter((item: any) => item.seq > 0);
+        setConOptions(filtered);
+      }
+    } catch (error) {
+      console.error("Failed to load con options", error);
     }
   };
 
@@ -227,23 +302,23 @@ export default function AdmLinkBranch() {
       con_age: 'N',
       con_fromage: '',
       con_toage: '',
-      con_par: 'N',
-      con_blo: 'Y',
+      con_par: '2',
+      con_blo: '2',
       con_sex: 'A',
-      con_con: 'A',
-      con_bee: 'N',
-      con_tax: 'Y',
+      con_con: '1',
+      con_bee: '2',
+      con_tax: '1',
       contact: '',
       memo: '',
       status: 'A',
       distance: '',
-      mlevel: '5',
+      mlevel: '1',
       slevel: '0',
       limit_type: '',
       postingdt: '',
       sigungu: '',
-      mgrade: '',
-      sgrade: ''
+      mgrade: '1',
+      sgrade: '0'
     };
     setFormData(newJob);
     setModalMode('add');
@@ -1059,6 +1134,242 @@ export default function AdmLinkBranch() {
                       </SelectTrigger>
                       <SelectContent>
                         {genderOptions.map((option) => (
+                          <SelectItem key={option.code} value={option.code}>
+                            {option.codenm}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                  <Label>등급</Label>
+                </div>
+                <div className="w-[75%]">
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={`${formData.mlevel || ''} ~ ${formData.slevel || ''} / ${formData.mgrade || ''} ~ ${formData.sgrade || ''}`}
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <div className="flex gap-2 items-center flex-wrap">
+                      <Select
+                        value={formData.mlevel || '1'}
+                        onValueChange={(value) => setFormData({...formData, mlevel: value})}
+                      >
+                        <SelectTrigger className="w-20">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="max-h-[240px] overflow-y-auto">
+                          {Array.from({length: 8}, (_, i) => i + 1).map((level) => (
+                            <SelectItem key={level} value={String(level)}>
+                              {level}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <span className="text-xs text-muted-foreground">~</span>
+                      <Select
+                        value={formData.slevel || '0'}
+                        onValueChange={(value) => setFormData({...formData, slevel: value})}
+                      >
+                        <SelectTrigger className="w-20">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="max-h-[240px] overflow-y-auto">
+                          {Array.from({length: 10}, (_, i) => i).map((level) => (
+                            <SelectItem key={level} value={String(level)}>
+                              {level}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <span className="text-xs text-muted-foreground">/</span>
+                      <Select
+                        value={formData.mgrade || '1'}
+                        onValueChange={(value) => setFormData({...formData, mgrade: value})}
+                      >
+                        <SelectTrigger className="w-20">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="max-h-[240px] overflow-y-auto">
+                          {Array.from({length: 8}, (_, i) => i + 1).map((grade) => (
+                            <SelectItem key={grade} value={String(grade)}>
+                              {grade}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <span className="text-xs text-muted-foreground">~</span>
+                      <Select
+                        value={formData.sgrade || '0'}
+                        onValueChange={(value) => setFormData({...formData, sgrade: value})}
+                      >
+                        <SelectTrigger className="w-20">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="max-h-[240px] overflow-y-auto">
+                          {Array.from({length: 10}, (_, i) => i).map((grade) => (
+                            <SelectItem key={grade} value={String(grade)}>
+                              {grade}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                  <Label>식비</Label>
+                </div>
+                <div className="w-[75%]">
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={getCodeName(beeOptions, formData.con_bee)} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Select 
+                      value={formData.con_bee || '2'}
+                      onValueChange={(value) => setFormData({...formData, con_bee: value})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="선택" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[240px] overflow-y-auto">
+                        {beeOptions.map((option) => (
+                          <SelectItem key={option.code} value={option.code}>
+                            {option.codenm}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                  <Label>주차</Label>
+                </div>
+                <div className="w-[75%]">
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={getCodeName(parOptions, formData.con_par)} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Select 
+                      value={formData.con_par || '2'}
+                      onValueChange={(value) => setFormData({...formData, con_par: value})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="선택" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[240px] overflow-y-auto">
+                        {parOptions.map((option) => (
+                          <SelectItem key={option.code} value={option.code}>
+                            {option.codenm}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                  <Label>혈압</Label>
+                </div>
+                <div className="w-[75%]">
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={getCodeName(bloOptions, formData.con_blo)} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Select 
+                      value={formData.con_blo || '2'}
+                      onValueChange={(value) => setFormData({...formData, con_blo: value})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="선택" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[240px] overflow-y-auto">
+                        {bloOptions.map((option) => (
+                          <SelectItem key={option.code} value={option.code}>
+                            {option.codenm}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                  <Label>세금공제</Label>
+                </div>
+                <div className="w-[75%]">
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={getCodeName(taxOptions, formData.con_tax)} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Select 
+                      value={formData.con_tax || '1'}
+                      onValueChange={(value) => setFormData({...formData, con_tax: value})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="선택" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[240px] overflow-y-auto">
+                        {taxOptions.map((option) => (
+                          <SelectItem key={option.code} value={option.code}>
+                            {option.codenm}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                  <Label>대상국적</Label>
+                </div>
+                <div className="w-[75%]">
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={getCodeName(conOptions, formData.con_con)} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <Select 
+                      value={formData.con_con || '1'}
+                      onValueChange={(value) => setFormData({...formData, con_con: value})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="선택" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[240px] overflow-y-auto">
+                        {conOptions.map((option) => (
                           <SelectItem key={option.code} value={option.code}>
                             {option.codenm}
                           </SelectItem>
