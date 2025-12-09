@@ -8,7 +8,8 @@ import { Separator } from '@/components/ui/separator';
 import { 
   Home, 
   ArrowLeft,
-  Briefcase
+  Navigation,
+  CheckCircle
 } from 'lucide-react';
 import type { Job } from '@shared/schema';
 
@@ -172,7 +173,7 @@ export default function UsrJobDetail() {
 
       <main className="flex-1 px-4 py-8">
         <div className="max-w-2xl mx-auto">
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center gap-2 mb-6">
             <Button 
               variant="outline" 
               size="sm"
@@ -181,8 +182,29 @@ export default function UsrJobDetail() {
               <ArrowLeft size={16} className="mr-1" />
               뒤로
             </Button>
-            <Briefcase size={24} className="text-blue-600" />
-            <h1 className="text-xl font-bold text-slate-900">구인정보 상세</h1>
+            <Button 
+              variant="default" 
+              size="sm"
+              className="bg-blue-600 hover:bg-blue-700"
+              onClick={() => {/* TODO: 일선택 기능 */}}
+            >
+              <CheckCircle size={16} className="mr-1" />
+              일선택
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={() => {
+                if (job?.lat && job?.lng) {
+                  window.open(`https://map.kakao.com/link/to/${encodeURIComponent(job.addr1 || '목적지')},${job.lat},${job.lng}`, '_blank');
+                } else if (job?.addr1) {
+                  window.open(`https://map.kakao.com/link/search/${encodeURIComponent(job.addr1)}`, '_blank');
+                }
+              }}
+            >
+              <Navigation size={16} className="mr-1" />
+              길찾기
+            </Button>
           </div>
 
           {loading && (
