@@ -127,7 +127,11 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getJobs(limit: number, offset: number): Promise<Job[]> {
-    return await db.select().from(g5Job).limit(limit).offset(offset);
+    const result = await db.execute(sql`
+      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job LIMIT ${limit} OFFSET ${offset}
+    `);
+    // @ts-ignore
+    return result[0];
   }
 
   async getJobsCount(): Promise<number> {
@@ -137,15 +141,27 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getJobsByUserId(userId: string): Promise<Job[]> {
-    return await db.select().from(g5Job).where(eq(g5Job.userid, userId));
+    const result = await db.execute(sql`
+      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job WHERE userid = ${userId}
+    `);
+    // @ts-ignore
+    return result[0];
   }
 
   async getJobsByComid(comid: string): Promise<Job[]> {
-    return await db.select().from(g5Job).where(eq(g5Job.comid, comid));
+    const result = await db.execute(sql`
+      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job WHERE comid = ${comid}
+    `);
+    // @ts-ignore
+    return result[0];
   }
 
   async getJobsByComidNot(comid: string): Promise<Job[]> {
-    return await db.select().from(g5Job).where(sql`${g5Job.comid} != ${comid}`);
+    const result = await db.execute(sql`
+      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job WHERE comid != ${comid}
+    `);
+    // @ts-ignore
+    return result[0];
   }
 
   async createJob(job: any): Promise<Job> {
