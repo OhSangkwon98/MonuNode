@@ -38,6 +38,11 @@ function Calendar({
       )}
       captionLayout={captionLayout}
       formatters={{
+        formatCaption: (date) => {
+          const month = String(date.getMonth() + 1).padStart(2, '0')
+          const year = date.getFullYear()
+          return `${year}-${month}`
+        },
         formatMonthDropdown: (date) => {
           const month = String(date.getMonth() + 1).padStart(2, '0')
           return month

@@ -770,153 +770,132 @@ export default function AdmLinkMonu() {
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
-                  <Label>근무날짜</Label>
+                  <Label>근무 일시</Label>
                 </div>
                 <div className="w-[75%]">
                   {modalMode === 'view' ? (
                     <Input 
-                      value={formData.workdate ? formData.workdate.slice(0, 4) + '-' + formData.workdate.slice(4, 6) + '-' + formData.workdate.slice(6, 8) : ''} 
+                      value={formData.workdate && formData.wfdate && formData.wtdate
+                        ? `${formData.workdate.slice(0, 4)}-${formData.workdate.slice(4, 6)}-${formData.workdate.slice(6, 8)} ${formData.wfdate.slice(8, 10)}:${formData.wfdate.slice(10, 12)} ~ ${formData.wtdate.slice(8, 10)}:${formData.wtdate.slice(10, 12)}`
+                        : ''
+                      }
                       disabled
                       className="bg-slate-100"
                     />
                   ) : (
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button variant="outline" className="w-full justify-start text-left">
-                          {formData.workdate ? format(parseISO(formData.workdate.slice(0, 4) + '-' + formData.workdate.slice(4, 6) + '-' + formData.workdate.slice(6, 8)), 'yyyy-MM-dd') : '날짜선택'}
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0 scale-125 origin-top-left" align="start">
-                        <Calendar
-                          mode="single"
-                          selected={formData.workdate ? parseISO(formData.workdate.slice(0, 4) + '-' + formData.workdate.slice(4, 6) + '-' + formData.workdate.slice(6, 8)) : undefined}
-                          onSelect={(date) => {
-                            if (date) {
-                              setFormData({...formData, workdate: format(date, 'yyyyMMdd')});
-                            }
-                          }}
-                          disabled={(date) => {
-                            const today = new Date();
-                            today.setHours(0, 0, 0, 0);
-                            const maxDate = addDays(new Date(today), 3);
-                            return date < today || date > maxDate;
-                          }}
-                        />
-                      </PopoverContent>
-                    </Popover>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label>근무시작</Label>
-                </div>
-                <div className="w-[75%]">
-                  {modalMode === 'view' ? (
-                    <Input 
-                      value={formData.wfdate ? formData.wfdate.slice(8, 10) + ':' + formData.wfdate.slice(10, 12) : ''} 
-                      disabled
-                      className="bg-slate-100"
-                    />
-                  ) : (
-                    <div className="flex gap-2">
-                      <Select
-                        value={formData.wfdate ? formData.wfdate.slice(8, 10) : '00'}
-                        onValueChange={(value) => {
-                          const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
-                          const minutes = formData.wfdate?.slice(10, 12) || '00';
-                          setFormData({...formData, wfdate: baseDate + value + minutes});
-                        }}
-                      >
-                        <SelectTrigger className="w-20">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Array.from({length: 12}, (_, i) => i * 2).map((hour) => (
-                            <SelectItem key={hour} value={String(hour).padStart(2, '0')}>
-                              {String(hour).padStart(2, '0')}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <span className="flex items-center">:</span>
-                      <Select
-                        value={formData.wfdate ? formData.wfdate.slice(10, 12) : '00'}
-                        onValueChange={(value) => {
-                          const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
-                          const hours = formData.wfdate?.slice(8, 10) || '00';
-                          setFormData({...formData, wfdate: baseDate + hours + value});
-                        }}
-                      >
-                        <SelectTrigger className="w-20">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Array.from({length: 6}, (_, i) => i * 10).map((minute) => (
-                            <SelectItem key={minute} value={String(minute).padStart(2, '0')}>
-                              {String(minute).padStart(2, '0')}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label>근무종료</Label>
-                </div>
-                <div className="w-[75%]">
-                  {modalMode === 'view' ? (
-                    <Input 
-                      value={formData.wtdate ? formData.wtdate.slice(8, 10) + ':' + formData.wtdate.slice(10, 12) : ''} 
-                      disabled
-                      className="bg-slate-100"
-                    />
-                  ) : (
-                    <div className="flex gap-2">
-                      <Select
-                        value={formData.wtdate ? formData.wtdate.slice(8, 10) : '00'}
-                        onValueChange={(value) => {
-                          const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
-                          const minutes = formData.wtdate?.slice(10, 12) || '00';
-                          setFormData({...formData, wtdate: baseDate + value + minutes});
-                        }}
-                      >
-                        <SelectTrigger className="w-20">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Array.from({length: 12}, (_, i) => i * 2).map((hour) => (
-                            <SelectItem key={hour} value={String(hour).padStart(2, '0')}>
-                              {String(hour).padStart(2, '0')}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <span className="flex items-center">:</span>
-                      <Select
-                        value={formData.wtdate ? formData.wtdate.slice(10, 12) : '00'}
-                        onValueChange={(value) => {
-                          const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
-                          const hours = formData.wtdate?.slice(8, 10) || '00';
-                          setFormData({...formData, wtdate: baseDate + hours + value});
-                        }}
-                      >
-                        <SelectTrigger className="w-20">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Array.from({length: 6}, (_, i) => i * 10).map((minute) => (
-                            <SelectItem key={minute} value={String(minute).padStart(2, '0')}>
-                              {String(minute).padStart(2, '0')}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                    <div className="space-y-2">
+                      <div className="flex gap-2 items-center">
+                        <div className="flex-1">
+                          <Popover>
+                            <PopoverTrigger asChild>
+                              <Button variant="outline" className="w-full justify-start text-left">
+                                {formData.workdate ? format(parseISO(formData.workdate.slice(0, 4) + '-' + formData.workdate.slice(4, 6) + '-' + formData.workdate.slice(6, 8)), 'yyyy-MM-dd') : '날짜선택'}
+                              </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0 scale-[1.35] origin-top-left" align="start">
+                              <Calendar
+                                mode="single"
+                                selected={formData.workdate ? parseISO(formData.workdate.slice(0, 4) + '-' + formData.workdate.slice(4, 6) + '-' + formData.workdate.slice(6, 8)) : undefined}
+                                onSelect={(date) => {
+                                  if (date) {
+                                    setFormData({...formData, workdate: format(date, 'yyyyMMdd')});
+                                  }
+                                }}
+                                disabled={(date) => {
+                                  const today = new Date();
+                                  today.setHours(0, 0, 0, 0);
+                                  const maxDate = addDays(new Date(today), 3);
+                                  return date < today || date > maxDate;
+                                }}
+                              />
+                            </PopoverContent>
+                          </Popover>
+                        </div>
+                        <span className="text-sm font-medium">시작</span>
+                        <div className="flex gap-1">
+                          <Select
+                            value={formData.wfdate ? formData.wfdate.slice(8, 10) : '00'}
+                            onValueChange={(value) => {
+                              const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
+                              const minutes = formData.wfdate?.slice(10, 12) || '00';
+                              setFormData({...formData, wfdate: baseDate + value + minutes});
+                            }}
+                          >
+                            <SelectTrigger className="w-16">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {Array.from({length: 12}, (_, i) => i * 2).map((hour) => (
+                                <SelectItem key={hour} value={String(hour).padStart(2, '0')}>
+                                  {String(hour).padStart(2, '0')}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <span className="flex items-center">:</span>
+                          <Select
+                            value={formData.wfdate ? formData.wfdate.slice(10, 12) : '00'}
+                            onValueChange={(value) => {
+                              const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
+                              const hours = formData.wfdate?.slice(8, 10) || '00';
+                              setFormData({...formData, wfdate: baseDate + hours + value});
+                            }}
+                          >
+                            <SelectTrigger className="w-16">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {Array.from({length: 6}, (_, i) => i * 10).map((minute) => (
+                                <SelectItem key={minute} value={String(minute).padStart(2, '0')}>
+                                  {String(minute).padStart(2, '0')}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <span className="text-sm font-medium">종료</span>
+                        <div className="flex gap-1">
+                          <Select
+                            value={formData.wtdate ? formData.wtdate.slice(8, 10) : '00'}
+                            onValueChange={(value) => {
+                              const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
+                              const minutes = formData.wtdate?.slice(10, 12) || '00';
+                              setFormData({...formData, wtdate: baseDate + value + minutes});
+                            }}
+                          >
+                            <SelectTrigger className="w-16">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {Array.from({length: 12}, (_, i) => i * 2).map((hour) => (
+                                <SelectItem key={hour} value={String(hour).padStart(2, '0')}>
+                                  {String(hour).padStart(2, '0')}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <span className="flex items-center">:</span>
+                          <Select
+                            value={formData.wtdate ? formData.wtdate.slice(10, 12) : '00'}
+                            onValueChange={(value) => {
+                              const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
+                              const hours = formData.wtdate?.slice(8, 10) || '00';
+                              setFormData({...formData, wtdate: baseDate + hours + value});
+                            }}
+                          >
+                            <SelectTrigger className="w-16">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {Array.from({length: 6}, (_, i) => i * 10).map((minute) => (
+                                <SelectItem key={minute} value={String(minute).padStart(2, '0')}>
+                                  {String(minute).padStart(2, '0')}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
                     </div>
                   )}
                 </div>
