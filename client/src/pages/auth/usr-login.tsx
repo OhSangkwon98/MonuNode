@@ -107,14 +107,13 @@ export default function UsrLogin() {
       subtitle="서비스 이용을 위해 로그인해주세요."
       type="user"
     >
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="mb_id">아이디</Label>
           <div className="relative">
             <User className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
               id="mb_id"
-              placeholder="user01"
+              placeholder="아이디"
               className="pl-9"
               onCompositionEnd={(e) => handleCompositionEnd(e, 'mb_id')}
               {...form.register("mb_id")}
@@ -126,12 +125,12 @@ export default function UsrLogin() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="mb_password">비밀번호</Label>
           <div className="relative">
             <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
               id="mb_password"
               type="password"
+              placeholder="비밀번호"
               className="pl-9"
               onCompositionEnd={(e) => handleCompositionEnd(e, 'mb_password')}
               {...form.register("mb_password")}
