@@ -26,6 +26,8 @@ import UsrJobStaff from "@/pages/usr/job-staff";
 import UsrJobMy from "@/pages/usr/job-my";
 import UsrJobSeek from "@/pages/usr/job-seek";
 import UsrJobDetail from "@/pages/usr/job-detail";
+import UsrJobMyDetail from "@/pages/usr/job-my-detail";
+import UsrJobSeekDetail from "@/pages/usr/job-seek-detail";
 import PreviewPage from "@/pages/preview";
 
 function Router() {
@@ -61,6 +63,8 @@ function Router() {
       <Route path="/usr/job-my" component={UsrJobMy} />
       <Route path="/usr/job-seek" component={UsrJobSeek} />
       <Route path="/usr/job-detail/:idx" component={UsrJobDetail} />
+      <Route path="/usr/job-my-detail/:idx" component={UsrJobMyDetail} />
+      <Route path="/usr/job-seek-detail/:idx" component={UsrJobSeekDetail} />
       
       <Route path="/" component={() => null} /> {/* Handled by useEffect */}
       

@@ -201,7 +201,7 @@ export default function UsrJobMy() {
                   key={job.idx} 
                   data-testid={`job-card-${job.idx}`}
                   className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden"
-                  onClick={() => setLocation(`/usr/job-detail/${job.idx}`)}
+                  onClick={() => setLocation(`/usr/job-my-detail/${job.idx}`)}
                 >
                   {job.workclose === 'Y' && (
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
