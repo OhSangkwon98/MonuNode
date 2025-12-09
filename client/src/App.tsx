@@ -22,6 +22,9 @@ import SettingsPermissions from "@/pages/adm/settings/permissions";
 import SettingsLogs from "@/pages/adm/settings/logs";
 import UsrDashboard from "@/pages/usr/dashboard";
 import UsrJobList from "@/pages/usr/joblist";
+import UsrJobStaff from "@/pages/usr/job-staff";
+import UsrJobMy from "@/pages/usr/job-my";
+import UsrJobSeek from "@/pages/usr/job-seek";
 import PreviewPage from "@/pages/preview";
 
 function Router() {
@@ -53,6 +56,9 @@ function Router() {
       <Route path="/adm/settings/logs" component={SettingsLogs} />
       <Route path="/usr/dashboard" component={UsrDashboard} />
       <Route path="/usr/joblist" component={UsrJobList} />
+      <Route path="/usr/job-staff" component={UsrJobStaff} />
+      <Route path="/usr/job-my" component={UsrJobMy} />
+      <Route path="/usr/job-seek" component={UsrJobSeek} />
       
       <Route path="/" component={() => null} /> {/* Handled by useEffect */}
       
