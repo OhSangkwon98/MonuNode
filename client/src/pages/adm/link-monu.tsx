@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Separator } from '@/components/ui/separator';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { format, addDays, parseISO } from 'date-fns';
@@ -1023,6 +1024,8 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
+              <Separator className="my-4" />
+
               <div className="flex gap-4">
                 <div className="w-[25%]">
                   <Label>상태</Label>
@@ -1050,6 +1053,8 @@ export default function AdmLinkMonu() {
                   )}
                 </div>
               </div>
+
+              <Separator className="my-4" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1117,6 +1122,8 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
+              <Separator className="my-4" />
+
               <div className="flex gap-4">
                 <div className="w-[25%]">
                   <Label>성별</Label>
@@ -1144,6 +1151,8 @@ export default function AdmLinkMonu() {
                   )}
                 </div>
               </div>
+
+              <Separator className="my-4" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1226,6 +1235,8 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
+              <Separator className="my-4" />
+
               <div className="flex gap-4">
                 <div className="w-[25%]">
                   <Label>식비</Label>
@@ -1253,6 +1264,8 @@ export default function AdmLinkMonu() {
                   )}
                 </div>
               </div>
+
+              <Separator className="my-4" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1282,6 +1295,8 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
+              <Separator className="my-4" />
+
               <div className="flex gap-4">
                 <div className="w-[25%]">
                   <Label>혈압</Label>
@@ -1309,6 +1324,8 @@ export default function AdmLinkMonu() {
                   )}
                 </div>
               </div>
+
+              <Separator className="my-4" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
@@ -1338,6 +1355,8 @@ export default function AdmLinkMonu() {
                 </div>
               </div>
 
+              <Separator className="my-4" />
+
               <div className="flex gap-4">
                 <div className="w-[25%]">
                   <Label>대상국적</Label>
@@ -1365,6 +1384,8 @@ export default function AdmLinkMonu() {
                   )}
                 </div>
               </div>
+
+              <Separator className="my-4" />
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
