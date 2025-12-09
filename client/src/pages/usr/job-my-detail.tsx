@@ -35,6 +35,13 @@ export default function UsrJobMyDetail() {
     }
   }, [params.idx]);
 
+  // Save scroll position when unmounting (going back to list)
+  useEffect(() => {
+    return () => {
+      sessionStorage.setItem('job-my-scroll', window.scrollY.toString());
+    };
+  }, []);
+
   const loadCodeOptions = async () => {
     try {
       const [payRes, statusRes, ageRes, genderRes, beeRes, parRes, bloRes, taxRes, conRes] = await Promise.all([
