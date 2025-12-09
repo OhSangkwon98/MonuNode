@@ -164,7 +164,7 @@ export default function UsrJobSeek() {
                       <span className="text-slate-400">|</span>
                       <Calendar size={16} className="text-blue-600 flex-shrink-0" />
                       <span data-testid={`job-date-${job.idx}`}>
-                        {job.workdate ? `${job.wfdate?.slice(8, 10)}:${job.wfdate?.slice(10, 12)} ~ ${job.wtdate?.slice(8, 10)}:${job.wtdate?.slice(10, 12)}` : '시간 미정'}
+                        {job.workdate ? `${job.workdate.slice(4, 6)}-${job.workdate.slice(6, 8)} ${job.wfdate?.slice(8, 10)}:${job.wfdate?.slice(10, 12)} ~ ${job.wtdate?.slice(8, 10)}:${job.wtdate?.slice(10, 12)}` : '시간 미정'}
                       </span>
                     </div>
                   </div>
