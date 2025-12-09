@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { format, addDays, parseISO } from 'date-fns';
@@ -1034,21 +1035,18 @@ export default function AdmLinkBranch() {
                       className="bg-slate-100"
                     />
                   ) : (
-                    <Select 
+                    <RadioGroup 
                       value={formData.status}
                       onValueChange={(value) => setFormData({...formData, status: value})}
+                      className="flex gap-4"
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="상태를 선택하세요" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {statusOptions.map((option) => (
-                          <SelectItem key={option.code} value={option.code}>
-                            {option.codenm}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      {statusOptions.map((option) => (
+                        <div key={option.code} className="flex items-center gap-2">
+                          <RadioGroupItem value={option.code} id={`status-${option.code}`} />
+                          <Label htmlFor={`status-${option.code}`} className="cursor-pointer font-normal">{option.codenm}</Label>
+                        </div>
+                      ))}
+                    </RadioGroup>
                   )}
                 </div>
               </div>
@@ -1066,21 +1064,18 @@ export default function AdmLinkBranch() {
                     />
                   ) : (
                     <div className="flex gap-2 items-end flex-wrap">
-                      <Select 
+                      <RadioGroup 
                         value={formData.con_age}
                         onValueChange={(value) => setFormData({...formData, con_age: value})}
+                        className="flex gap-4"
                       >
-                        <SelectTrigger className="w-32">
-                          <SelectValue placeholder="선택" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {ageRestrictionOptions.map((option) => (
-                            <SelectItem key={option.code} value={option.code}>
-                              {option.codenm}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                        {ageRestrictionOptions.map((option) => (
+                          <div key={option.code} className="flex items-center gap-2">
+                            <RadioGroupItem value={option.code} id={`age-${option.code}`} />
+                            <Label htmlFor={`age-${option.code}`} className="cursor-pointer font-normal">{option.codenm}</Label>
+                          </div>
+                        ))}
+                      </RadioGroup>
                       
                       {formData.con_age === 'Y' && (
                         <div className="flex gap-2 items-center flex-1">
@@ -1134,21 +1129,18 @@ export default function AdmLinkBranch() {
                       className="bg-slate-100"
                     />
                   ) : (
-                    <Select 
+                    <RadioGroup 
                       value={formData.con_sex}
                       onValueChange={(value) => setFormData({...formData, con_sex: value})}
+                      className="flex gap-4"
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="성별을 선택하세요" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {genderOptions.map((option) => (
-                          <SelectItem key={option.code} value={option.code}>
-                            {option.codenm}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      {genderOptions.map((option) => (
+                        <div key={option.code} className="flex items-center gap-2">
+                          <RadioGroupItem value={option.code} id={`sex-${option.code}`} />
+                          <Label htmlFor={`sex-${option.code}`} className="cursor-pointer font-normal">{option.codenm}</Label>
+                        </div>
+                      ))}
+                    </RadioGroup>
                   )}
                 </div>
               </div>
@@ -1246,21 +1238,18 @@ export default function AdmLinkBranch() {
                       className="bg-slate-100"
                     />
                   ) : (
-                    <Select 
+                    <RadioGroup 
                       value={formData.con_bee || '2'}
                       onValueChange={(value) => setFormData({...formData, con_bee: value})}
+                      className="flex gap-4"
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="선택">{getCodeName(beeOptions, formData.con_bee || '2')}</SelectValue>
-                      </SelectTrigger>
-                      <SelectContent className="max-h-[240px] overflow-y-auto">
-                        {beeOptions.map((option) => (
-                          <SelectItem key={option.code} value={option.code}>
-                            {option.codenm}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      {beeOptions.map((option) => (
+                        <div key={option.code} className="flex items-center gap-2">
+                          <RadioGroupItem value={option.code} id={`bee-${option.code}`} />
+                          <Label htmlFor={`bee-${option.code}`} className="cursor-pointer font-normal">{option.codenm}</Label>
+                        </div>
+                      ))}
+                    </RadioGroup>
                   )}
                 </div>
               </div>
@@ -1277,21 +1266,18 @@ export default function AdmLinkBranch() {
                       className="bg-slate-100"
                     />
                   ) : (
-                    <Select 
+                    <RadioGroup 
                       value={formData.con_par || '2'}
                       onValueChange={(value) => setFormData({...formData, con_par: value})}
+                      className="flex gap-4"
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="선택">{getCodeName(parOptions, formData.con_par || '2')}</SelectValue>
-                      </SelectTrigger>
-                      <SelectContent className="max-h-[240px] overflow-y-auto">
-                        {parOptions.map((option) => (
-                          <SelectItem key={option.code} value={option.code}>
-                            {option.codenm}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      {parOptions.map((option) => (
+                        <div key={option.code} className="flex items-center gap-2">
+                          <RadioGroupItem value={option.code} id={`par-${option.code}`} />
+                          <Label htmlFor={`par-${option.code}`} className="cursor-pointer font-normal">{option.codenm}</Label>
+                        </div>
+                      ))}
+                    </RadioGroup>
                   )}
                 </div>
               </div>
@@ -1308,21 +1294,18 @@ export default function AdmLinkBranch() {
                       className="bg-slate-100"
                     />
                   ) : (
-                    <Select 
+                    <RadioGroup 
                       value={formData.con_blo || '2'}
                       onValueChange={(value) => setFormData({...formData, con_blo: value})}
+                      className="flex gap-4"
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="선택">{getCodeName(bloOptions, formData.con_blo || '2')}</SelectValue>
-                      </SelectTrigger>
-                      <SelectContent className="max-h-[240px] overflow-y-auto">
-                        {bloOptions.map((option) => (
-                          <SelectItem key={option.code} value={option.code}>
-                            {option.codenm}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      {bloOptions.map((option) => (
+                        <div key={option.code} className="flex items-center gap-2">
+                          <RadioGroupItem value={option.code} id={`blo-${option.code}`} />
+                          <Label htmlFor={`blo-${option.code}`} className="cursor-pointer font-normal">{option.codenm}</Label>
+                        </div>
+                      ))}
+                    </RadioGroup>
                   )}
                 </div>
               </div>
@@ -1339,21 +1322,18 @@ export default function AdmLinkBranch() {
                       className="bg-slate-100"
                     />
                   ) : (
-                    <Select 
+                    <RadioGroup 
                       value={formData.con_tax || '1'}
                       onValueChange={(value) => setFormData({...formData, con_tax: value})}
+                      className="flex gap-4"
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="선택">{getCodeName(taxOptions, formData.con_tax || '1')}</SelectValue>
-                      </SelectTrigger>
-                      <SelectContent className="max-h-[240px] overflow-y-auto">
-                        {taxOptions.map((option) => (
-                          <SelectItem key={option.code} value={option.code}>
-                            {option.codenm}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      {taxOptions.map((option) => (
+                        <div key={option.code} className="flex items-center gap-2">
+                          <RadioGroupItem value={option.code} id={`tax-${option.code}`} />
+                          <Label htmlFor={`tax-${option.code}`} className="cursor-pointer font-normal">{option.codenm}</Label>
+                        </div>
+                      ))}
+                    </RadioGroup>
                   )}
                 </div>
               </div>
@@ -1370,21 +1350,18 @@ export default function AdmLinkBranch() {
                       className="bg-slate-100"
                     />
                   ) : (
-                    <Select 
+                    <RadioGroup 
                       value={formData.con_con || '1'}
                       onValueChange={(value) => setFormData({...formData, con_con: value})}
+                      className="flex gap-4"
                     >
-                      <SelectTrigger>
-                        <SelectValue placeholder="선택">{getCodeName(conOptions, formData.con_con || '1')}</SelectValue>
-                      </SelectTrigger>
-                      <SelectContent className="max-h-[240px] overflow-y-auto">
-                        {conOptions.map((option) => (
-                          <SelectItem key={option.code} value={option.code}>
-                            {option.codenm}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      {conOptions.map((option) => (
+                        <div key={option.code} className="flex items-center gap-2">
+                          <RadioGroupItem value={option.code} id={`con-${option.code}`} />
+                          <Label htmlFor={`con-${option.code}`} className="cursor-pointer font-normal">{option.codenm}</Label>
+                        </div>
+                      ))}
+                    </RadioGroup>
                   )}
                 </div>
               </div>
