@@ -981,13 +981,13 @@ export default function AdmLinkBranch() {
                       className="bg-slate-100"
                     />
                   ) : (
-                    <div className="space-y-3">
+                    <div className="flex gap-2 items-end flex-wrap">
                       <Select 
                         value={formData.con_age}
                         onValueChange={(value) => setFormData({...formData, con_age: value})}
                       >
-                        <SelectTrigger>
-                          <SelectValue placeholder="연령제한을 선택하세요" />
+                        <SelectTrigger className="w-32">
+                          <SelectValue placeholder="선택" />
                         </SelectTrigger>
                         <SelectContent>
                           {ageRestrictionOptions.map((option) => (
@@ -999,12 +999,12 @@ export default function AdmLinkBranch() {
                       </Select>
                       
                       {formData.con_age === 'Y' && (
-                        <div className="flex gap-2 items-center">
+                        <div className="flex gap-2 items-center flex-1">
                           <Select
                             value={formData.con_fromage || '18'}
                             onValueChange={(value) => setFormData({...formData, con_fromage: value})}
                           >
-                            <SelectTrigger className="flex-1">
+                            <SelectTrigger className="w-16">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent className="max-h-[240px] overflow-y-auto">
@@ -1020,7 +1020,7 @@ export default function AdmLinkBranch() {
                             value={formData.con_toage || '65'}
                             onValueChange={(value) => setFormData({...formData, con_toage: value})}
                           >
-                            <SelectTrigger className="flex-1">
+                            <SelectTrigger className="w-16">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent className="max-h-[240px] overflow-y-auto">
