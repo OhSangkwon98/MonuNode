@@ -981,21 +981,59 @@ export default function AdmLinkBranch() {
                       className="bg-slate-100"
                     />
                   ) : (
-                    <Select 
-                      value={formData.con_age}
-                      onValueChange={(value) => setFormData({...formData, con_age: value})}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="연령제한을 선택하세요" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {ageRestrictionOptions.map((option) => (
-                          <SelectItem key={option.code} value={option.code}>
-                            {option.codenm}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <div className="space-y-3">
+                      <Select 
+                        value={formData.con_age}
+                        onValueChange={(value) => setFormData({...formData, con_age: value})}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="연령제한을 선택하세요" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {ageRestrictionOptions.map((option) => (
+                            <SelectItem key={option.code} value={option.code}>
+                              {option.codenm}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      
+                      {formData.con_age === 'Y' && (
+                        <div className="flex gap-2 items-center">
+                          <Select
+                            value={formData.con_fromage || '18'}
+                            onValueChange={(value) => setFormData({...formData, con_fromage: value})}
+                          >
+                            <SelectTrigger className="flex-1">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="max-h-[240px] overflow-y-auto">
+                              {Array.from({length: 43}, (_, i) => 18 + i).map((age) => (
+                                <SelectItem key={age} value={String(age)}>
+                                  {age}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <span className="text-xs text-muted-foreground">~</span>
+                          <Select
+                            value={formData.con_toage || '65'}
+                            onValueChange={(value) => setFormData({...formData, con_toage: value})}
+                          >
+                            <SelectTrigger className="flex-1">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="max-h-[240px] overflow-y-auto">
+                              {Array.from({length: 48}, (_, i) => 18 + i).map((age) => (
+                                <SelectItem key={age} value={String(age)}>
+                                  {age}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>
