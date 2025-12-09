@@ -183,9 +183,8 @@ export default function UsrJobDetail() {
               뒤로
             </Button>
             <Button 
-              variant="default" 
+              variant="outline" 
               size="sm"
-              className="bg-blue-600 hover:bg-blue-700"
               onClick={() => {/* TODO: 일선택 기능 */}}
             >
               <CheckCircle size={16} className="mr-1" />
