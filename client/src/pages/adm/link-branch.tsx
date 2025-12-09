@@ -786,7 +786,7 @@ export default function AdmLinkBranch() {
                           {formData.workdate ? format(parseISO(formData.workdate.slice(0, 4) + '-' + formData.workdate.slice(4, 6) + '-' + formData.workdate.slice(6, 8)), 'yyyy-MM-dd') : '날짜선택'}
                         </Button>
                       </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
+                      <PopoverContent className="w-auto p-0 scale-125 origin-top-left" align="start">
                         <Calendar
                           mode="single"
                           selected={formData.workdate ? parseISO(formData.workdate.slice(0, 4) + '-' + formData.workdate.slice(4, 6) + '-' + formData.workdate.slice(6, 8)) : undefined}
