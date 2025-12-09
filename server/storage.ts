@@ -25,6 +25,7 @@ export interface IStorage {
   getJobs(limit: number, offset: number): Promise<Job[]>;
   getJobsCount(): Promise<number>;
   getJobsByUserId(userId: string): Promise<Job[]>;
+  getJobByIdx(idx: number): Promise<Job | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -146,6 +147,14 @@ export class DatabaseStorage implements IStorage {
     `);
     // @ts-ignore
     return result[0];
+  }
+
+  async getJobByIdx(idx: number): Promise<Job | undefined> {
+    const result = await db.execute(sql`
+      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job WHERE idx = ${idx}
+    `);
+    // @ts-ignore
+    return result[0][0];
   }
 
   async getJobsByComid(comid: string): Promise<Job[]> {

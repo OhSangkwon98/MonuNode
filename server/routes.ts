@@ -449,6 +449,20 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/jobs/:idx", async (req, res) => {
+    try {
+      const idx = parseInt(req.params.idx);
+      const job = await storage.getJobByIdx(idx);
+      if (!job) {
+        return res.status(404).json({ message: "구인 정보를 찾을 수 없습니다." });
+      }
+      res.json(job);
+    } catch (error) {
+      console.error("Get job by idx error:", error);
+      res.status(500).json({ message: "구인 정보를 불러오는 중 오류가 발생했습니다." });
+    }
+  });
+
   app.post("/api/jobs", async (req, res) => {
     try {
       const job = await storage.createJob(req.body);
