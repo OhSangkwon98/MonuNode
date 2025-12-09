@@ -27,21 +27,20 @@ export default function UsrJobSeek() {
   }, []);
 
   useEffect(() => {
-    if (!loading && displayedJobs.length > 0) {
+    const handlePopState = () => {
       const savedScroll = sessionStorage.getItem('job-seek-scroll');
-      const savedCount = sessionStorage.getItem('job-seek-count');
-      if (savedScroll && savedCount) {
-        const count = parseInt(savedCount);
-        if (displayedJobs.length >= count) {
-          setTimeout(() => {
-            window.scrollTo(0, parseInt(savedScroll));
-            sessionStorage.removeItem('job-seek-scroll');
-            sessionStorage.removeItem('job-seek-count');
-          }, 100);
-        }
+      if (savedScroll) {
+        setTimeout(() => {
+          window.scrollTo(0, parseInt(savedScroll));
+          sessionStorage.removeItem('job-seek-scroll');
+          sessionStorage.removeItem('job-seek-count');
+        }, 100);
       }
-    }
-  }, [loading, displayedJobs.length]);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const handleJobClick = (jobIdx: number) => {
     sessionStorage.setItem('job-seek-scroll', window.scrollY.toString());

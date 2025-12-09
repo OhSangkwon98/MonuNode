@@ -27,23 +27,22 @@ export default function UsrJobStaff() {
     setRefreshKey(prev => prev + 1);
   }, []);
 
-  // Restore scroll position after data loads
+  // Restore scroll position when returning from history
   useEffect(() => {
-    if (!loading && displayedJobs.length > 0) {
+    const handlePopState = () => {
       const savedScroll = sessionStorage.getItem('job-staff-scroll');
-      const savedCount = sessionStorage.getItem('job-staff-count');
-      if (savedScroll && savedCount) {
-        const count = parseInt(savedCount);
-        if (displayedJobs.length >= count) {
-          setTimeout(() => {
-            window.scrollTo(0, parseInt(savedScroll));
-            sessionStorage.removeItem('job-staff-scroll');
-            sessionStorage.removeItem('job-staff-count');
-          }, 100);
-        }
+      if (savedScroll) {
+        setTimeout(() => {
+          window.scrollTo(0, parseInt(savedScroll));
+          sessionStorage.removeItem('job-staff-scroll');
+          sessionStorage.removeItem('job-staff-count');
+        }, 100);
       }
-    }
-  }, [loading, displayedJobs.length]);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const handleJobClick = (jobIdx: number) => {
     sessionStorage.setItem('job-staff-scroll', window.scrollY.toString());

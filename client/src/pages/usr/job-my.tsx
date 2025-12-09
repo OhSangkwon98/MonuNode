@@ -29,21 +29,20 @@ export default function UsrJobMy() {
   }, []);
 
   useEffect(() => {
-    if (!loading && displayedJobs.length > 0) {
+    const handlePopState = () => {
       const savedScroll = sessionStorage.getItem('job-my-scroll');
-      const savedCount = sessionStorage.getItem('job-my-count');
-      if (savedScroll && savedCount) {
-        const count = parseInt(savedCount);
-        if (displayedJobs.length >= count) {
-          setTimeout(() => {
-            window.scrollTo(0, parseInt(savedScroll));
-            sessionStorage.removeItem('job-my-scroll');
-            sessionStorage.removeItem('job-my-count');
-          }, 100);
-        }
+      if (savedScroll) {
+        setTimeout(() => {
+          window.scrollTo(0, parseInt(savedScroll));
+          sessionStorage.removeItem('job-my-scroll');
+          sessionStorage.removeItem('job-my-count');
+        }, 100);
       }
-    }
-  }, [loading, displayedJobs.length]);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const handleJobClick = (jobIdx: number) => {
     sessionStorage.setItem('job-my-scroll', window.scrollY.toString());
