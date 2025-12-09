@@ -39,25 +39,31 @@ export default function UsrJobList() {
           </button>
 
           {/* Center: Navigation */}
-          <div className="flex items-center gap-6">
-            <button
+          <div className="flex items-center gap-2">
+            <Button
               onClick={() => setLocation('/usr/job-staff')}
-              className="text-slate-700 hover:text-blue-600 font-medium text-sm"
+              variant="outline"
+              size="sm"
+              className="text-sm"
             >
               구인정보
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={() => setLocation('/usr/job-my')}
-              className="text-slate-700 hover:text-blue-600 font-medium text-sm"
+              variant="outline"
+              size="sm"
+              className="text-sm"
             >
               나의모누
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={() => setLocation('/usr/job-seek')}
-              className="text-slate-700 hover:text-blue-600 font-medium text-sm"
+              variant="outline"
+              size="sm"
+              className="text-sm"
             >
               구직정보
-            </button>
+            </Button>
           </div>
 
           {/* Right: User Info & Icons */}
