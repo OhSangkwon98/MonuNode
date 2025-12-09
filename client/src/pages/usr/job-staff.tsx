@@ -78,7 +78,26 @@ export default function UsrJobStaff() {
           throw new Error('구인 정보를 불러올 수 없습니다.');
         }
         const data = await response.json();
-        const approvedJobs = data.jobs.filter((job: Job) => job.status === 'A');
+        
+        // 오늘 날짜를 YYYYMMDD 형식으로 가져오기
+        const today = new Date();
+        const todayStr = today.getFullYear() + 
+          String(today.getMonth() + 1).padStart(2, '0') + 
+          String(today.getDate()).padStart(2, '0');
+        
+        const approvedJobs = data.jobs.filter((job: Job) => {
+          // 승인된 작업만 필터링
+          if (job.status !== 'A') return false;
+          
+          // 근무일이 오늘 이후인 작업만 필터링 (wfdate는 YYYYMMDDHHMM 형식)
+          if (job.wfdate) {
+            const jobDate = job.wfdate.substring(0, 8); // YYYYMMDD 추출
+            return jobDate >= todayStr;
+          }
+          
+          return false;
+        });
+        
         setJobs(approvedJobs);
         const savedCount = sessionStorage.getItem('job-staff-count');
         const initialCount = savedCount ? Math.max(parseInt(savedCount), pageSize) : pageSize;
