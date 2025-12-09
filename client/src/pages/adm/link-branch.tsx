@@ -827,7 +827,7 @@ export default function AdmLinkBranch() {
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                              {Array.from({length: 12}, (_, i) => i * 2).map((hour) => (
+                              {Array.from({length: 24}, (_, i) => i).map((hour) => (
                                 <SelectItem key={hour} value={String(hour).padStart(2, '0')}>
                                   {String(hour).padStart(2, '0')}
                                 </SelectItem>
@@ -868,7 +868,7 @@ export default function AdmLinkBranch() {
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                              {Array.from({length: 12}, (_, i) => i * 2).map((hour) => (
+                              {Array.from({length: 24}, (_, i) => i).map((hour) => (
                                 <SelectItem key={hour} value={String(hour).padStart(2, '0')}>
                                   {String(hour).padStart(2, '0')}
                                 </SelectItem>
