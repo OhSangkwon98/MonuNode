@@ -9,9 +9,10 @@ type TabType = 'staff' | 'my' | 'seek';
 interface UsrJobLayoutProps {
   activeTab: TabType;
   children: ReactNode;
+  onRefresh?: () => void;
 }
 
-export default function UsrJobLayout({ activeTab, children }: UsrJobLayoutProps) {
+export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobLayoutProps) {
   const { user } = useAuth();
   const [, setLocation] = useLocation();
 
@@ -33,7 +34,9 @@ export default function UsrJobLayout({ activeTab, children }: UsrJobLayoutProps)
       seek: '/usr/job-seek'
     };
     if (tab === activeTab) {
-      window.location.href = urls[tab];
+      if (onRefresh) {
+        onRefresh();
+      }
     } else {
       setLocation(urls[tab]);
     }

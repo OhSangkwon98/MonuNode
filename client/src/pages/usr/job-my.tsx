@@ -21,8 +21,13 @@ export default function UsrJobMy() {
   const [error, setError] = useState('');
   const [pageSize, setPageSize] = useState(10);
   const [hasMore, setHasMore] = useState(true);
+  const [refreshKey, setRefreshKey] = useState(0);
   const observerRef = useRef<IntersectionObserver | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
+
+  const handleRefresh = useCallback(() => {
+    setRefreshKey(prev => prev + 1);
+  }, []);
 
   useEffect(() => {
     const fetchPageSize = async () => {
@@ -62,7 +67,7 @@ export default function UsrJobMy() {
     if (pageSize > 0 && user) {
       fetchJobs();
     }
-  }, [user?.mb_id, pageSize]);
+  }, [user?.mb_id, pageSize, refreshKey]);
 
   const loadMore = useCallback(() => {
     if (loadingMore || !hasMore) return;
@@ -104,7 +109,7 @@ export default function UsrJobMy() {
   }, [loadMore, hasMore, loadingMore, loading]);
 
   return (
-    <UsrJobLayout activeTab="my">
+    <UsrJobLayout activeTab="my" onRefresh={handleRefresh}>
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center gap-3 mb-8">
           <Briefcase size={28} className="text-blue-600" />
