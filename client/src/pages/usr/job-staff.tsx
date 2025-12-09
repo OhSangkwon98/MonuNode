@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
@@ -10,7 +10,8 @@ import {
   MapPin,
   DollarSign,
   Users,
-  Calendar
+  Calendar,
+  Loader2
 } from 'lucide-react';
 import type { Job } from '@shared/schema';
 
@@ -18,21 +19,43 @@ export default function UsrJobStaff() {
   const { user, logout } = useAuth();
   const [, setLocation] = useLocation();
   const [jobs, setJobs] = useState<Job[]>([]);
+  const [displayedJobs, setDisplayedJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState('');
+  const [pageSize, setPageSize] = useState(10);
+  const [hasMore, setHasMore] = useState(true);
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const fetchPageSize = async () => {
+      try {
+        const response = await fetch('/api/config/list-page-size');
+        if (response.ok) {
+          const data = await response.json();
+          setPageSize(data.pageSize || 10);
+        }
+      } catch (err) {
+        console.error('Failed to fetch page size:', err);
+      }
+    };
+    fetchPageSize();
+  }, []);
 
   useEffect(() => {
     const fetchJobs = async () => {
       try {
         setLoading(true);
-        const response = await fetch('/api/jobs?limit=50&offset=0');
+        const response = await fetch('/api/jobs?limit=500&offset=0');
         if (!response.ok) {
           throw new Error('구인 정보를 불러올 수 없습니다.');
         }
         const data = await response.json();
-        // Filter only approved jobs (status === 'A')
         const approvedJobs = data.jobs.filter((job: Job) => job.status === 'A');
         setJobs(approvedJobs);
+        setDisplayedJobs(approvedJobs.slice(0, pageSize));
+        setHasMore(approvedJobs.length > pageSize);
       } catch (err) {
         setError(err instanceof Error ? err.message : '오류가 발생했습니다.');
       } finally {
@@ -40,10 +63,50 @@ export default function UsrJobStaff() {
       }
     };
 
-    fetchJobs();
-  }, []);
+    if (pageSize > 0) {
+      fetchJobs();
+    }
+  }, [pageSize]);
 
-  // Protect route
+  const loadMore = useCallback(() => {
+    if (loadingMore || !hasMore) return;
+    
+    setLoadingMore(true);
+    const currentLength = displayedJobs.length;
+    const nextItems = jobs.slice(currentLength, currentLength + pageSize);
+    
+    setTimeout(() => {
+      setDisplayedJobs(prev => [...prev, ...nextItems]);
+      setHasMore(currentLength + nextItems.length < jobs.length);
+      setLoadingMore(false);
+    }, 300);
+  }, [displayedJobs.length, jobs, pageSize, loadingMore, hasMore]);
+
+  useEffect(() => {
+    if (observerRef.current) {
+      observerRef.current.disconnect();
+    }
+
+    observerRef.current = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasMore && !loadingMore && !loading) {
+          loadMore();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (loadMoreRef.current) {
+      observerRef.current.observe(loadMoreRef.current);
+    }
+
+    return () => {
+      if (observerRef.current) {
+        observerRef.current.disconnect();
+      }
+    };
+  }, [loadMore, hasMore, loadingMore, loading]);
+
   if (!user || (user.mb_type !== 'U' && user.mb_type !== 'H')) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -57,10 +120,8 @@ export default function UsrJobStaff() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Top Navigation */}
       <header className="bg-white border-b shadow-sm sticky top-0 z-10">
         <div className="px-4 h-16 flex items-center justify-between">
-          {/* Left: Home Icon */}
           <button 
             onClick={() => setLocation('/usr/dashboard')}
             className="bg-blue-600 text-white p-1.5 rounded-full hover:bg-blue-700"
@@ -68,7 +129,6 @@ export default function UsrJobStaff() {
             <Home size={20} />
           </button>
 
-          {/* Center: Navigation */}
           <div className="flex items-center gap-2">
             <Button
               onClick={() => setLocation('/usr/job-staff')}
@@ -96,7 +156,6 @@ export default function UsrJobStaff() {
             </Button>
           </div>
 
-          {/* Right: User Info & Icons */}
           <div className="flex items-center gap-3">
             <div className="text-right hidden sm:block">
               <div className="text-sm font-medium text-slate-900">{user.mb_name}</div>
@@ -111,7 +170,6 @@ export default function UsrJobStaff() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 px-4 py-8">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center gap-3 mb-8">
@@ -131,15 +189,15 @@ export default function UsrJobStaff() {
             </div>
           )}
 
-          {!loading && !error && jobs.length === 0 && (
+          {!loading && !error && displayedJobs.length === 0 && (
             <div className="bg-white p-8 rounded-lg shadow-sm text-center text-slate-500">
               <p>구인 정보가 없습니다.</p>
             </div>
           )}
 
-          {!loading && !error && jobs.length > 0 && (
+          {!loading && !error && displayedJobs.length > 0 && (
             <div className="space-y-4">
-              {jobs.map((job) => (
+              {displayedJobs.map((job) => (
                 <div 
                   key={job.idx} 
                   data-testid={`job-card-${job.idx}`}
@@ -147,7 +205,6 @@ export default function UsrJobStaff() {
                   onClick={() => setLocation(`/usr/job-detail/${job.idx}`)}
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Left Column */}
                     <div>
                       <h3 className="text-lg font-bold text-slate-900 mb-2" data-testid={`job-title-${job.idx}`}>
                         {job.title}
@@ -167,7 +224,6 @@ export default function UsrJobStaff() {
                       </div>
                     </div>
 
-                    {/* Right Column */}
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center gap-2 text-slate-700">
                         <Users size={16} className="text-blue-600 flex-shrink-0" />
@@ -183,6 +239,18 @@ export default function UsrJobStaff() {
                   </div>
                 </div>
               ))}
+
+              <div ref={loadMoreRef} className="py-4 text-center">
+                {loadingMore && (
+                  <div className="flex items-center justify-center gap-2 text-slate-500">
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    <span>불러오는 중...</span>
+                  </div>
+                )}
+                {!hasMore && displayedJobs.length > 0 && (
+                  <p className="text-slate-400 text-sm">모든 구인 정보를 불러왔습니다.</p>
+                )}
+              </div>
             </div>
           )}
         </div>
