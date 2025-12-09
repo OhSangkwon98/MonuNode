@@ -75,6 +75,7 @@ interface JobData {
   sigungu: string;
   mgrade: string;
   sgrade: string;
+  regdate?: string;
 }
 
 export default function AdmLinkMonu() {
@@ -577,16 +578,20 @@ export default function AdmLinkMonu() {
                       <th className="px-4 py-2 text-left">번호</th>
                       <th className="px-4 py-2 text-left">구인자명</th>
                       <th className="px-4 py-2 text-left">제목</th>
+                      <th className="px-4 py-2 text-left">모집인원</th>
+                      <th className="px-4 py-2 text-left">등급</th>
+                      <th className="px-4 py-2 text-left">나이</th>
                       <th className="px-4 py-2 text-left">주소</th>
                       <th className="px-4 py-2 text-left">근무시간</th>
                       <th className="px-4 py-2 text-left">급여</th>
+                      <th className="px-4 py-2 text-left">작성시간</th>
                       <th className="px-4 py-2 text-left">상태</th>
                     </tr>
                   </thead>
                   <tbody>
                     {paginatedJobs.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
+                        <td colSpan={11} className="px-4 py-8 text-center text-slate-500">
                           구인정보가 없습니다.
                         </td>
                       </tr>
@@ -596,9 +601,13 @@ export default function AdmLinkMonu() {
                           <td className="px-4 py-2">{startIdx + index + 1}</td>
                           <td className="px-4 py-2">{job.username}</td>
                           <td className="px-4 py-2 cursor-pointer text-blue-600 hover:underline" onClick={() => { setFormData(job); setModalMode('view'); setModalOpen(true); }} data-testid={`text-title-${job.idx}`}>{job.title}</td>
+                          <td className="px-4 py-2">{job.workcount}</td>
+                          <td className="px-4 py-2">{job.mlevel}~{job.slevel}</td>
+                          <td className="px-4 py-2">{job.con_age === 'Y' ? `${job.con_fromage}~${job.con_toage}` : '-'}</td>
                           <td className="px-4 py-2 max-w-xs truncate">{job.addr1}</td>
                           <td className="px-4 py-2">{job.workdate ? `${job.workdate.slice(4, 6)}-${job.workdate.slice(6, 8)} ${job.wfdate?.slice(-4, -2)}:${job.wfdate?.slice(-2)} ~ ${job.wtdate?.slice(-4, -2)}:${job.wtdate?.slice(-2)}` : '-'}</td>
                           <td className="px-4 py-2">{parseInt(job.paymoney || '0').toLocaleString()}</td>
+                          <td className="px-4 py-2">{job.regdate ? job.regdate.slice(0, 10) : (job.postingdt ? job.postingdt.slice(0, 10) : '-')}</td>
                           <td className="px-4 py-2">{getStatusLabel(job.status)}</td>
                         </tr>
                       ))
