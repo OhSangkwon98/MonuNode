@@ -340,6 +340,11 @@ export default function AdmLinkMonu() {
     }
   };
 
+  const getCodeName = (options: Array<{code: string; codenm: string}>, code: string) => {
+    const found = options.find(opt => opt.code === code);
+    return found ? found.codenm : code;
+  };
+
   if (!user || (user.mb_type !== 'J' && user.mb_type !== 'A' && user.mb_type !== 'H')) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -745,7 +750,7 @@ export default function AdmLinkMonu() {
                 <div className="w-[75%]">
                   {modalMode === 'view' ? (
                     <Input 
-                      value={formData.paymethod} 
+                      value={getCodeName(payMethodOptions, formData.paymethod)} 
                       disabled
                       className="bg-slate-100"
                     />
@@ -940,7 +945,7 @@ export default function AdmLinkMonu() {
                 <div className="w-[75%]">
                   {modalMode === 'view' ? (
                     <Input 
-                      value={formData.status} 
+                      value={getCodeName(statusOptions, formData.status)} 
                       disabled
                       className="bg-slate-100"
                     />
@@ -971,7 +976,7 @@ export default function AdmLinkMonu() {
                 <div className="w-[75%]">
                   {modalMode === 'view' ? (
                     <Input 
-                      value={formData.con_age} 
+                      value={getCodeName(ageRestrictionOptions, formData.con_age)} 
                       disabled
                       className="bg-slate-100"
                     />
@@ -1002,7 +1007,7 @@ export default function AdmLinkMonu() {
                 <div className="w-[75%]">
                   {modalMode === 'view' ? (
                     <Input 
-                      value={formData.con_sex} 
+                      value={getCodeName(genderOptions, formData.con_sex)} 
                       disabled
                       className="bg-slate-100"
                     />
