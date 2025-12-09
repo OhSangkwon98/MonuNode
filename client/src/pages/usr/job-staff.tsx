@@ -21,18 +21,6 @@ export default function UsrJobStaff() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Protect route
-  if (!user || (user.mb_type !== 'U' && user.mb_type !== 'H')) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-destructive mb-2">로그인이 필요합니다</h1>
-          <Button onClick={() => setLocation('/usr/login')}>로그인 페이지로 이동</Button>
-        </div>
-      </div>
-    );
-  }
-
   useEffect(() => {
     const fetchJobs = async () => {
       try {
@@ -54,6 +42,18 @@ export default function UsrJobStaff() {
 
     fetchJobs();
   }, []);
+
+  // Protect route
+  if (!user || (user.mb_type !== 'U' && user.mb_type !== 'H')) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-destructive mb-2">로그인이 필요합니다</h1>
+          <Button onClick={() => setLocation('/usr/login')}>로그인 페이지로 이동</Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
