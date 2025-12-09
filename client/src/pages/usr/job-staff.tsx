@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useLocation } from 'wouter';
 import { 
-  Briefcase,
   MapPin,
   Users,
   Calendar,
@@ -109,11 +108,6 @@ export default function UsrJobStaff() {
   return (
     <UsrJobLayout activeTab="staff" onRefresh={handleRefresh}>
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-center gap-3 mb-8">
-          <Briefcase size={28} className="text-blue-600" />
-          <h1 className="text-2xl font-bold text-slate-900">구인정보</h1>
-        </div>
-
         {loading && (
           <div className="text-center py-12 text-slate-500">
             로딩 중...
