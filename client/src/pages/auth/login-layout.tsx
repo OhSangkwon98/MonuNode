@@ -27,7 +27,7 @@ export default function LoginLayout({ children, title, subtitle, type }: LoginLa
       </div>
 
       {/* Footer Copyright */}
-      <div className="py-4 px-8 text-right text-muted-foreground text-xs">
+      <div className="py-4 px-8 text-center text-muted-foreground text-xs">
         © 2025 Korean Management System. All rights reserved.
       </div>
     </div>
