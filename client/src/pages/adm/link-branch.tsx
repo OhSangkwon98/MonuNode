@@ -795,12 +795,24 @@ export default function AdmLinkBranch() {
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
-                  <Label>주소1</Label>
+                  <Label>주소</Label>
                 </div>
                 <div className="w-[75%]">
                   <Input 
                     value={formData.addr1} 
                     onChange={(e) => setFormData({...formData, addr1: e.target.value})}
+                    disabled={modalMode === 'view'}
+                  />
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                </div>
+                <div className="w-[75%]">
+                  <Input 
+                    value={formData.addr2} 
+                    onChange={(e) => setFormData({...formData, addr2: e.target.value})}
                     disabled={modalMode === 'view'}
                   />
                 </div>
