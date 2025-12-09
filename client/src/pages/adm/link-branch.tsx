@@ -811,7 +811,7 @@ export default function AdmLinkBranch() {
                             </PopoverContent>
                           </Popover>
                         </div>
-                        <span className="text-sm font-medium">시작</span>
+                        <span className="text-xs text-muted-foreground">~</span>
                         <div className="flex gap-1">
                           <Select
                             value={formData.wfdate ? formData.wfdate.slice(8, 10) : '00'}
@@ -853,7 +853,6 @@ export default function AdmLinkBranch() {
                             </SelectContent>
                           </Select>
                         </div>
-                        <span className="text-sm font-medium">종료</span>
                         <div className="flex gap-1">
                           <Select
                             value={formData.wtdate ? formData.wtdate.slice(8, 10) : '00'}
