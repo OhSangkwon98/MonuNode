@@ -153,7 +153,7 @@ export default function UsrLogin() {
           )}
         </Button>
 
-        <div className="flex gap-2 justify-center text-sm">
+        <div className="flex flex-wrap gap-3 justify-center text-xs sm:text-sm">
           <button
             type="button"
             onClick={() => toast({
