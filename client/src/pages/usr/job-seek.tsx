@@ -40,9 +40,7 @@ export default function UsrJobSeek() {
       if (savedScroll) {
         setTimeout(() => {
           window.scrollTo(0, parseInt(savedScroll));
-          // Clear it after restoring so it only happens once per back-navigation
-          sessionStorage.removeItem('job-seek-scroll');
-        }, 100);
+        }, 50);
       }
     }
   }, [loading, displayedJobs.length]);
