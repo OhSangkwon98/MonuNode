@@ -15,6 +15,7 @@ export interface IStorage {
   
   // Code methods
   getCodesByGroup(group: number): Promise<Code[]>;
+  getCodeByGroupSeq(group: number, seq: number): Promise<Code | undefined>;
   getCode(idx: number): Promise<Code | undefined>;
   createCode(code: InsertCode): Promise<Code>;
   updateCode(idx: number, code: Partial<Code>): Promise<Code | undefined>;
@@ -97,6 +98,11 @@ export class DatabaseStorage implements IStorage {
   // Code implementation
   async getCodesByGroup(group: number): Promise<Code[]> {
     return await db.select().from(g5Code).where(eq(g5Code.group, group));
+  }
+
+  async getCodeByGroupSeq(group: number, seq: number): Promise<Code | undefined> {
+    const [code] = await db.select().from(g5Code).where(sql`${g5Code.group} = ${group} AND ${g5Code.seq} = ${seq}`);
+    return code;
   }
 
   async getCode(idx: number): Promise<Code | undefined> {

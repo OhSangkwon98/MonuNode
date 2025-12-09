@@ -408,6 +408,22 @@ export async function registerRoutes(
     }
   });
 
+  // Infinite scroll list page size (group=99, seq=2)
+  app.get("/api/config/list-page-size", async (req, res) => {
+    try {
+      const code = await storage.getCodeByGroupSeq(99, 2);
+      if (code) {
+        const pageSize = parseInt(code.codeval) || 5;
+        res.json({ pageSize });
+      } else {
+        res.json({ pageSize: 5 });
+      }
+    } catch (error) {
+      console.error("Get list page size error:", error);
+      res.json({ pageSize: 5 });
+    }
+  });
+
   // Job APIs
   app.get("/api/jobs", async (req, res) => {
     try {
