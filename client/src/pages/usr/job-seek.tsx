@@ -162,7 +162,7 @@ export default function UsrJobSeek() {
                         </div>
                         <div className="flex items-center gap-2 text-slate-700">
                           <DollarSign size={16} className="text-blue-600 flex-shrink-0" />
-                          <span data-testid={`job-pay-${job.idx}`}>{job.paymoney}원</span>
+                          <span data-testid={`job-pay-${job.idx}`}>{parseInt(job.paymoney || '0').toLocaleString()}원</span>
                         </div>
                       </div>
                     </div>
@@ -176,19 +176,8 @@ export default function UsrJobSeek() {
                       <div className="flex items-center gap-2 text-slate-700">
                         <Calendar size={16} className="text-blue-600 flex-shrink-0" />
                         <span data-testid={`job-date-${job.idx}`}>
-                          {job.wfdate ? new Date(job.wfdate.substring(0, 4) + '-' + job.wfdate.substring(4, 6) + '-' + job.wfdate.substring(6, 8)).toLocaleDateString('ko-KR') : '날짜 미정'}
+                          {job.workdate ? `${job.workdate.slice(4, 6)}-${job.workdate.slice(6, 8)} ${job.wfdate?.slice(8, 10)}:${job.wfdate?.slice(10, 12)} ~ ${job.wtdate?.slice(8, 10)}:${job.wtdate?.slice(10, 12)}` : '시간 미정'}
                         </span>
-                      </div>
-                      <div className="flex gap-2 pt-4">
-                        <Button 
-                          size="sm" 
-                          className="flex-1 bg-blue-600 hover:bg-blue-700"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                          }}
-                        >
-                          상세보기
-                        </Button>
                       </div>
                     </div>
                   </div>
