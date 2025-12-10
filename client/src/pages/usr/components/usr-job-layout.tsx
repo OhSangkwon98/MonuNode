@@ -124,7 +124,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                   <Settings className="h-5 w-5 text-slate-500" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="flex gap-1 bg-transparent border-0 shadow-none p-0 w-auto items-start">
+              <DropdownMenuContent align="end" className="flex gap-0 bg-transparent border-0 shadow-none p-0 w-auto items-start">
                 {/* 3단계: 프로필 서브메뉴 (가장 왼쪽) */}
                 <div 
                   className="flex flex-col bg-white border border-slate-300 rounded-md px-0" 
