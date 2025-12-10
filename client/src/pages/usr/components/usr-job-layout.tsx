@@ -119,45 +119,42 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
-                {/* Main Menu */}
-                {menuLevel === 'main' && (
-                  <>
-                    <DropdownMenuItem
-                      onSelect={(e) => {
-                        e.preventDefault();
-                        setMenuLevel('profile');
-                      }}
-                      data-testid="menu-profile"
-                      className="cursor-pointer"
-                    >
-                      <span>프로필</span>
-                      <span className="ml-auto text-xs text-slate-400">→</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      onClick={handleLogout}
-                      data-testid="menu-logout"
-                      className="text-red-600 focus:text-red-600 cursor-pointer"
-                    >
-                      로그아웃
-                    </DropdownMenuItem>
-                  </>
-                )}
+                {/* 1단계: 메인 메뉴 */}
+                <DropdownMenuItem
+                  onSelect={(e) => {
+                    e.preventDefault();
+                    setMenuLevel('profile');
+                  }}
+                  data-testid="menu-profile"
+                  className="cursor-pointer"
+                >
+                  <span>프로필</span>
+                  {menuLevel !== 'main' && <span className="ml-auto text-xs text-slate-400">→</span>}
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onClick={handleLogout}
+                  data-testid="menu-logout"
+                  className="text-red-600 focus:text-red-600 cursor-pointer"
+                >
+                  로그아웃
+                </DropdownMenuItem>
 
-                {/* Profile Submenu */}
-                {menuLevel === 'profile' && (
+                {/* 2단계: 프로필 메뉴 영역 */}
+                {menuLevel !== 'main' && (
                   <>
+                    <DropdownMenuSeparator />
+                    <div className="px-2 py-1 text-xs text-slate-500 font-semibold">프로필</div>
                     <DropdownMenuItem
                       onSelect={(e) => {
                         e.preventDefault();
                         setMenuLevel('main');
                       }}
                       data-testid="menu-back"
-                      className="cursor-pointer"
+                      className="cursor-pointer text-xs"
                     >
                       <span>← 뒤로</span>
                     </DropdownMenuItem>
-                    <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onSelect={(e) => {
                         e.preventDefault();
@@ -192,20 +189,21 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                   </>
                 )}
 
-                {/* Profile2 Submenu */}
+                {/* 3단계: 프로필2 메뉴 영역 */}
                 {menuLevel === 'profile2' && (
                   <>
+                    <DropdownMenuSeparator />
+                    <div className="px-2 py-1 text-xs text-slate-500 font-semibold">프로필2</div>
                     <DropdownMenuItem
                       onSelect={(e) => {
                         e.preventDefault();
                         setMenuLevel('profile');
                       }}
-                      data-testid="menu-back"
-                      className="cursor-pointer"
+                      data-testid="menu-back2"
+                      className="cursor-pointer text-xs"
                     >
                       <span>← 뒤로</span>
                     </DropdownMenuItem>
-                    <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onSelect={(e) => {
                         e.preventDefault();
