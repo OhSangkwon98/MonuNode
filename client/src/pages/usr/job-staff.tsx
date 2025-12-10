@@ -272,12 +272,34 @@ export default function UsrJobStaff() {
                       <MapPin size={16} className="text-blue-600 flex-shrink-0" />
                       <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-slate-600 text-xs pl-6 flex-wrap" data-testid={`badges-${job.idx}`}>
-                      {job.con_par === '1' && codeMap['par']?.[job.con_par] && <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded flex items-center gap-1" data-testid={`badge-par-${job.idx}`}><ParkingCircle size={14} />{getGroupLabel('par')} {codeMap['par'][job.con_par]}</span>}
-                      {job.con_blo === '1' && codeMap['blo']?.[job.con_blo] && <span className="px-2 py-1 bg-green-100 text-green-700 rounded flex items-center gap-1" data-testid={`badge-blo-${job.idx}`}><Heart size={14} />{getGroupLabel('blo')} {codeMap['blo'][job.con_blo]}</span>}
-                      {job.con_tax === '1' && codeMap['tax']?.[job.con_tax] && <span className="px-2 py-1 bg-amber-100 text-amber-700 rounded flex items-center gap-1" data-testid={`badge-tax-${job.idx}`}><DollarSign size={14} />{getGroupLabel('tax')} {codeMap['tax'][job.con_tax]}</span>}
-                      {job.con_bee === '1' && codeMap['bee']?.[job.con_bee] && <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded flex items-center gap-1" data-testid={`badge-bee-${job.idx}`}><UtensilsCrossed size={14} />{getGroupLabel('bee')} {codeMap['bee'][job.con_bee]}</span>}
-                    </div>
+                    {(job.con_par === '1' || job.con_blo === '1' || job.con_tax === '1' || job.con_bee === '1') && (
+                      <div className="flex items-center gap-2 text-slate-600 text-xs pl-6" data-testid={`badges-${job.idx}`}>
+                        {job.con_par === '1' && codeMap['par']?.[job.con_par] && (
+                          <>
+                            <ParkingCircle size={16} className="text-blue-600 flex-shrink-0" />
+                            <span data-testid={`badge-par-${job.idx}`}>{codeMap['par'][job.con_par]}</span>
+                          </>
+                        )}
+                        {job.con_par !== '1' && job.con_blo === '1' && codeMap['blo']?.[job.con_blo] && (
+                          <>
+                            <Heart size={16} className="text-green-600 flex-shrink-0" />
+                            <span data-testid={`badge-blo-${job.idx}`}>{codeMap['blo'][job.con_blo]}</span>
+                          </>
+                        )}
+                        {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax === '1' && codeMap['tax']?.[job.con_tax] && (
+                          <>
+                            <DollarSign size={16} className="text-amber-600 flex-shrink-0" />
+                            <span data-testid={`badge-tax-${job.idx}`}>{codeMap['tax'][job.con_tax]}</span>
+                          </>
+                        )}
+                        {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax !== '1' && job.con_bee === '1' && codeMap['bee']?.[job.con_bee] && (
+                          <>
+                            <UtensilsCrossed size={16} className="text-purple-600 flex-shrink-0" />
+                            <span data-testid={`badge-bee-${job.idx}`}>{codeMap['bee'][job.con_bee]}</span>
+                          </>
+                        )}
+                      </div>
+                    )}
                     <div className="flex items-center gap-2 text-slate-700 flex-wrap">
                       <Users size={16} className="text-blue-600 flex-shrink-0" />
                       <span data-testid={`job-count-${job.idx}`}>{job.workcount}명</span>
