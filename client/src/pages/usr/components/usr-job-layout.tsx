@@ -116,21 +116,21 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                   <Settings className="h-5 w-5 text-slate-500" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="flex gap-px bg-transparent border-0 shadow-none p-0 w-auto">
+              <DropdownMenuContent align="end" className="flex gap-1 bg-transparent border-0 shadow-none p-0 w-auto items-start">
                 {/* 3단계: 프로필2 메뉴 (가장 왼쪽) */}
                 {menuLevel === 'profile2' && (
-                  <div className="flex flex-col bg-white border border-slate-300 rounded-md py-1 px-0 min-w-max">
+                  <div className="flex flex-col bg-white border border-slate-300 rounded-md px-0 min-w-max" style={{ marginTop: '32px' }}>
                     <button
                       onClick={() => handleProfileClick('profile21')}
                       data-testid="menu-profile21"
-                      className="w-full text-left px-4 py-2 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
+                      className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
                     >
                       프로필21
                     </button>
                     <button
                       onClick={() => handleProfileClick('profile22')}
                       data-testid="menu-profile22"
-                      className="w-full text-left px-4 py-2 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
+                      className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
                     >
                       프로필22
                     </button>
@@ -139,18 +139,18 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
 
                 {/* 2단계: 프로필 메뉴 (중간) */}
                 {menuLevel !== 'main' && (
-                  <div className="flex flex-col bg-white border border-slate-300 rounded-md py-1 px-0 min-w-max">
+                  <div className="flex flex-col bg-white border border-slate-300 rounded-md px-0 min-w-max">
                     <button
                       onClick={() => handleProfileClick('profile1')}
                       data-testid="menu-profile1"
-                      className="w-full text-left px-4 py-2 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
+                      className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
                     >
                       프로필1
                     </button>
                     <button
                       onClick={() => setMenuLevel('profile2')}
                       data-testid="menu-profile2"
-                      className="w-full text-left px-4 py-2 hover:bg-slate-50 rounded-none cursor-pointer text-sm flex items-center justify-between transition-colors whitespace-nowrap"
+                      className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm flex items-center justify-between transition-colors whitespace-nowrap"
                     >
                       <span>프로필2</span>
                       <ChevronRight size={14} className="text-slate-400 ml-2" />
@@ -158,7 +158,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                     <button
                       onClick={() => handleProfileClick('profile3')}
                       data-testid="menu-profile3"
-                      className="w-full text-left px-4 py-2 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
+                      className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
                     >
                       프로필3
                     </button>
@@ -166,11 +166,11 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                 )}
 
                 {/* 1단계: 메인 메뉴 (가장 오른쪽) */}
-                <div className="flex flex-col bg-white border border-slate-300 rounded-md py-1 px-0 min-w-max">
+                <div className="flex flex-col bg-white border border-slate-300 rounded-md px-0 min-w-max">
                   <button
                     onClick={() => setMenuLevel('profile')}
                     data-testid="menu-profile"
-                    className="w-full text-left px-4 py-2 hover:bg-slate-50 rounded-none cursor-pointer text-sm font-medium flex items-center justify-between transition-colors whitespace-nowrap"
+                    className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm font-medium flex items-center justify-between transition-colors whitespace-nowrap"
                   >
                     <span>프로필</span>
                     <ChevronRight size={14} className="text-slate-400 ml-2" />
@@ -179,7 +179,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                   <button
                     onClick={handleLogout}
                     data-testid="menu-logout"
-                    className="w-full text-left px-4 py-2 hover:bg-red-50 text-red-600 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
+                    className="w-full text-left px-4 py-1.5 hover:bg-red-50 text-red-600 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
                   >
                     로그아웃
                   </button>
