@@ -150,14 +150,14 @@ export default function UsrJobStaff() {
           const statusCompare = (a.status || '').localeCompare(b.status || '');
           if (statusCompare !== 0) return statusCompare;
           
+          // workclose asc
+          const closedCompare = (a.workclose || '').localeCompare(b.workclose || '');
+          if (closedCompare !== 0) return closedCompare;
+          
           // 작업일(wfdate) desc
           const aDate = a.wfdate || '';
           const bDate = b.wfdate || '';
-          const dateCompare = bDate.localeCompare(aDate);
-          if (dateCompare !== 0) return dateCompare;
-          
-          // workclose asc
-          return (a.workclose || '').localeCompare(b.workclose || '');
+          return bDate.localeCompare(aDate);
         });
         
         setJobs(approvedJobs);
