@@ -336,7 +336,7 @@ export default function UsrJobMy() {
                   <button
                     data-testid={`button-cancel-${job.idx}`}
                     onClick={(e) => handleCancel(e, job.idx)}
-                    className="px-4 py-2 bg-gray-400 text-white font-medium text-sm rounded-md hover:bg-gray-500 transition-colors whitespace-nowrap"
+                    className="px-4 py-2 bg-purple-600 text-white font-medium text-sm rounded-md hover:bg-purple-700 transition-colors whitespace-nowrap"
                   >
                     선택취소
                   </button>
