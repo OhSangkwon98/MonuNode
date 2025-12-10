@@ -118,113 +118,71 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                   <Settings className="h-5 w-5 text-slate-500" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48">
+              <DropdownMenuContent align="end" className="flex bg-white border border-slate-200 rounded-lg shadow-lg p-0 w-auto">
                 {/* 1단계: 메인 메뉴 */}
-                <DropdownMenuItem
-                  onSelect={(e) => {
-                    e.preventDefault();
-                    setMenuLevel('profile');
-                  }}
-                  data-testid="menu-profile"
-                  className="cursor-pointer"
-                >
-                  <span>프로필</span>
-                  {menuLevel !== 'main' && <span className="ml-auto text-xs text-slate-400">→</span>}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={handleLogout}
-                  data-testid="menu-logout"
-                  className="text-red-600 focus:text-red-600 cursor-pointer"
-                >
-                  로그아웃
-                </DropdownMenuItem>
+                <div className="border-r border-slate-200 px-2 py-2 min-w-max">
+                  <button
+                    onClick={() => setMenuLevel('profile')}
+                    data-testid="menu-profile"
+                    className="block w-full text-left px-3 py-2 hover:bg-slate-100 rounded cursor-pointer text-sm"
+                  >
+                    프로필 →
+                  </button>
+                  <div className="border-t border-slate-200 my-2" />
+                  <button
+                    onClick={handleLogout}
+                    data-testid="menu-logout"
+                    className="block w-full text-left px-3 py-2 hover:bg-red-50 text-red-600 rounded cursor-pointer text-sm"
+                  >
+                    로그아웃
+                  </button>
+                </div>
 
-                {/* 2단계: 프로필 메뉴 영역 */}
+                {/* 2단계: 프로필 메뉴 */}
                 {menuLevel !== 'main' && (
-                  <>
-                    <DropdownMenuSeparator />
-                    <div className="px-2 py-1 text-xs text-slate-500 font-semibold">프로필</div>
-                    <DropdownMenuItem
-                      onSelect={(e) => {
-                        e.preventDefault();
-                        setMenuLevel('main');
-                      }}
-                      data-testid="menu-back"
-                      className="cursor-pointer text-xs"
-                    >
-                      <span>← 뒤로</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onSelect={(e) => {
-                        e.preventDefault();
-                        handleProfileClick('profile1');
-                      }}
+                  <div className="border-r border-slate-200 px-2 py-2 min-w-max">
+                    <button
+                      onClick={() => handleProfileClick('profile1')}
                       data-testid="menu-profile1"
-                      className="cursor-pointer"
+                      className="block w-full text-left px-3 py-2 hover:bg-slate-100 rounded cursor-pointer text-sm"
                     >
                       프로필1
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onSelect={(e) => {
-                        e.preventDefault();
-                        setMenuLevel('profile2');
-                      }}
+                    </button>
+                    <button
+                      onClick={() => setMenuLevel('profile2')}
                       data-testid="menu-profile2"
-                      className="cursor-pointer"
+                      className="block w-full text-left px-3 py-2 hover:bg-slate-100 rounded cursor-pointer text-sm"
                     >
-                      <span>프로필2</span>
-                      <span className="ml-auto text-xs text-slate-400">→</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onSelect={(e) => {
-                        e.preventDefault();
-                        handleProfileClick('profile3');
-                      }}
+                      프로필2 →
+                    </button>
+                    <button
+                      onClick={() => handleProfileClick('profile3')}
                       data-testid="menu-profile3"
-                      className="cursor-pointer"
+                      className="block w-full text-left px-3 py-2 hover:bg-slate-100 rounded cursor-pointer text-sm"
                     >
                       프로필3
-                    </DropdownMenuItem>
-                  </>
+                    </button>
+                  </div>
                 )}
 
-                {/* 3단계: 프로필2 메뉴 영역 */}
+                {/* 3단계: 프로필2 메뉴 */}
                 {menuLevel === 'profile2' && (
-                  <>
-                    <DropdownMenuSeparator />
-                    <div className="px-2 py-1 text-xs text-slate-500 font-semibold">프로필2</div>
-                    <DropdownMenuItem
-                      onSelect={(e) => {
-                        e.preventDefault();
-                        setMenuLevel('profile');
-                      }}
-                      data-testid="menu-back2"
-                      className="cursor-pointer text-xs"
-                    >
-                      <span>← 뒤로</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onSelect={(e) => {
-                        e.preventDefault();
-                        handleProfileClick('profile21');
-                      }}
+                  <div className="px-2 py-2 min-w-max">
+                    <button
+                      onClick={() => handleProfileClick('profile21')}
                       data-testid="menu-profile21"
-                      className="cursor-pointer"
+                      className="block w-full text-left px-3 py-2 hover:bg-slate-100 rounded cursor-pointer text-sm"
                     >
                       프로필21
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onSelect={(e) => {
-                        e.preventDefault();
-                        handleProfileClick('profile22');
-                      }}
+                    </button>
+                    <button
+                      onClick={() => handleProfileClick('profile22')}
                       data-testid="menu-profile22"
-                      className="cursor-pointer"
+                      className="block w-full text-left px-3 py-2 hover:bg-slate-100 rounded cursor-pointer text-sm"
                     >
                       프로필22
-                    </DropdownMenuItem>
-                  </>
+                    </button>
+                  </div>
                 )}
               </DropdownMenuContent>
             </DropdownMenu>
