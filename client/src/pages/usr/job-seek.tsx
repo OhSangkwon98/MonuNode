@@ -250,25 +250,25 @@ export default function UsrJobSeek() {
                         {job.con_par === '1' && codeMap['par']?.[job.con_par] && (
                           <>
                             <ParkingCircle size={16} className="text-blue-600 flex-shrink-0" />
-                            <span data-testid={`badge-par-${job.idx}`}>{codeMap['par'][job.con_par]}</span>
+                            <span data-testid={`badge-par-${job.idx}`}>{getGroupLabel('par')} {codeMap['par'][job.con_par]}</span>
                           </>
                         )}
                         {job.con_par !== '1' && job.con_blo === '1' && codeMap['blo']?.[job.con_blo] && (
                           <>
                             <Heart size={16} className="text-green-600 flex-shrink-0" />
-                            <span data-testid={`badge-blo-${job.idx}`}>{codeMap['blo'][job.con_blo]}</span>
+                            <span data-testid={`badge-blo-${job.idx}`}>{getGroupLabel('blo')} {codeMap['blo'][job.con_blo]}</span>
                           </>
                         )}
                         {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax === '1' && codeMap['tax']?.[job.con_tax] && (
                           <>
                             <DollarSign size={16} className="text-amber-600 flex-shrink-0" />
-                            <span data-testid={`badge-tax-${job.idx}`}>{codeMap['tax'][job.con_tax]}</span>
+                            <span data-testid={`badge-tax-${job.idx}`}>{getGroupLabel('tax')} {codeMap['tax'][job.con_tax]}</span>
                           </>
                         )}
                         {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax !== '1' && job.con_bee === '1' && codeMap['bee']?.[job.con_bee] && (
                           <>
                             <UtensilsCrossed size={16} className="text-purple-600 flex-shrink-0" />
-                            <span data-testid={`badge-bee-${job.idx}`}>{codeMap['bee'][job.con_bee]}</span>
+                            <span data-testid={`badge-bee-${job.idx}`}>{getGroupLabel('bee')} {codeMap['bee'][job.con_bee]}</span>
                           </>
                         )}
                       </div>
