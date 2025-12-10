@@ -23,6 +23,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
   const [, setLocation] = useLocation();
   const [menuLevel, setMenuLevel] = useState<MenuLevel>('main');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   if (!user || (user.mb_type !== 'U' && user.mb_type !== 'H')) {
     return (
@@ -105,8 +106,8 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
             <Button variant="ghost" size="icon" data-testid="button-notification">
               <Bell className="h-5 w-5 text-slate-500" />
             </Button>
-            <DropdownMenu onOpenChange={(open) => {
-              setIsMenuOpen(open);
+            <DropdownMenu open={dropdownOpen} onOpenChange={(open) => {
+              setDropdownOpen(open);
               if (!open) {
                 setMenuLevel('main');
               }
@@ -126,14 +127,20 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                     }}
                   >
                     <button
-                      onClick={() => handleProfileClick('profile21')}
+                      onClick={() => {
+                        handleProfileClick('profile21');
+                        setDropdownOpen(false);
+                      }}
                       data-testid="menu-profile21"
                       className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
                     >
                       프로필21
                     </button>
                     <button
-                      onClick={() => handleProfileClick('profile22')}
+                      onClick={() => {
+                        handleProfileClick('profile22');
+                        setDropdownOpen(false);
+                      }}
                       data-testid="menu-profile22"
                       className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
                     >
