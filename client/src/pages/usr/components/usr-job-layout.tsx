@@ -24,6 +24,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
   const { user, logout } = useAuth();
   const [, setLocation] = useLocation();
   const [menuLevel, setMenuLevel] = useState<MenuLevel>('main');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   if (!user || (user.mb_type !== 'U' && user.mb_type !== 'H')) {
     return (
@@ -106,7 +107,12 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
             <Button variant="ghost" size="icon" data-testid="button-notification">
               <Bell className="h-5 w-5 text-slate-500" />
             </Button>
-            <DropdownMenu onOpenChange={() => setMenuLevel('main')}>
+            <DropdownMenu onOpenChange={(open) => {
+              setIsMenuOpen(open);
+              if (!open) {
+                setMenuLevel('main');
+              }
+            }}>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" data-testid="button-settings">
                   <Settings className="h-5 w-5 text-slate-500" />
