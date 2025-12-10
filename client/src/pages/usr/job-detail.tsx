@@ -17,15 +17,6 @@ export default function UsrJobDetail() {
   const [payMethodOptions, setPayMethodOptions] = useState<
     Array<{ code: string; codenm: string }>
   >([]);
-  const [statusOptions, setStatusOptions] = useState<
-    Array<{ code: string; codenm: string }>
-  >([]);
-  const [ageRestrictionOptions, setAgeRestrictionOptions] = useState<
-    Array<{ code: string; codenm: string }>
-  >([]);
-  const [genderOptions, setGenderOptions] = useState<
-    Array<{ code: string; codenm: string }>
-  >([]);
   const [beeOptions, setBeeOptions] = useState<
     Array<{ code: string; codenm: string }>
   >([]);
@@ -36,9 +27,6 @@ export default function UsrJobDetail() {
     Array<{ code: string; codenm: string }>
   >([]);
   const [taxOptions, setTaxOptions] = useState<
-    Array<{ code: string; codenm: string }>
-  >([]);
-  const [conOptions, setConOptions] = useState<
     Array<{ code: string; codenm: string }>
   >([]);
 
@@ -53,24 +41,16 @@ export default function UsrJobDetail() {
     try {
       const [
         payRes,
-        statusRes,
-        ageRes,
-        genderRes,
         beeRes,
         parRes,
         bloRes,
         taxRes,
-        conRes,
       ] = await Promise.all([
         fetch("/api/codes/group/2"),
-        fetch("/api/codes/group/3"),
-        fetch("/api/codes/group/4"),
-        fetch("/api/codes/group/5"),
         fetch("/api/codes/group/7"),
         fetch("/api/codes/group/8"),
         fetch("/api/codes/group/10"),
         fetch("/api/codes/group/9"),
-        fetch("/api/codes/group/11"),
       ]);
 
       if (payRes.ok) {
@@ -78,18 +58,6 @@ export default function UsrJobDetail() {
         setPayMethodOptions(
           data.filter((item: any) => parseInt(item.code) > 0),
         );
-      }
-      if (statusRes.ok) {
-        const data = await statusRes.json();
-        setStatusOptions(data.filter((item: any) => item.seq !== 0));
-      }
-      if (ageRes.ok) {
-        const data = await ageRes.json();
-        setAgeRestrictionOptions(data.filter((item: any) => item.seq !== 0));
-      }
-      if (genderRes.ok) {
-        const data = await genderRes.json();
-        setGenderOptions(data.filter((item: any) => item.seq !== 0));
       }
       if (beeRes.ok) {
         const data = await beeRes.json();
@@ -106,10 +74,6 @@ export default function UsrJobDetail() {
       if (taxRes.ok) {
         const data = await taxRes.json();
         setTaxOptions(data.filter((item: any) => item.seq > 0));
-      }
-      if (conRes.ok) {
-        const data = await conRes.json();
-        setConOptions(data.filter((item: any) => item.seq > 0));
       }
     } catch (error) {
       console.error("Failed to load code options", error);
@@ -166,9 +130,9 @@ export default function UsrJobDetail() {
             variant="outline"
             size="sm"
             onClick={() => {
-              if (job?.lat && job?.lng) {
+              if (job?.latitude && job?.longitude) {
                 window.open(
-                  `https://map.kakao.com/link/to/${encodeURIComponent(job.addr1 || "목적지")},${job.lat},${job.lng}`,
+                  `https://map.kakao.com/link/to/${encodeURIComponent(job.addr1 || "목적지")},${job.latitude},${job.longitude}`,
                   "_blank",
                 );
               } else if (job?.addr1) {
@@ -202,44 +166,14 @@ export default function UsrJobDetail() {
             <CardContent className="space-y-3">
               <div className="flex gap-4">
                 <div className="w-[25%]">
-                  <Label className="text-slate-500">구인자명</Label>
+                  <Label className="text-slate-500">근무 일시</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-username">{job.username}</span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">회사명</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-comname">{job.comname}</span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">고객사명</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-custname">{job.custname}</span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">주소</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-addr1">{job.addr1}</span>
-                  {job.addr2 && <span className="ml-2">{job.addr2}</span>}
+                  <span data-testid="job-detail-workdate">
+                    {job.workdate && job.wfdate && job.wtdate
+                      ? `${job.workdate.slice(0, 4)}-${job.workdate.slice(4, 6)}-${job.workdate.slice(6, 8)} ${job.wfdate.slice(8, 10)}:${job.wfdate.slice(10, 12)} ~ ${job.wtdate.slice(8, 10)}:${job.wtdate.slice(10, 12)}`
+                      : "-"}
+                  </span>
                 </div>
               </div>
 
@@ -260,7 +194,55 @@ export default function UsrJobDetail() {
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
-                  <Label className="text-slate-500">지급방법</Label>
+                  <Label className="text-slate-500">도착지</Label>
+                </div>
+                <div className="w-[75%]">
+                  <span data-testid="job-detail-addr1">{job.addr1}</span>
+                  {job.addr2 && <span className="ml-2">{job.addr2}</span>}
+                </div>
+              </div>
+
+              <Separator />
+
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                  <Label className="text-slate-500">특이사항</Label>
+                </div>
+                <div className="w-[75%] flex flex-wrap gap-2">
+                  {job.con_bee && job.con_bee !== "0" && (
+                    <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-md text-sm" data-testid="special-bee">
+                      {getCodeName(beeOptions, job.con_bee)}
+                    </span>
+                  )}
+                  {job.con_par && job.con_par !== "0" && (
+                    <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-md text-sm" data-testid="special-par">
+                      {getCodeName(parOptions, job.con_par)}
+                    </span>
+                  )}
+                  {job.con_blo && job.con_blo !== "0" && (
+                    <span className="px-3 py-1 bg-green-100 text-green-700 rounded-md text-sm" data-testid="special-blo">
+                      {getCodeName(bloOptions, job.con_blo)}
+                    </span>
+                  )}
+                  {job.con_tax && job.con_tax !== "0" && (
+                    <span className="px-3 py-1 bg-amber-100 text-amber-700 rounded-md text-sm" data-testid="special-tax">
+                      {getCodeName(taxOptions, job.con_tax)}
+                    </span>
+                  )}
+                  {(!job.con_bee || job.con_bee === "0") && 
+                   (!job.con_par || job.con_par === "0") && 
+                   (!job.con_blo || job.con_blo === "0") && 
+                   (!job.con_tax || job.con_tax === "0") && (
+                    <span className="text-slate-500">없음</span>
+                  )}
+                </div>
+              </div>
+
+              <Separator />
+
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                  <Label className="text-slate-500">결제방법</Label>
                 </div>
                 <div className="w-[75%]">
                   <span data-testid="job-detail-paymethod">
@@ -273,146 +255,10 @@ export default function UsrJobDetail() {
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
-                  <Label className="text-slate-500">근무 일시</Label>
+                  <Label className="text-slate-500">알림사항</Label>
                 </div>
                 <div className="w-[75%]">
-                  <span data-testid="job-detail-workdate">
-                    {job.workdate && job.wfdate && job.wtdate
-                      ? `${job.workdate.slice(0, 4)}-${job.workdate.slice(4, 6)}-${job.workdate.slice(6, 8)} ${job.wfdate.slice(8, 10)}:${job.wfdate.slice(10, 12)} ~ ${job.wtdate.slice(8, 10)}:${job.wtdate.slice(10, 12)}`
-                      : "-"}
-                  </span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">근무인원</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-workcount">
-                    {job.workcount}명
-                  </span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">상태</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-status">
-                    {getCodeName(statusOptions, job.status || "")}
-                  </span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">연령제한</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-age">
-                    {job.con_age === "Y"
-                      ? `${job.con_fromage}세 ~ ${job.con_toage}세`
-                      : getCodeName(ageRestrictionOptions, job.con_age || "")}
-                  </span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">성별</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-sex">
-                    {getCodeName(genderOptions, job.con_sex || "")}
-                  </span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">등급</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-level">
-                    {job.mlevel}.{job.slevel}
-                  </span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">식비</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-bee">
-                    {getCodeName(beeOptions, job.con_bee || "")}
-                  </span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">주차</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-par">
-                    {getCodeName(parOptions, job.con_par || "")}
-                  </span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">혈압</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-blo">
-                    {getCodeName(bloOptions, job.con_blo || "")}
-                  </span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">세금공제</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-tax">
-                    {getCodeName(taxOptions, job.con_tax || "")}
-                  </span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">대상국적</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-con">
-                    {getCodeName(conOptions, job.con_con || "")}
-                  </span>
+                  <span data-testid="job-detail-memo">{job.memo || "-"}</span>
                 </div>
               </div>
 
@@ -426,17 +272,6 @@ export default function UsrJobDetail() {
                   <span data-testid="job-detail-contact">
                     {job.contact || "-"}
                   </span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
-                  <Label className="text-slate-500">메모</Label>
-                </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-memo">{job.memo || "-"}</span>
                 </div>
               </div>
             </CardContent>
