@@ -533,5 +533,27 @@ export async function registerRoutes(
     }
   });
 
+  // Work APIs
+  app.patch("/api/work/:jobIdx/status", async (req, res) => {
+    try {
+      const jobIdx = parseInt(req.params.jobIdx);
+      const { status } = req.body;
+      
+      if (!status) {
+        return res.status(400).json({ message: "상태를 지정해주세요." });
+      }
+
+      const updated = await storage.updateWorkStatus(jobIdx, status);
+      if (updated) {
+        res.json({ success: true });
+      } else {
+        res.status(404).json({ message: "업데이트할 수 없습니다." });
+      }
+    } catch (error) {
+      console.error("Update work status error:", error);
+      res.status(500).json({ message: "상태 업데이트 중 오류가 발생했습니다." });
+    }
+  });
+
   return httpServer;
 }

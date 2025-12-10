@@ -58,6 +58,42 @@ export default function UsrJobMy() {
     setLocation(`/usr/job-my-detail/${jobIdx}`);
   };
 
+  const handleFieldTrip = async (e: React.MouseEvent<HTMLButtonElement>, jobIdx: number) => {
+    e.stopPropagation();
+    try {
+      const response = await fetch(`/api/work/${jobIdx}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'S' })
+      });
+      if (response.ok) {
+        handleRefresh();
+      } else {
+        console.error('Failed to update work status');
+      }
+    } catch (err) {
+      console.error('Error updating work status:', err);
+    }
+  };
+
+  const handleCancel = async (e: React.MouseEvent<HTMLButtonElement>, jobIdx: number) => {
+    e.stopPropagation();
+    try {
+      const response = await fetch(`/api/work/${jobIdx}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'O' })
+      });
+      if (response.ok) {
+        handleRefresh();
+      } else {
+        console.error('Failed to update work status');
+      }
+    } catch (err) {
+      console.error('Error updating work status:', err);
+    }
+  };
+
   useEffect(() => {
     const fetchPageSize = async () => {
       try {
@@ -232,7 +268,7 @@ export default function UsrJobMy() {
               <div 
                 key={job.idx} 
                 data-testid={`job-card-${job.idx}`}
-                className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden"
+                className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden flex items-start gap-4"
                 onClick={() => handleJobClick(job.idx)}
               >
                 {job.workclose === 'Y' && (
@@ -240,7 +276,7 @@ export default function UsrJobMy() {
                     <span className="text-6xl font-bold text-red-500/30 rotate-[-15deg] select-none">마감</span>
                   </div>
                 )}
-                <div className={job.workclose === 'Y' ? 'opacity-60' : ''}>
+                <div className={`flex-1 ${job.workclose === 'Y' ? 'opacity-60' : ''}`}>
                   <h3 className="text-lg font-bold text-slate-900 mb-2 truncate" data-testid={`job-title-${job.idx}`}>
                     {job.title}
                   </h3>
@@ -287,6 +323,23 @@ export default function UsrJobMy() {
                       </span>
                     </div>
                   </div>
+                </div>
+
+                <div className="flex flex-col gap-2 flex-shrink-0">
+                  <button
+                    data-testid={`button-field-trip-${job.idx}`}
+                    onClick={(e) => handleFieldTrip(e, job.idx)}
+                    className="px-4 py-2 bg-blue-600 text-white font-medium text-sm rounded-md hover:bg-blue-700 transition-colors whitespace-nowrap"
+                  >
+                    현장출발
+                  </button>
+                  <button
+                    data-testid={`button-cancel-${job.idx}`}
+                    onClick={(e) => handleCancel(e, job.idx)}
+                    className="px-4 py-2 bg-gray-400 text-white font-medium text-sm rounded-md hover:bg-gray-500 transition-colors whitespace-nowrap"
+                  >
+                    선택취소
+                  </button>
                 </div>
               </div>
             ))}

@@ -28,6 +28,7 @@ export interface IStorage {
   getJobsByUserId(userId: string): Promise<Job[]>;
   getJobByIdx(idx: number): Promise<Job | undefined>;
   getJobsByMyWork(): Promise<Job[]>;
+  updateWorkStatus(jobIdx: number, status: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -312,6 +313,13 @@ export class DatabaseStorage implements IStorage {
     `);
     // @ts-ignore
     return result[0] || [];
+  }
+
+  async updateWorkStatus(jobIdx: number, status: string): Promise<boolean> {
+    const result = await db.execute(sql`
+      UPDATE g5_work SET status = ${status} WHERE job = ${jobIdx}
+    `);
+    return true;
   }
 }
 
