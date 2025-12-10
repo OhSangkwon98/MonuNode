@@ -146,15 +146,15 @@ export default function UsrJobStaff() {
           
           return false;
         }).sort((a: Job, b: Job) => {
+          // status asc
+          const statusCompare = (a.status || '').localeCompare(b.status || '');
+          if (statusCompare !== 0) return statusCompare;
+          
           // 작업일(wfdate) desc
           const aDate = a.wfdate || '';
           const bDate = b.wfdate || '';
           const dateCompare = bDate.localeCompare(aDate);
           if (dateCompare !== 0) return dateCompare;
-          
-          // status asc
-          const statusCompare = (a.status || '').localeCompare(b.status || '');
-          if (statusCompare !== 0) return statusCompare;
           
           // workclose asc
           return (a.workclose || '').localeCompare(b.workclose || '');
