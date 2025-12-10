@@ -234,10 +234,10 @@ export default function UsrJobSeek() {
                       <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
                     </div>
                     <div className="flex items-center gap-2 text-slate-600 text-xs pl-6 flex-wrap">
-                      {job.con_par && codeMap['par']?.[job.con_par] && <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded">{codeMap['par'][job.con_par]}</span>}
-                      {job.con_blo && codeMap['blo']?.[job.con_blo] && <span className="px-2 py-1 bg-green-100 text-green-700 rounded">{codeMap['blo'][job.con_blo]}</span>}
-                      {job.con_tax && codeMap['tax']?.[job.con_tax] && <span className="px-2 py-1 bg-amber-100 text-amber-700 rounded">{codeMap['tax'][job.con_tax]}</span>}
-                      {job.con_bee && codeMap['bee']?.[job.con_bee] && <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded">{codeMap['bee'][job.con_bee]}</span>}
+                      {job.con_par === '1' && codeMap['par']?.[job.con_par] && <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded">{codeMap['par'][job.con_par]}</span>}
+                      {job.con_blo === '1' && codeMap['blo']?.[job.con_blo] && <span className="px-2 py-1 bg-green-100 text-green-700 rounded">{codeMap['blo'][job.con_blo]}</span>}
+                      {job.con_tax === '1' && codeMap['tax']?.[job.con_tax] && <span className="px-2 py-1 bg-amber-100 text-amber-700 rounded">{codeMap['tax'][job.con_tax]}</span>}
+                      {job.con_bee === '1' && codeMap['bee']?.[job.con_bee] && <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded">{codeMap['bee'][job.con_bee]}</span>}
                     </div>
                     <div className="flex items-center gap-2 text-slate-700 flex-wrap">
                       <Users size={16} className="text-blue-600 flex-shrink-0" />
