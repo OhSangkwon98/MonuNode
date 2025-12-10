@@ -246,41 +246,31 @@ export default function UsrJobSeek() {
                       <MapPin size={16} className="text-blue-600 flex-shrink-0" />
                       <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
                     </div>
-                    {(() => {
-                      if (job.con_par === '1' && codeMap['par']) {
-                        return (
-                          <div className="flex items-center gap-2 text-xs" data-testid={`badges-${job.idx}`}>
-                            <Info size={16} className="text-blue-600 flex-shrink-0" />
-                            <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded" data-testid={`badge-info-${job.idx}`}>{getGroupLabel('par')} {codeMap['par']['1']}</span>
-                          </div>
-                        );
-                      }
-                      if (job.con_blo === '1' && codeMap['blo']) {
-                        return (
-                          <div className="flex items-center gap-2 text-xs" data-testid={`badges-${job.idx}`}>
-                            <Info size={16} className="text-blue-600 flex-shrink-0" />
-                            <span className="px-2 py-1 bg-green-100 text-green-700 rounded" data-testid={`badge-info-${job.idx}`}>{getGroupLabel('blo')} {codeMap['blo']['1']}</span>
-                          </div>
-                        );
-                      }
-                      if (job.con_tax === '1' && codeMap['tax']) {
-                        return (
-                          <div className="flex items-center gap-2 text-xs" data-testid={`badges-${job.idx}`}>
-                            <Info size={16} className="text-blue-600 flex-shrink-0" />
-                            <span className="px-2 py-1 bg-amber-100 text-amber-700 rounded" data-testid={`badge-info-${job.idx}`}>{getGroupLabel('tax')} {codeMap['tax']['1']}</span>
-                          </div>
-                        );
-                      }
-                      if (job.con_bee === '1' && codeMap['bee']) {
-                        return (
-                          <div className="flex items-center gap-2 text-xs" data-testid={`badges-${job.idx}`}>
-                            <Info size={16} className="text-blue-600 flex-shrink-0" />
-                            <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded" data-testid={`badge-info-${job.idx}`}>{getGroupLabel('bee')} {codeMap['bee']['1']}</span>
-                          </div>
-                        );
-                      }
-                      return null;
-                    })()}
+                    {(job.con_bee === '1' || job.con_par === '1' || job.con_blo === '1' || job.con_tax === '1') && (
+                      <div className="flex items-center gap-2 text-xs flex-wrap" data-testid={`badges-${job.idx}`}>
+                        <Info size={16} className="text-blue-600 flex-shrink-0" />
+                        {job.con_bee === '1' && codeMap['bee'] && (
+                          <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded" data-testid={`badge-bee-${job.idx}`}>
+                            식비 {codeMap['bee']['1']}
+                          </span>
+                        )}
+                        {job.con_par === '1' && codeMap['par'] && (
+                          <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded" data-testid={`badge-par-${job.idx}`}>
+                            주차 {codeMap['par']['1']}
+                          </span>
+                        )}
+                        {job.con_blo === '1' && codeMap['blo'] && (
+                          <span className="px-2 py-1 bg-green-100 text-green-700 rounded" data-testid={`badge-blo-${job.idx}`}>
+                            혈압 {codeMap['blo']['1']}
+                          </span>
+                        )}
+                        {job.con_tax === '1' && codeMap['tax'] && (
+                          <span className="px-2 py-1 bg-amber-100 text-amber-700 rounded" data-testid={`badge-tax-${job.idx}`}>
+                            세금공제 {codeMap['tax']['1']}
+                          </span>
+                        )}
+                      </div>
+                    )}
                     <div className="flex items-center gap-2 text-slate-700 flex-wrap">
                       <Users size={16} className="text-blue-600 flex-shrink-0" />
                       <span data-testid={`job-count-${job.idx}`}>{job.workcount}명</span>
