@@ -121,8 +121,9 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                 {/* 3단계: 프로필 서브메뉴 (가장 왼쪽) */}
                 {(menuLevel === 'profile1' || menuLevel === 'profile2' || menuLevel === 'profile3') && (
                   <div 
-                    className="flex flex-col bg-white border border-slate-300 rounded-md px-0 min-w-max" 
+                    className="flex flex-col bg-white border border-slate-300 rounded-md px-0" 
                     style={{ 
+                      width: '120px',
                       marginTop: menuLevel === 'profile1' ? '0px' : menuLevel === 'profile2' ? '32px' : '64px'
                     }}
                   >
@@ -153,7 +154,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
 
                 {/* 2단계: 프로필 메뉴 (중간) */}
                 {menuLevel !== 'main' && (
-                  <div className="flex flex-col bg-white border border-slate-300 rounded-md px-0 min-w-max">
+                  <div className="flex flex-col bg-white border border-slate-300 rounded-md px-0" style={{ width: '120px' }}>
                     <button
                       onClick={() => setMenuLevel('profile1')}
                       data-testid="menu-profile1"
@@ -182,7 +183,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                 )}
 
                 {/* 1단계: 메인 메뉴 (가장 오른쪽) */}
-                <div className="flex flex-col bg-white border border-slate-300 rounded-md px-0 min-w-max">
+                <div className="flex flex-col bg-white border border-slate-300 rounded-md px-0" style={{ width: '120px' }}>
                   <button
                     onClick={() => setMenuLevel('profile')}
                     data-testid="menu-profile"
