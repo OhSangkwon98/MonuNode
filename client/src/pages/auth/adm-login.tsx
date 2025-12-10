@@ -86,6 +86,45 @@ export default function AdmLogin() {
     }
   };
 
+  const handleQuickLogin = async (userId: string) => {
+    setIsLoading(true);
+    try {
+      const member = await apiLogin(userId, 'password123');
+      if (member.mb_type === 'E') {
+        toast({
+          variant: "destructive",
+          title: "로그인 불가",
+          description: "탈퇴한 회원입니다.",
+        });
+        setIsLoading(false);
+        return;
+      }
+      if (member.mb_type !== 'A' && member.mb_type !== 'J' && member.mb_type !== 'H') {
+        toast({
+          variant: "destructive",
+          title: "접근 권한 없음",
+          description: "관리자만 접근할 수 있습니다.",
+        });
+        setIsLoading(false);
+        return;
+      }
+      login(member);
+      toast({
+        title: "로그인 성공",
+        description: `${member.mb_name}님 환영합니다.`,
+      });
+      setLocation('/adm/dashboard');
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "로그인 실패",
+        description: error.message,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
 
   return (
     <LoginLayout 
@@ -138,6 +177,19 @@ export default function AdmLogin() {
             "로그인"
           )}
         </Button>
+
+        <div className="space-y-2">
+          <p className="text-xs text-slate-500 text-center">빠른 로그인</p>
+          <Button 
+            type="button"
+            onClick={() => handleQuickLogin('admin01')}
+            className="w-full bg-slate-200 hover:bg-slate-300 text-slate-700" 
+            disabled={isLoading}
+            data-testid="quick-login-admin01"
+          >
+            admin01 로그인
+          </Button>
+        </div>
 
         <div className="mt-4 p-4 bg-slate-50 rounded-lg text-xs text-slate-500">
           <p className="font-bold mb-2">테스트 계정 (비밀번호: password123)</p>
