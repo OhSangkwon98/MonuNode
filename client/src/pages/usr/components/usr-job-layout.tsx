@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 type TabType = 'staff' | 'my' | 'seek';
+type MenuLevel = 'main' | 'profile' | 'profile2';
 
 interface UsrJobLayoutProps {
   activeTab: TabType;
@@ -22,6 +23,7 @@ interface UsrJobLayoutProps {
 export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobLayoutProps) {
   const { user, logout } = useAuth();
   const [, setLocation] = useLocation();
+  const [menuLevel, setMenuLevel] = useState<MenuLevel>('main');
 
   if (!user || (user.mb_type !== 'U' && user.mb_type !== 'H')) {
     return (
@@ -53,8 +55,10 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
     logout();
   };
 
-  const handleProfile = () => {
-    setLocation('/usr/profile');
+  const handleProfileClick = (profileType: string) => {
+    console.log(`Profile selected: ${profileType}`);
+    // 프로필 선택 시 처리 로직 추가
+    setMenuLevel('main');
   };
 
   return (
@@ -102,24 +106,98 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
             <Button variant="ghost" size="icon" data-testid="button-notification">
               <Bell className="h-5 w-5 text-slate-500" />
             </Button>
-            <DropdownMenu>
+            <DropdownMenu onOpenChange={() => setMenuLevel('main')}>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" data-testid="button-settings">
                   <Settings className="h-5 w-5 text-slate-500" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
-                <DropdownMenuItem onClick={handleProfile} data-testid="menu-profile">
-                  프로필
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={handleLogout}
-                  data-testid="menu-logout"
-                  className="text-red-600 focus:text-red-600"
-                >
-                  로그아웃
-                </DropdownMenuItem>
+                {/* Main Menu */}
+                {menuLevel === 'main' && (
+                  <>
+                    <DropdownMenuItem
+                      onClick={() => setMenuLevel('profile')}
+                      data-testid="menu-profile"
+                      className="cursor-pointer"
+                    >
+                      <span>프로필</span>
+                      <span className="ml-auto text-xs text-slate-400">→</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      onClick={handleLogout}
+                      data-testid="menu-logout"
+                      className="text-red-600 focus:text-red-600 cursor-pointer"
+                    >
+                      로그아웃
+                    </DropdownMenuItem>
+                  </>
+                )}
+
+                {/* Profile Submenu */}
+                {menuLevel === 'profile' && (
+                  <>
+                    <DropdownMenuItem
+                      onClick={() => setMenuLevel('main')}
+                      data-testid="menu-back"
+                      className="cursor-pointer"
+                    >
+                      <span>← 뒤로</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      onClick={() => handleProfileClick('profile1')}
+                      data-testid="menu-profile1"
+                      className="cursor-pointer"
+                    >
+                      프로필1
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => setMenuLevel('profile2')}
+                      data-testid="menu-profile2"
+                      className="cursor-pointer"
+                    >
+                      <span>프로필2</span>
+                      <span className="ml-auto text-xs text-slate-400">→</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => handleProfileClick('profile3')}
+                      data-testid="menu-profile3"
+                      className="cursor-pointer"
+                    >
+                      프로필3
+                    </DropdownMenuItem>
+                  </>
+                )}
+
+                {/* Profile2 Submenu */}
+                {menuLevel === 'profile2' && (
+                  <>
+                    <DropdownMenuItem
+                      onClick={() => setMenuLevel('profile')}
+                      data-testid="menu-back"
+                      className="cursor-pointer"
+                    >
+                      <span>← 뒤로</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      onClick={() => handleProfileClick('profile21')}
+                      data-testid="menu-profile21"
+                      className="cursor-pointer"
+                    >
+                      프로필21
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => handleProfileClick('profile22')}
+                      data-testid="menu-profile22"
+                      className="cursor-pointer"
+                    >
+                      프로필22
+                    </DropdownMenuItem>
+                  </>
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
