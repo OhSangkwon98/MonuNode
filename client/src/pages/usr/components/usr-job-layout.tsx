@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 type TabType = 'staff' | 'my' | 'seek';
-type MenuLevel = 'main' | 'profile' | 'profile2';
+type MenuLevel = 'main' | 'profile' | 'profile1' | 'profile2' | 'profile3';
 
 interface UsrJobLayoutProps {
   activeTab: TabType;
@@ -117,9 +117,14 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="flex gap-1 bg-transparent border-0 shadow-none p-0 w-auto items-start">
-                {/* 3단계: 프로필2 메뉴 (가장 왼쪽) */}
-                {menuLevel === 'profile2' && (
-                  <div className="flex flex-col bg-white border border-slate-300 rounded-md px-0 min-w-max" style={{ marginTop: '32px' }}>
+                {/* 3단계: 프로필 서브메뉴 (가장 왼쪽) */}
+                {(menuLevel === 'profile1' || menuLevel === 'profile2' || menuLevel === 'profile3') && (
+                  <div 
+                    className="flex flex-col bg-white border border-slate-300 rounded-md px-0 min-w-max" 
+                    style={{ 
+                      marginTop: menuLevel === 'profile1' ? '0px' : menuLevel === 'profile2' ? '32px' : '64px'
+                    }}
+                  >
                     <button
                       onClick={() => handleProfileClick('profile21')}
                       data-testid="menu-profile21"
@@ -141,11 +146,12 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                 {menuLevel !== 'main' && (
                   <div className="flex flex-col bg-white border border-slate-300 rounded-md px-0 min-w-max">
                     <button
-                      onClick={() => handleProfileClick('profile1')}
+                      onClick={() => setMenuLevel('profile1')}
                       data-testid="menu-profile1"
-                      className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
+                      className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm flex items-center justify-between transition-colors whitespace-nowrap"
                     >
-                      프로필1
+                      <span>프로필1</span>
+                      <ChevronRight size={14} className="text-slate-400 ml-2" />
                     </button>
                     <button
                       onClick={() => setMenuLevel('profile2')}
@@ -156,11 +162,12 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                       <ChevronRight size={14} className="text-slate-400 ml-2" />
                     </button>
                     <button
-                      onClick={() => handleProfileClick('profile3')}
+                      onClick={() => setMenuLevel('profile3')}
                       data-testid="menu-profile3"
-                      className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
+                      className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm flex items-center justify-between transition-colors whitespace-nowrap"
                     >
-                      프로필3
+                      <span>프로필3</span>
+                      <ChevronRight size={14} className="text-slate-400 ml-2" />
                     </button>
                   </div>
                 )}
