@@ -230,7 +230,7 @@ export default function UsrJobDetail() {
               </div>
 
               {job.latitude && job.longitude && (
-                <NaverMap latitude={job.latitude} longitude={job.longitude} address={job.addr1} />
+                <NaverMap latitude={parseFloat(job.latitude)} longitude={parseFloat(job.longitude)} address={job.addr1} />
               )}
 
               <Separator />
