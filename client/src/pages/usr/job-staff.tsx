@@ -81,6 +81,10 @@ export default function UsrJobStaff() {
           fetch('/api/codes/group/7'),
         ]);
         
+        if (!parRes.ok || !bloRes.ok || !taxRes.ok || !beeRes.ok) {
+          throw new Error('Failed to fetch codes');
+        }
+        
         const [parCodes, bloCodes, taxCodes, beeCodes] = await Promise.all([
           parRes.json(),
           bloRes.json(),
