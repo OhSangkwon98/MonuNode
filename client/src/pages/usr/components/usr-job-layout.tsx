@@ -2,6 +2,7 @@ import React, { ReactNode, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Home, Bell, Settings, ChevronRight } from 'lucide-react';
 import {
   DropdownMenu,
@@ -24,6 +25,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
   const [menuLevel, setMenuLevel] = useState<MenuLevel>('main');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [notificationCount, setNotificationCount] = useState(3);
 
   if (!user || (user.mb_type !== 'U' && user.mb_type !== 'H')) {
     return (
@@ -103,8 +105,13 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
             <div className="text-right hidden sm:block">
               <div className="text-sm font-medium text-slate-900">{user.mb_name}</div>
             </div>
-            <Button variant="ghost" size="icon" data-testid="button-notification">
+            <Button variant="ghost" size="icon" data-testid="button-notification" className="relative">
               <Bell className="h-5 w-5 text-slate-500" />
+              {notificationCount > 0 && (
+                <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs bg-red-500 hover:bg-red-600">
+                  {notificationCount > 9 ? '9+' : notificationCount}
+                </Badge>
+              )}
             </Button>
             <DropdownMenu open={dropdownOpen} onOpenChange={(open) => {
               setDropdownOpen(open);
