@@ -19,6 +19,7 @@ export default function UsrJobSeek() {
   const [pageSize, setPageSize] = useState(10);
   const [hasMore, setHasMore] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [codeMap, setCodeMap] = useState<Record<string, Record<string, string>>>({});
   const observerRef = useRef<IntersectionObserver | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const scrollRestoredRef = useRef(false);
@@ -67,6 +68,54 @@ export default function UsrJobSeek() {
       }
     };
     fetchPageSize();
+  }, []);
+
+  useEffect(() => {
+    const fetchCodes = async () => {
+      try {
+        const [parRes, bloRes, taxRes, beeRes] = await Promise.all([
+          fetch('/api/codes/group/8'),
+          fetch('/api/codes/group/10'),
+          fetch('/api/codes/group/9'),
+          fetch('/api/codes/group/7'),
+        ]);
+        
+        const [parCodes, bloCodes, taxCodes, beeCodes] = await Promise.all([
+          parRes.json(),
+          bloRes.json(),
+          taxRes.json(),
+          beeRes.json(),
+        ]);
+        
+        const map: Record<string, Record<string, string>> = {};
+        
+        parCodes.forEach((c: any) => {
+          if (!map['par']) map['par'] = {};
+          map['par'][c.code] = c.codenm;
+        });
+        
+        bloCodes.forEach((c: any) => {
+          if (!map['blo']) map['blo'] = {};
+          map['blo'][c.code] = c.codenm;
+        });
+        
+        taxCodes.forEach((c: any) => {
+          if (!map['tax']) map['tax'] = {};
+          map['tax'][c.code] = c.codenm;
+        });
+        
+        beeCodes.forEach((c: any) => {
+          if (!map['bee']) map['bee'] = {};
+          map['bee'][c.code] = c.codenm;
+        });
+        
+        setCodeMap(map);
+      } catch (err) {
+        console.error('Failed to fetch codes:', err);
+      }
+    };
+    
+    fetchCodes();
   }, []);
 
   useEffect(() => {
@@ -180,9 +229,10 @@ export default function UsrJobSeek() {
                       <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
                     </div>
                     <div className="flex items-center gap-2 text-slate-600 text-xs pl-6 flex-wrap">
-                      {job.con_par === '1' && <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded">주차가능</span>}
-                      {job.con_blo === 'Y' && <span className="px-2 py-1 bg-green-100 text-green-700 rounded">혈압체크</span>}
-                      {job.con_tax === 'Y' && <span className="px-2 py-1 bg-amber-100 text-amber-700 rounded">시비</span>}
+                      {job.con_par && codeMap['par']?.[job.con_par] && <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded">{codeMap['par'][job.con_par]}</span>}
+                      {job.con_blo && codeMap['blo']?.[job.con_blo] && <span className="px-2 py-1 bg-green-100 text-green-700 rounded">{codeMap['blo'][job.con_blo]}</span>}
+                      {job.con_tax && codeMap['tax']?.[job.con_tax] && <span className="px-2 py-1 bg-amber-100 text-amber-700 rounded">{codeMap['tax'][job.con_tax]}</span>}
+                      {job.con_bee && codeMap['bee']?.[job.con_bee] && <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded">{codeMap['bee'][job.con_bee]}</span>}
                     </div>
                     <div className="flex items-center gap-2 text-slate-700 flex-wrap">
                       <Users size={16} className="text-blue-600 flex-shrink-0" />
