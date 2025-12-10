@@ -8,7 +8,6 @@ channel = "stable-24_05"
 [deployment]
 deploymentTarget = "autoscale"
 build = ["npm", "run", "build"]
-publicDir = "dist/public"
 run = ["npm", "run", "start"]
 
 [[ports]]
@@ -18,10 +17,6 @@ externalPort = 80
 [[ports]]
 localPort = 37907
 externalPort = 3001
-
-[[ports]]
-localPort = 38687
-externalPort = 3002
 
 [[ports]]
 localPort = 39273
