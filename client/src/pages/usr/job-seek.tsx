@@ -127,7 +127,12 @@ export default function UsrJobSeek() {
           throw new Error('구직 정보를 불러올 수 없습니다.');
         }
         const data = await response.json();
-        const approvedJobs = data.jobs.filter((job: Job) => job.status === 'A');
+        const approvedJobs = data.jobs.filter((job: Job) => job.status === 'A').sort((a: Job, b: Job) => {
+          // 작업일(wfdate) desc
+          const aDate = a.wfdate || '';
+          const bDate = b.wfdate || '';
+          return bDate.localeCompare(aDate);
+        });
         setJobs(approvedJobs);
         const savedCount = sessionStorage.getItem('job-seek-count');
         const initialCount = savedCount ? Math.max(parseInt(savedCount), pageSize) : pageSize;

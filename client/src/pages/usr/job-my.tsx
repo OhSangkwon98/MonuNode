@@ -130,11 +130,17 @@ export default function UsrJobMy() {
           throw new Error('나의 구인 정보를 불러올 수 없습니다.');
         }
         const data = await response.json();
-        setJobs(data);
+        const sortedData = data.sort((a: Job, b: Job) => {
+          // 작업일(wfdate) desc
+          const aDate = a.wfdate || '';
+          const bDate = b.wfdate || '';
+          return bDate.localeCompare(aDate);
+        });
+        setJobs(sortedData);
         const savedCount = sessionStorage.getItem('job-my-count');
         const initialCount = savedCount ? Math.max(parseInt(savedCount), pageSize) : pageSize;
-        setDisplayedJobs(data.slice(0, initialCount));
-        setHasMore(data.length > initialCount);
+        setDisplayedJobs(sortedData.slice(0, initialCount));
+        setHasMore(sortedData.length > initialCount);
       } catch (err) {
         setError(err instanceof Error ? err.message : '오류가 발생했습니다.');
       } finally {
