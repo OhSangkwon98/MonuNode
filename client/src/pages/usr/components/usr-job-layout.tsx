@@ -119,38 +119,37 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="flex gap-1 bg-transparent border-0 shadow-none p-0 w-auto items-start">
                 {/* 3단계: 프로필 서브메뉴 (가장 왼쪽) */}
-                {(menuLevel === 'profile1' || menuLevel === 'profile2' || menuLevel === 'profile3') && (
-                  <div 
-                    className="flex flex-col bg-white border border-slate-300 rounded-md px-0" 
-                    style={{ 
-                      width: '120px',
-                      marginTop: menuLevel === 'profile1' ? '0px' : menuLevel === 'profile2' ? '32px' : '64px'
+                <div 
+                  className="flex flex-col bg-white border border-slate-300 rounded-md px-0" 
+                  style={{ 
+                    width: '120px',
+                    marginTop: menuLevel === 'profile1' ? '0px' : menuLevel === 'profile2' ? '32px' : '64px',
+                    visibility: (menuLevel === 'profile1' || menuLevel === 'profile2' || menuLevel === 'profile3') ? 'visible' : 'hidden'
+                  }}
+                >
+                  <button
+                    onClick={() => {
+                      handleProfileClick('profile21');
+                      setMenuLevel('main');
+                      setDropdownOpen(false);
                     }}
+                    data-testid="menu-profile21"
+                    className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
                   >
-                    <button
-                      onClick={() => {
-                        handleProfileClick('profile21');
-                        setMenuLevel('main');
-                        setDropdownOpen(false);
-                      }}
-                      data-testid="menu-profile21"
-                      className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
-                    >
-                      프로필21
-                    </button>
-                    <button
-                      onClick={() => {
-                        handleProfileClick('profile22');
-                        setMenuLevel('main');
-                        setDropdownOpen(false);
-                      }}
-                      data-testid="menu-profile22"
-                      className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
-                    >
-                      프로필22
-                    </button>
-                  </div>
-                )}
+                    프로필21
+                  </button>
+                  <button
+                    onClick={() => {
+                      handleProfileClick('profile22');
+                      setMenuLevel('main');
+                      setDropdownOpen(false);
+                    }}
+                    data-testid="menu-profile22"
+                    className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
+                  >
+                    프로필22
+                  </button>
+                </div>
 
                 {/* 2단계: 프로필 메뉴 (중간) */}
                 {menuLevel !== 'main' && (
