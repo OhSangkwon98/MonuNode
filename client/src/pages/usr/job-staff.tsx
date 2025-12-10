@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { Job } from '@shared/schema';
 import UsrJobLayout from './components/usr-job-layout';
+import JobHeader from './components/job-header';
 
 export default function UsrJobStaff() {
   const [, setLocation] = useLocation();
@@ -230,8 +231,10 @@ export default function UsrJobStaff() {
   }, [loadMore, hasMore, loadingMore, loading]);
 
   return (
-    <UsrJobLayout activeTab="staff" onRefresh={handleRefresh}>
-      <div className="max-w-6xl mx-auto">
+    <>
+      <JobHeader />
+      <UsrJobLayout activeTab="staff" onRefresh={handleRefresh}>
+        <div className="max-w-6xl mx-auto">
         {loading && (
           <div className="text-center py-12 text-slate-500">
             로딩 중...
@@ -338,7 +341,8 @@ export default function UsrJobStaff() {
             </div>
           </div>
         )}
-      </div>
-    </UsrJobLayout>
+        </div>
+      </UsrJobLayout>
+    </>
   );
 }
