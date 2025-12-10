@@ -57,7 +57,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
   const handleProfileClick = (profileType: string) => {
     console.log(`Profile selected: ${profileType}`);
     // 프로필 선택 시 처리 로직 추가
-    setMenuLevel('main');
+    // 메뉴 닫히기는 onOpenChange에서 처리됨
   };
 
   return (
