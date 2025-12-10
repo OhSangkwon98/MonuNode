@@ -209,30 +209,27 @@ export default function UsrJobDetail() {
                   <Label className="text-slate-500">특이사항</Label>
                 </div>
                 <div className="w-[75%] flex flex-wrap gap-2">
-                  {job.con_bee && job.con_bee !== "0" && (
+                  {job.con_bee === "1" && (
                     <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-md text-sm" data-testid="special-bee">
                       식비: {getCodeName(beeOptions, job.con_bee)}
                     </span>
                   )}
-                  {job.con_par && job.con_par !== "0" && (
+                  {job.con_par === "1" && (
                     <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-md text-sm" data-testid="special-par">
                       주차: {getCodeName(parOptions, job.con_par)}
                     </span>
                   )}
-                  {job.con_blo && job.con_blo !== "0" && (
+                  {job.con_blo === "1" && (
                     <span className="px-3 py-1 bg-green-100 text-green-700 rounded-md text-sm" data-testid="special-blo">
                       혈압: {getCodeName(bloOptions, job.con_blo)}
                     </span>
                   )}
-                  {job.con_tax && job.con_tax !== "0" && (
+                  {job.con_tax === "1" && (
                     <span className="px-3 py-1 bg-amber-100 text-amber-700 rounded-md text-sm" data-testid="special-tax">
                       세금공제: {getCodeName(taxOptions, job.con_tax)}
                     </span>
                   )}
-                  {(!job.con_bee || job.con_bee === "0") && 
-                   (!job.con_par || job.con_par === "0") && 
-                   (!job.con_blo || job.con_blo === "0") && 
-                   (!job.con_tax || job.con_tax === "0") && (
+                  {job.con_bee !== "1" && job.con_par !== "1" && job.con_blo !== "1" && job.con_tax !== "1" && (
                     <span className="text-slate-500">없음</span>
                   )}
                 </div>
