@@ -94,6 +94,31 @@ export default function UsrJobMy() {
     }
   };
 
+  const getWorkStartTime = (wfdate: string): Date | null => {
+    if (!wfdate || wfdate.length < 10) return null;
+    const year = parseInt(wfdate.slice(0, 4));
+    const month = parseInt(wfdate.slice(4, 6));
+    const day = parseInt(wfdate.slice(6, 8));
+    const hour = parseInt(wfdate.slice(8, 10));
+    const min = parseInt(wfdate.slice(10, 12)) || 0;
+    return new Date(year, month - 1, day, hour, min);
+  };
+
+  const isFieldTripButtonEnabled = (wfdate: string): boolean => {
+    const startTime = getWorkStartTime(wfdate);
+    if (!startTime) return false;
+    const now = new Date();
+    const threeHoursBefore = new Date(startTime.getTime() - 3 * 60 * 60 * 1000);
+    return now >= threeHoursBefore && now <= startTime;
+  };
+
+  const isCancelButtonEnabled = (wfdate: string): boolean => {
+    const startTime = getWorkStartTime(wfdate);
+    if (!startTime) return false;
+    const now = new Date();
+    return now <= startTime;
+  };
+
   useEffect(() => {
     const fetchPageSize = async () => {
       try {
@@ -329,14 +354,24 @@ export default function UsrJobMy() {
                   <button
                     data-testid={`button-field-trip-${job.idx}`}
                     onClick={(e) => handleFieldTrip(e, job.idx)}
-                    className="px-4 py-2 bg-blue-600 text-white font-medium text-sm rounded-md hover:bg-blue-700 transition-colors whitespace-nowrap"
+                    disabled={!isFieldTripButtonEnabled(job.wfdate)}
+                    className={`px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors ${
+                      isFieldTripButtonEnabled(job.wfdate)
+                        ? 'bg-blue-600 text-white hover:bg-blue-700 cursor-pointer'
+                        : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                    }`}
                   >
                     현장출발
                   </button>
                   <button
                     data-testid={`button-cancel-${job.idx}`}
                     onClick={(e) => handleCancel(e, job.idx)}
-                    className="px-4 py-2 bg-purple-600 text-white font-medium text-sm rounded-md hover:bg-purple-700 transition-colors whitespace-nowrap"
+                    disabled={!isCancelButtonEnabled(job.wfdate)}
+                    className={`px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors ${
+                      isCancelButtonEnabled(job.wfdate)
+                        ? 'bg-purple-600 text-white hover:bg-purple-700 cursor-pointer'
+                        : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                    }`}
                   >
                     선택취소
                   </button>
