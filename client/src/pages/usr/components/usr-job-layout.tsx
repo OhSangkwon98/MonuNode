@@ -123,7 +123,10 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                 {menuLevel === 'main' && (
                   <>
                     <DropdownMenuItem
-                      onClick={() => setMenuLevel('profile')}
+                      onSelect={(e) => {
+                        e.preventDefault();
+                        setMenuLevel('profile');
+                      }}
                       data-testid="menu-profile"
                       className="cursor-pointer"
                     >
@@ -145,7 +148,10 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                 {menuLevel === 'profile' && (
                   <>
                     <DropdownMenuItem
-                      onClick={() => setMenuLevel('main')}
+                      onSelect={(e) => {
+                        e.preventDefault();
+                        setMenuLevel('main');
+                      }}
                       data-testid="menu-back"
                       className="cursor-pointer"
                     >
@@ -153,14 +159,20 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
-                      onClick={() => handleProfileClick('profile1')}
+                      onSelect={(e) => {
+                        e.preventDefault();
+                        handleProfileClick('profile1');
+                      }}
                       data-testid="menu-profile1"
                       className="cursor-pointer"
                     >
                       프로필1
                     </DropdownMenuItem>
                     <DropdownMenuItem
-                      onClick={() => setMenuLevel('profile2')}
+                      onSelect={(e) => {
+                        e.preventDefault();
+                        setMenuLevel('profile2');
+                      }}
                       data-testid="menu-profile2"
                       className="cursor-pointer"
                     >
@@ -168,7 +180,10 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                       <span className="ml-auto text-xs text-slate-400">→</span>
                     </DropdownMenuItem>
                     <DropdownMenuItem
-                      onClick={() => handleProfileClick('profile3')}
+                      onSelect={(e) => {
+                        e.preventDefault();
+                        handleProfileClick('profile3');
+                      }}
                       data-testid="menu-profile3"
                       className="cursor-pointer"
                     >
@@ -181,7 +196,10 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                 {menuLevel === 'profile2' && (
                   <>
                     <DropdownMenuItem
-                      onClick={() => setMenuLevel('profile')}
+                      onSelect={(e) => {
+                        e.preventDefault();
+                        setMenuLevel('profile');
+                      }}
                       data-testid="menu-back"
                       className="cursor-pointer"
                     >
@@ -189,14 +207,20 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
-                      onClick={() => handleProfileClick('profile21')}
+                      onSelect={(e) => {
+                        e.preventDefault();
+                        handleProfileClick('profile21');
+                      }}
                       data-testid="menu-profile21"
                       className="cursor-pointer"
                     >
                       프로필21
                     </DropdownMenuItem>
                     <DropdownMenuItem
-                      onClick={() => handleProfileClick('profile22')}
+                      onSelect={(e) => {
+                        e.preventDefault();
+                        handleProfileClick('profile22');
+                      }}
                       data-testid="menu-profile22"
                       className="cursor-pointer"
                     >
