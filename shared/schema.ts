@@ -98,6 +98,16 @@ export const g5Job = mysqlTable("g5_job", {
   sgrade: varchar("sgrade", { length: 1 }).notNull().default(''),
 });
 
+export const g5Work = mysqlTable("g5_work", {
+  idx: serial("idx").primaryKey(),
+  job: int("job").notNull().default(0),
+  status: varchar("status", { length: 1 }).notNull().default(''),
+});
+
 export const insertJobSchema = createInsertSchema(g5Job);
 export type InsertJob = z.infer<typeof insertJobSchema>;
 export type Job = typeof g5Job.$inferSelect;
+
+export const insertWorkSchema = createInsertSchema(g5Work);
+export type InsertWork = z.infer<typeof insertWorkSchema>;
+export type Work = typeof g5Work.$inferSelect;

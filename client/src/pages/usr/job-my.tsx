@@ -135,14 +135,14 @@ export default function UsrJobMy() {
 
   useEffect(() => {
     const fetchJobs = async () => {
-      if (!user) return;
       try {
         setLoading(true);
-        const response = await fetch(`/api/jobs/user/${user.mb_id}`);
+        const response = await fetch(`/api/jobs/my/list`);
         if (!response.ok) {
-          throw new Error('나의 구인 정보를 불러올 수 없습니다.');
+          throw new Error('나의 일을 불러올 수 없습니다.');
         }
-        const data = await response.json();
+        const json = await response.json();
+        const data = json.jobs || [];
         const sortedData = data.sort((a: Job, b: Job) => {
           // 작업일(wfdate) desc
           const aDate = a.wfdate || '';
@@ -161,10 +161,10 @@ export default function UsrJobMy() {
       }
     };
 
-    if (pageSize > 0 && user) {
+    if (pageSize > 0) {
       fetchJobs();
     }
-  }, [user?.mb_id, pageSize, refreshKey]);
+  }, [pageSize, refreshKey]);
 
   const loadMore = useCallback(() => {
     if (loadingMore || !hasMore) return;

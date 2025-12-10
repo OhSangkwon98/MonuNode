@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
 import { sql } from "drizzle-orm";
-import { g5Member, g5Code, g5Job } from "@shared/schema";
+import { g5Member, g5Code, g5Job, g5Work } from "@shared/schema";
 
 async function seedDatabase() {
   try {
@@ -73,6 +73,15 @@ async function seedDatabase() {
         \`sigungu\` varchar(5) NOT NULL DEFAULT '',
         \`mgrade\` varchar(1) NOT NULL DEFAULT '',
         \`sgrade\` varchar(1) NOT NULL DEFAULT '',
+        PRIMARY KEY (\`idx\`)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+    `);
+
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS \`g5_work\` (
+        \`idx\` int(11) NOT NULL AUTO_INCREMENT COMMENT '자동생성 idx',
+        \`job\` int(11) NOT NULL DEFAULT '0' COMMENT '구인 idx',
+        \`status\` varchar(1) NOT NULL DEFAULT '' COMMENT '상태 S(신청),R(수락),O(거절)',
         PRIMARY KEY (\`idx\`)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
     `);
@@ -462,6 +471,16 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Get jobs by user error:", error);
       res.status(500).json({ message: "구인 정보를 불러오는 중 오류가 발생했습니다." });
+    }
+  });
+
+  app.get("/api/jobs/my/list", async (req, res) => {
+    try {
+      const jobs = await storage.getJobsByMyWork();
+      res.json({ jobs, total: jobs.length, limit: jobs.length, offset: 0 });
+    } catch (error) {
+      console.error("Get my jobs error:", error);
+      res.status(500).json({ message: "나의 일을 불러오는 중 오류가 발생했습니다." });
     }
   });
 

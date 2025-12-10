@@ -27,6 +27,7 @@ export interface IStorage {
   getJobsCount(): Promise<number>;
   getJobsByUserId(userId: string): Promise<Job[]>;
   getJobByIdx(idx: number): Promise<Job | undefined>;
+  getJobsByMyWork(): Promise<Job[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -300,6 +301,17 @@ export class DatabaseStorage implements IStorage {
       CALL sp_pro_job('delete', ${idx})
     `);
     return true;
+  }
+
+  async getJobsByMyWork(): Promise<Job[]> {
+    const result = await db.execute(sql`
+      SELECT a.*, DATE_FORMAT(a.regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job a
+      LEFT OUTER JOIN g5_work b ON a.idx = b.job
+      WHERE b.status IN ('S', 'R', 'O')
+      ORDER BY a.workdate DESC, a.idx DESC
+    `);
+    // @ts-ignore
+    return result[0] || [];
   }
 }
 
