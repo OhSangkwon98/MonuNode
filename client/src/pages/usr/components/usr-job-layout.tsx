@@ -64,8 +64,8 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      <header className="bg-white border-b shadow-sm sticky top-0 z-10">
+    <div className="h-screen bg-gray-50 flex flex-col overflow-hidden">
+      <header className="bg-white border-b shadow-sm z-10">
         <div className="px-4 h-16 flex items-center justify-between">
           <button 
             onClick={() => setLocation('/usr/dashboard')}
@@ -213,8 +213,10 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
         </div>
       </header>
 
-      <main className="flex-1 px-4 py-8">
-        {children}
+      <main className="flex-1 overflow-y-auto">
+        <div className="px-4 py-8 max-w-6xl mx-auto">
+          {children}
+        </div>
       </main>
     </div>
   );
