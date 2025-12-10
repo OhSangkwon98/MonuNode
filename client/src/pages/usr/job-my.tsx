@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import type { Job } from '@shared/schema';
 import UsrJobLayout from './components/usr-job-layout';
-import JobHeader from './components/job-header';
 
 export default function UsrJobMy() {
   const { user } = useAuth();
@@ -207,10 +206,8 @@ export default function UsrJobMy() {
   }, [loadMore, hasMore, loadingMore, loading]);
 
   return (
-    <>
-      <JobHeader />
-      <UsrJobLayout activeTab="my" onRefresh={handleRefresh}>
-        <div className="max-w-6xl mx-auto">
+    <UsrJobLayout activeTab="my" onRefresh={handleRefresh}>
+      <div className="max-w-6xl mx-auto">
         {loading && (
           <div className="text-center py-12 text-slate-500">
             로딩 중...
@@ -317,8 +314,7 @@ export default function UsrJobMy() {
             </div>
           </div>
         )}
-        </div>
-      </UsrJobLayout>
-    </>
+      </div>
+    </UsrJobLayout>
   );
 }

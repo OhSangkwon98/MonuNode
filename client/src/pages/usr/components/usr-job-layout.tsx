@@ -3,6 +3,13 @@ import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Home, Bell, Settings } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+} from '@/components/ui/dropdown-menu';
 
 type TabType = 'staff' | 'my' | 'seek';
 
@@ -13,7 +20,7 @@ interface UsrJobLayoutProps {
 }
 
 export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobLayoutProps) {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const [, setLocation] = useLocation();
 
   if (!user || (user.mb_type !== 'U' && user.mb_type !== 'H')) {
@@ -40,6 +47,14 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
     } else {
       setLocation(urls[tab]);
     }
+  };
+
+  const handleLogout = () => {
+    logout();
+  };
+
+  const handleProfile = () => {
+    setLocation('/usr/profile');
   };
 
   return (
@@ -84,12 +99,29 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
             <div className="text-right hidden sm:block">
               <div className="text-sm font-medium text-slate-900">{user.mb_name}</div>
             </div>
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" data-testid="button-notification">
               <Bell className="h-5 w-5 text-slate-500" />
             </Button>
-            <Button variant="ghost" size="icon">
-              <Settings className="h-5 w-5 text-slate-500" />
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" data-testid="button-settings">
+                  <Settings className="h-5 w-5 text-slate-500" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuItem onClick={handleProfile} data-testid="menu-profile">
+                  프로필
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onClick={handleLogout}
+                  data-testid="menu-logout"
+                  className="text-red-600 focus:text-red-600"
+                >
+                  로그아웃
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </header>
