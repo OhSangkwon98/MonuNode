@@ -242,15 +242,28 @@ export default function UsrJobSeek() {
                       <MapPin size={16} className="text-blue-600 flex-shrink-0" />
                       <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
                     </div>
-                    {(job.con_par === '1' || job.con_blo === '1' || job.con_tax === '1' || job.con_bee === '1') && (
+                    {job.con_par === '1' && codeMap['par']?.[job.con_par] && (
                       <div className="flex items-center gap-2 text-xs" data-testid={`badges-${job.idx}`}>
                         <Info size={16} className="text-blue-600 flex-shrink-0" />
-                        <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded" data-testid={`badge-info-${job.idx}`}>
-                          {job.con_par === '1' && codeMap['par']?.[job.con_par] && `${getGroupLabel('par')} ${codeMap['par'][job.con_par]}`}
-                          {job.con_par !== '1' && job.con_blo === '1' && codeMap['blo']?.[job.con_blo] && `${getGroupLabel('blo')} ${codeMap['blo'][job.con_blo]}`}
-                          {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax === '1' && codeMap['tax']?.[job.con_tax] && `${getGroupLabel('tax')} ${codeMap['tax'][job.con_tax]}`}
-                          {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax !== '1' && job.con_bee === '1' && codeMap['bee']?.[job.con_bee] && `${getGroupLabel('bee')} ${codeMap['bee'][job.con_bee]}`}
-                        </span>
+                        <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded" data-testid={`badge-info-${job.idx}`}>{getGroupLabel('par')} {codeMap['par'][job.con_par]}</span>
+                      </div>
+                    )}
+                    {job.con_par !== '1' && job.con_blo === '1' && codeMap['blo']?.[job.con_blo] && (
+                      <div className="flex items-center gap-2 text-xs" data-testid={`badges-${job.idx}`}>
+                        <Info size={16} className="text-green-600 flex-shrink-0" />
+                        <span className="px-2 py-1 bg-green-100 text-green-700 rounded" data-testid={`badge-info-${job.idx}`}>{getGroupLabel('blo')} {codeMap['blo'][job.con_blo]}</span>
+                      </div>
+                    )}
+                    {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax === '1' && codeMap['tax']?.[job.con_tax] && (
+                      <div className="flex items-center gap-2 text-xs" data-testid={`badges-${job.idx}`}>
+                        <Info size={16} className="text-amber-600 flex-shrink-0" />
+                        <span className="px-2 py-1 bg-amber-100 text-amber-700 rounded" data-testid={`badge-info-${job.idx}`}>{getGroupLabel('tax')} {codeMap['tax'][job.con_tax]}</span>
+                      </div>
+                    )}
+                    {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax !== '1' && job.con_bee === '1' && codeMap['bee']?.[job.con_bee] && (
+                      <div className="flex items-center gap-2 text-xs" data-testid={`badges-${job.idx}`}>
+                        <Info size={16} className="text-purple-600 flex-shrink-0" />
+                        <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded" data-testid={`badge-info-${job.idx}`}>{getGroupLabel('bee')} {codeMap['bee'][job.con_bee]}</span>
                       </div>
                     )}
                     <div className="flex items-center gap-2 text-slate-700 flex-wrap">
