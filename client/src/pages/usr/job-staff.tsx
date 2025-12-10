@@ -285,7 +285,7 @@ export default function UsrJobStaff() {
                       if (job.con_blo === '1' && codeMap['blo']) {
                         return (
                           <div className="flex items-center gap-2 text-xs" data-testid={`badges-${job.idx}`}>
-                            <Info size={16} className="text-green-600 flex-shrink-0" />
+                            <Info size={16} className="text-blue-600 flex-shrink-0" />
                             <span className="px-2 py-1 bg-green-100 text-green-700 rounded" data-testid={`badge-info-${job.idx}`}>{getGroupLabel('blo')} {codeMap['blo']['1']}</span>
                           </div>
                         );
@@ -293,7 +293,7 @@ export default function UsrJobStaff() {
                       if (job.con_tax === '1' && codeMap['tax']) {
                         return (
                           <div className="flex items-center gap-2 text-xs" data-testid={`badges-${job.idx}`}>
-                            <Info size={16} className="text-amber-600 flex-shrink-0" />
+                            <Info size={16} className="text-blue-600 flex-shrink-0" />
                             <span className="px-2 py-1 bg-amber-100 text-amber-700 rounded" data-testid={`badge-info-${job.idx}`}>{getGroupLabel('tax')} {codeMap['tax']['1']}</span>
                           </div>
                         );
@@ -301,7 +301,7 @@ export default function UsrJobStaff() {
                       if (job.con_bee === '1' && codeMap['bee']) {
                         return (
                           <div className="flex items-center gap-2 text-xs" data-testid={`badges-${job.idx}`}>
-                            <Info size={16} className="text-purple-600 flex-shrink-0" />
+                            <Info size={16} className="text-blue-600 flex-shrink-0" />
                             <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded" data-testid={`badge-info-${job.idx}`}>{getGroupLabel('bee')} {codeMap['bee']['1']}</span>
                           </div>
                         );
