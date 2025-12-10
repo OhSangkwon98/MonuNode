@@ -129,6 +129,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                     <button
                       onClick={() => {
                         handleProfileClick('profile21');
+                        setMenuLevel('main');
                         setDropdownOpen(false);
                       }}
                       data-testid="menu-profile21"
@@ -139,6 +140,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                     <button
                       onClick={() => {
                         handleProfileClick('profile22');
+                        setMenuLevel('main');
                         setDropdownOpen(false);
                       }}
                       data-testid="menu-profile22"
