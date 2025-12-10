@@ -5,10 +5,7 @@ import {
   Users,
   Calendar,
   Loader2,
-  ParkingCircle,
-  Heart,
-  DollarSign,
-  UtensilsCrossed
+  Info
 } from 'lucide-react';
 import type { Job } from '@shared/schema';
 import UsrJobLayout from './components/usr-job-layout';
@@ -273,31 +270,14 @@ export default function UsrJobStaff() {
                       <span data-testid={`job-addr-${job.idx}`} className="truncate">{job.addr1}</span>
                     </div>
                     {(job.con_par === '1' || job.con_blo === '1' || job.con_tax === '1' || job.con_bee === '1') && (
-                      <div className="flex items-center gap-2 text-slate-600 text-xs pl-6" data-testid={`badges-${job.idx}`}>
-                        {job.con_par === '1' && codeMap['par']?.[job.con_par] && (
-                          <>
-                            <ParkingCircle size={16} className="text-blue-600 flex-shrink-0" />
-                            <span data-testid={`badge-par-${job.idx}`}>{getGroupLabel('par')} {codeMap['par'][job.con_par]}</span>
-                          </>
-                        )}
-                        {job.con_par !== '1' && job.con_blo === '1' && codeMap['blo']?.[job.con_blo] && (
-                          <>
-                            <Heart size={16} className="text-green-600 flex-shrink-0" />
-                            <span data-testid={`badge-blo-${job.idx}`}>{getGroupLabel('blo')} {codeMap['blo'][job.con_blo]}</span>
-                          </>
-                        )}
-                        {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax === '1' && codeMap['tax']?.[job.con_tax] && (
-                          <>
-                            <DollarSign size={16} className="text-amber-600 flex-shrink-0" />
-                            <span data-testid={`badge-tax-${job.idx}`}>{getGroupLabel('tax')} {codeMap['tax'][job.con_tax]}</span>
-                          </>
-                        )}
-                        {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax !== '1' && job.con_bee === '1' && codeMap['bee']?.[job.con_bee] && (
-                          <>
-                            <UtensilsCrossed size={16} className="text-purple-600 flex-shrink-0" />
-                            <span data-testid={`badge-bee-${job.idx}`}>{getGroupLabel('bee')} {codeMap['bee'][job.con_bee]}</span>
-                          </>
-                        )}
+                      <div className="flex items-center gap-2 text-slate-600 text-xs" data-testid={`badges-${job.idx}`}>
+                        <Info size={16} className="text-slate-400 flex-shrink-0" />
+                        <span data-testid={`badge-info-${job.idx}`}>
+                          {job.con_par === '1' && codeMap['par']?.[job.con_par] && `${getGroupLabel('par')} ${codeMap['par'][job.con_par]}`}
+                          {job.con_par !== '1' && job.con_blo === '1' && codeMap['blo']?.[job.con_blo] && `${getGroupLabel('blo')} ${codeMap['blo'][job.con_blo]}`}
+                          {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax === '1' && codeMap['tax']?.[job.con_tax] && `${getGroupLabel('tax')} ${codeMap['tax'][job.con_tax]}`}
+                          {job.con_par !== '1' && job.con_blo !== '1' && job.con_tax !== '1' && job.con_bee === '1' && codeMap['bee']?.[job.con_bee] && `${getGroupLabel('bee')} ${codeMap['bee'][job.con_bee]}`}
+                        </span>
                       </div>
                     )}
                     <div className="flex items-center gap-2 text-slate-700 flex-wrap">
