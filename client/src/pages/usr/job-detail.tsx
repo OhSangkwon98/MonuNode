@@ -14,33 +14,41 @@ interface NaverMapProps {
   address: string;
 }
 
-function NaverMap({ latitude, longitude, address }: NaverMapProps) {
-  const mapImageUrl = `https://openapi.map.naver.com/openapi/v3/staticMap?clientId=joq50cn61w&center=${longitude},${latitude}&level=15&w=800&h=400&markers=type:d|size:mid|pos:${longitude},${latitude}|color:red`;
+function KakaoMap({ latitude, longitude, address }: NaverMapProps) {
+  const mapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (mapRef.current && (window as any).kakao && (window as any).kakao.maps) {
+      const kakao = (window as any).kakao;
+      const container = mapRef.current;
+      const options = {
+        center: new kakao.maps.LatLng(latitude, longitude),
+        level: 3,
+      };
+      const map = new kakao.maps.Map(container, options);
+
+      const markerPosition = new kakao.maps.LatLng(latitude, longitude);
+      const marker = new kakao.maps.Marker({
+        position: markerPosition,
+        title: address,
+      });
+      marker.setMap(map);
+    }
+  }, [latitude, longitude, address]);
 
   return (
     <div 
+      ref={mapRef}
       style={{ 
         width: "100%", 
+        height: "400px",
         marginTop: "16px",
-        display: "flex",
-        justifyContent: "center",
         border: "1px solid #e2e8f0",
         borderRadius: "8px",
         overflow: "hidden"
       }} 
-      data-testid="naver-map"
-    >
-      <img
-        src={mapImageUrl}
-        alt={address}
-        style={{ 
-          width: "100%",
-          height: "auto",
-          display: "block",
-          maxHeight: "400px"
-        }}
-      />
-    </div>
+      data-testid="kakao-map"
+    />
   );
 }
 
@@ -241,7 +249,7 @@ export default function UsrJobDetail() {
               {job.latitude && job.longitude && (
                 <>
                   <Separator />
-                  <NaverMap latitude={parseFloat(job.latitude)} longitude={parseFloat(job.longitude)} address={job.addr1} />
+                  <KakaoMap latitude={parseFloat(job.latitude)} longitude={parseFloat(job.longitude)} address={job.addr1} />
                 </>
               )}
 
