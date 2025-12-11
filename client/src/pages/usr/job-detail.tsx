@@ -15,14 +15,30 @@ interface NaverMapProps {
 }
 
 function NaverMap({ latitude, longitude, address }: NaverMapProps) {
-  const mapImageUrl = `https://openapi.map.naver.com/openapi/v3/staticMap?clientId=joq50cn61w&center=${longitude},${latitude}&level=15&w=800&h=300&markers=type:d|size:mid|pos:${latitude},${longitude}|color:red`;
+  const mapImageUrl = `https://openapi.map.naver.com/openapi/v3/staticMap?clientId=joq50cn61w&center=${longitude},${latitude}&level=15&w=800&h=400&markers=type:d|size:mid|pos:${longitude},${latitude}|color:red`;
 
   return (
-    <div style={{ width: "100%", height: "300px", marginTop: "16px" }} data-testid="naver-map">
+    <div 
+      style={{ 
+        width: "100%", 
+        marginTop: "16px",
+        display: "flex",
+        justifyContent: "center",
+        border: "1px solid #e2e8f0",
+        borderRadius: "8px",
+        overflow: "hidden"
+      }} 
+      data-testid="naver-map"
+    >
       <img
         src={mapImageUrl}
         alt={address}
-        style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "8px" }}
+        style={{ 
+          width: "100%",
+          height: "auto",
+          display: "block",
+          maxHeight: "400px"
+        }}
       />
     </div>
   );
