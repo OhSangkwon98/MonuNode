@@ -15,24 +15,17 @@ interface NaverMapProps {
 }
 
 function NaverMap({ latitude, longitude, address }: NaverMapProps) {
-  const mapRef = useRef<HTMLDivElement>(null);
+  const mapImageUrl = `https://openapi.map.naver.com/openapi/v3/staticMap?clientId=joq50cn61w&center=${longitude},${latitude}&level=15&w=800&h=300&markers=type:d|size:mid|pos:${latitude},${longitude}|color:red`;
 
-  useEffect(() => {
-    if (mapRef.current && (window as any).naver && (window as any).naver.maps) {
-      const map = new (window as any).naver.maps.Map(mapRef.current, {
-        center: new (window as any).naver.maps.LatLng(latitude, longitude),
-        zoom: 15,
-      });
-
-      new (window as any).naver.maps.Marker({
-        position: new (window as any).naver.maps.LatLng(latitude, longitude),
-        map: map,
-        title: address,
-      });
-    }
-  }, [latitude, longitude, address]);
-
-  return <div ref={mapRef} style={{ width: "100%", height: "300px", marginTop: "16px" }} data-testid="naver-map" />;
+  return (
+    <div style={{ width: "100%", height: "300px", marginTop: "16px" }} data-testid="naver-map">
+      <img
+        src={mapImageUrl}
+        alt={address}
+        style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "8px" }}
+      />
+    </div>
+  );
 }
 
 export default function UsrJobDetail() {
