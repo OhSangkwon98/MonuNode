@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useParams } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,6 +7,46 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, Navigation, CheckCircle } from "lucide-react";
 import type { Job } from "@shared/schema";
 import UsrJobLayout from "./components/usr-job-layout";
+
+interface NaverMapProps {
+  latitude: number;
+  longitude: number;
+  address: string;
+}
+
+function NaverMap({ latitude, longitude, address }: NaverMapProps) {
+  const mapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (mapRef.current && (window as any).naver && (window as any).naver.maps) {
+      const map = new (window as any).naver.maps.Map(mapRef.current, {
+        center: new (window as any).naver.maps.LatLng(latitude, longitude),
+        zoom: 15,
+      });
+
+      new (window as any).naver.maps.Marker({
+        position: new (window as any).naver.maps.LatLng(latitude, longitude),
+        map: map,
+        title: address,
+      });
+    }
+  }, [latitude, longitude, address]);
+
+  return (
+    <div 
+      ref={mapRef}
+      style={{ 
+        width: "100%", 
+        height: "400px",
+        marginTop: "16px",
+        border: "1px solid #e2e8f0",
+        borderRadius: "8px",
+        overflow: "hidden"
+      }} 
+      data-testid="naver-map" 
+    />
+  );
+}
 
 export default function UsrJobDetail() {
   const params = useParams<{ idx: string }>();
@@ -202,6 +242,12 @@ export default function UsrJobDetail() {
                 </div>
               </div>
 
+              {job.latitude && job.longitude && (
+                <>
+                  <Separator />
+                  <NaverMap latitude={parseFloat(job.latitude)} longitude={parseFloat(job.longitude)} address={job.addr1} />
+                </>
+              )}
 
               {(job.con_bee === "1" || job.con_par === "1" || job.con_blo === "1" || job.con_tax === "1") && (
                 <>
