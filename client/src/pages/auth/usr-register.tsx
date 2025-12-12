@@ -279,21 +279,74 @@ export default function UsrRegister() {
 
           <div className="space-y-2">
             <Label htmlFor="mb_hp" className="text-sm font-medium">휴대폰번호 *</Label>
-            <div className="relative">
-              <Phone className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <Input
-                id="mb_hp"
-                placeholder="01012345678"
-                className="pl-9"
-                {...form.register("mb_hp")}
-                data-testid="input-mb_hp"
-                disabled={isAuthRequested}
-              />
+            <div className="flex gap-2">
+              <div className="relative flex-1">
+                <Phone className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                <Input
+                  id="mb_hp"
+                  placeholder="01012345678"
+                  className="pl-9"
+                  {...form.register("mb_hp")}
+                  data-testid="input-mb_hp"
+                  disabled={isAuthRequested}
+                />
+              </div>
+              <Button 
+                type="button"
+                onClick={form.handleSubmit(onAuthRequest)}
+                className="bg-blue-600 hover:bg-blue-700 px-4"
+                disabled={isLoading || isAuthRequested}
+                data-testid="button-send-auth"
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  </>
+                ) : isAuthRequested ? (
+                  "인증요청중"
+                ) : (
+                  "인증요청"
+                )}
+              </Button>
             </div>
             {form.formState.errors.mb_hp && (
               <p className="text-sm text-destructive">{form.formState.errors.mb_hp.message}</p>
             )}
           </div>
+
+          {isAuthRequested && (
+            <div className="flex gap-2">
+              <div className="relative flex-1">
+                <Input
+                  id="auth_code"
+                  placeholder="0000"
+                  maxLength={4}
+                  {...authCodeForm.register("auth_code")}
+                  data-testid="input-auth_code-register"
+                  className="pr-12"
+                />
+              </div>
+              <Button 
+                type="button"
+                onClick={authCodeForm.handleSubmit(onAuthSubmit)}
+                className="bg-blue-600 hover:bg-blue-700 px-6"
+                disabled={isLoading}
+                data-testid="button-verify-auth-register"
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  </>
+                ) : (
+                  "인증확인"
+                )}
+              </Button>
+            </div>
+          )}
+
+          {isAuthRequested && authCodeForm.formState.errors.auth_code && (
+            <p className="text-sm text-destructive">{authCodeForm.formState.errors.auth_code.message}</p>
+          )}
 
           <div className="space-y-2">
             <Label htmlFor="mb_personid" className="text-sm font-medium">주민번호 *</Label>
@@ -331,62 +384,8 @@ export default function UsrRegister() {
             )}
           </div>
 
-          {!isAuthRequested ? (
-            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={isLoading} data-testid="button-send-auth">
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  인증 중...
-                </>
-              ) : (
-                "인증요청"
-              )}
-            </Button>
-          ) : (
-            <div className="space-y-2">
-              <Label htmlFor="auth_code" className="text-sm font-medium">인증번호 (4자리) *</Label>
-              <Input
-                id="auth_code"
-                placeholder="0000"
-                maxLength={4}
-                {...authCodeForm.register("auth_code")}
-                data-testid="input-auth_code-register"
-              />
-              {authCodeForm.formState.errors.auth_code && (
-                <p className="text-sm text-destructive">{authCodeForm.formState.errors.auth_code.message}</p>
-              )}
-              
-              <div className="flex gap-2">
-                <Button 
-                  type="button"
-                  onClick={authCodeForm.handleSubmit(onAuthSubmit)}
-                  className="flex-1 bg-blue-600 hover:bg-blue-700"
-                  disabled={isLoading}
-                  data-testid="button-verify-auth-register"
-                >
-                  {isLoading ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      가입 중...
-                    </>
-                  ) : (
-                    "인증"
-                  )}
-                </Button>
-                <Button 
-                  type="button"
-                  onClick={() => {
-                    setIsAuthRequested(false);
-                    authCodeForm.reset();
-                  }}
-                  variant="outline"
-                  className="flex-1"
-                  data-testid="button-reset-auth"
-                >
-                  취소
-                </Button>
-              </div>
-            </div>
+          {!isAuthRequested && (
+            <></>
           )}
 
           {!isAuthRequested && (
