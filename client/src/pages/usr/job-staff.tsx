@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { 
   MapPin,
@@ -12,7 +11,6 @@ import type { Job } from '@shared/schema';
 import UsrJobLayout from './components/usr-job-layout';
 
 export default function UsrJobStaff() {
-  const { user } = useAuth();
   const [, setLocation] = useLocation();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [displayedJobs, setDisplayedJobs] = useState<Job[]>([]);
@@ -133,54 +131,25 @@ export default function UsrJobStaff() {
     return '';
   };
 
+  const [totalJobs, setTotalJobs] = useState(0);
+
   useEffect(() => {
     const fetchJobs = async () => {
       try {
         setLoading(true);
-        const userId = user?.mb_id ? `&userId=${encodeURIComponent(user.mb_id)}` : '';
-        const response = await fetch(`/api/jobs?limit=500&offset=0${userId}`);
+        const savedCount = sessionStorage.getItem('job-staff-count');
+        const initialLimit = savedCount ? Math.max(parseInt(savedCount), pageSize) : pageSize;
+        
+        const response = await fetch(`/api/jobs/staff/list?limit=${initialLimit}&offset=0`);
         if (!response.ok) {
           throw new Error('구인 정보를 불러올 수 없습니다.');
         }
         const data = await response.json();
         
-        // 오늘 날짜를 YYYYMMDD 형식으로 가져오기
-        const today = new Date();
-        const todayStr = today.getFullYear() + 
-          String(today.getMonth() + 1).padStart(2, '0') + 
-          String(today.getDate()).padStart(2, '0');
-        
-        const approvedJobs = data.jobs.filter((job: Job) => {
-          // 승인된 작업만 필터링
-          if (job.status !== 'A') return false;
-          
-          // 근무일이 오늘 이후인 작업만 필터링 (wfdate는 YYYYMMDDHHMM 형식)
-          if (job.wfdate) {
-            const jobDate = job.wfdate.substring(0, 8); // YYYYMMDD 추출
-            return jobDate >= todayStr;
-          }
-          
-          return false;
-        }).sort((a: Job, b: Job) => {
-          // status asc
-          const statusCompare = (a.status || '').localeCompare(b.status || '');
-          if (statusCompare !== 0) return statusCompare;
-          
-          // workclose asc
-          const closedCompare = (a.workclose || '').localeCompare(b.workclose || '');
-          if (closedCompare !== 0) return closedCompare;
-          
-          // 작업일(wfdate) desc
-          const aDate = a.wfdate || '';
-          const bDate = b.wfdate || '';
-          return bDate.localeCompare(aDate);
-        });
-        
-        setJobs(approvedJobs);
-        const savedCount = sessionStorage.getItem('job-staff-count');
-        const initialCount = savedCount ? Math.max(parseInt(savedCount), pageSize) : pageSize;
-        setDisplayedJobs(approvedJobs.slice(0, initialCount));
-        setHasMore(approvedJobs.length > initialCount);
+        setJobs(data.jobs);
+        setDisplayedJobs(data.jobs);
+        setTotalJobs(data.total);
+        setHasMore(data.jobs.length < data.total);
       } catch (err) {
         setError(err instanceof Error ? err.message : '오류가 발생했습니다.');
       } finally {
@@ -193,19 +162,27 @@ export default function UsrJobStaff() {
     }
   }, [pageSize, refreshKey]);
 
-  const loadMore = useCallback(() => {
+  const loadMore = useCallback(async () => {
     if (loadingMore || !hasMore) return;
     
     setLoadingMore(true);
-    const currentLength = displayedJobs.length;
-    const nextItems = jobs.slice(currentLength, currentLength + pageSize);
-    
-    setTimeout(() => {
-      setDisplayedJobs(prev => [...prev, ...nextItems]);
-      setHasMore(currentLength + nextItems.length < jobs.length);
+    try {
+      const currentLength = displayedJobs.length;
+      const response = await fetch(`/api/jobs/staff/list?limit=${pageSize}&offset=${currentLength}`);
+      if (!response.ok) {
+        throw new Error('추가 데이터를 불러올 수 없습니다.');
+      }
+      const data = await response.json();
+      
+      setJobs(prev => [...prev, ...data.jobs]);
+      setDisplayedJobs(prev => [...prev, ...data.jobs]);
+      setHasMore(currentLength + data.jobs.length < totalJobs);
+    } catch (err) {
+      console.error('Load more error:', err);
+    } finally {
       setLoadingMore(false);
-    }, 300);
-  }, [displayedJobs.length, jobs, pageSize, loadingMore, hasMore]);
+    }
+  }, [displayedJobs.length, pageSize, loadingMore, hasMore, totalJobs]);
 
   useEffect(() => {
     if (observerRef.current) {

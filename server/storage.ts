@@ -29,6 +29,11 @@ export interface IStorage {
   getJobByIdx(idx: number): Promise<Job | undefined>;
   getJobsByMyWork(userId?: string): Promise<Job[]>;
   updateWorkStatus(jobIdx: number, status: string): Promise<boolean>;
+  
+  // 구인정보 (오늘 이후 승인된 일자리)
+  getJobsStaff(limit: number, offset: number): Promise<{ jobs: Job[], total: number }>;
+  // 구직정보 (승인된 모든 일자리)
+  getJobsSeek(limit: number, offset: number): Promise<{ jobs: Job[], total: number }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -179,6 +184,46 @@ export class DatabaseStorage implements IStorage {
     `);
     // @ts-ignore
     return result[0];
+  }
+
+  async getJobsStaff(limit: number, offset: number): Promise<{ jobs: Job[], total: number }> {
+    const today = new Date();
+    const todayStr = today.getFullYear() + 
+      String(today.getMonth() + 1).padStart(2, '0') + 
+      String(today.getDate()).padStart(2, '0');
+    
+    const countResult = await db.execute(sql`
+      SELECT COUNT(*) as count FROM g5_job 
+      WHERE status = 'A' AND LEFT(wfdate, 8) >= ${todayStr}
+    `);
+    // @ts-ignore
+    const total = countResult[0][0].count;
+    
+    const result = await db.execute(sql`
+      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job 
+      WHERE status = 'A' AND LEFT(wfdate, 8) >= ${todayStr}
+      ORDER BY workclose ASC, wfdate DESC
+      LIMIT ${limit} OFFSET ${offset}
+    `);
+    // @ts-ignore
+    return { jobs: result[0], total };
+  }
+
+  async getJobsSeek(limit: number, offset: number): Promise<{ jobs: Job[], total: number }> {
+    const countResult = await db.execute(sql`
+      SELECT COUNT(*) as count FROM g5_job WHERE status = 'A'
+    `);
+    // @ts-ignore
+    const total = countResult[0][0].count;
+    
+    const result = await db.execute(sql`
+      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job 
+      WHERE status = 'A'
+      ORDER BY wfdate DESC
+      LIMIT ${limit} OFFSET ${offset}
+    `);
+    // @ts-ignore
+    return { jobs: result[0], total };
   }
 
   async createJob(job: any): Promise<Job> {

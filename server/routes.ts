@@ -546,6 +546,32 @@ export async function registerRoutes(
     }
   });
 
+  // 구인정보 (오늘 이후 승인된 일자리)
+  app.get("/api/jobs/staff/list", async (req, res) => {
+    try {
+      const limit = parseInt(req.query.limit as string) || 10;
+      const offset = parseInt(req.query.offset as string) || 0;
+      const result = await storage.getJobsStaff(limit, offset);
+      res.json({ jobs: result.jobs, total: result.total, limit, offset });
+    } catch (error) {
+      console.error("Get staff jobs error:", error);
+      res.status(500).json({ message: "구인 정보를 불러오는 중 오류가 발생했습니다." });
+    }
+  });
+
+  // 구직정보 (승인된 모든 일자리)
+  app.get("/api/jobs/seek/list", async (req, res) => {
+    try {
+      const limit = parseInt(req.query.limit as string) || 10;
+      const offset = parseInt(req.query.offset as string) || 0;
+      const result = await storage.getJobsSeek(limit, offset);
+      res.json({ jobs: result.jobs, total: result.total, limit, offset });
+    } catch (error) {
+      console.error("Get seek jobs error:", error);
+      res.status(500).json({ message: "구직 정보를 불러오는 중 오류가 발생했습니다." });
+    }
+  });
+
   app.get("/api/jobs/my/list", async (req, res) => {
     try {
       const userId = req.query.userId as string;
