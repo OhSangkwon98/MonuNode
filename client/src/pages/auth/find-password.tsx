@@ -363,7 +363,7 @@ export default function FindPassword() {
               className="flex-1"
               data-testid="button-close-find-password"
             >
-              닫기
+              로그인 페이지
             </Button>
             <Button 
               type="button"
