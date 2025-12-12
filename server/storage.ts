@@ -34,6 +34,8 @@ export interface IStorage {
   getJobsStaff(limit: number, offset: number): Promise<{ jobs: Job[], total: number }>;
   // 구직정보 (승인된 모든 일자리)
   getJobsSeek(limit: number, offset: number): Promise<{ jobs: Job[], total: number }>;
+  // 나의모누 (내가 선택한 일자리)
+  getJobsMy(userId: string, limit: number, offset: number): Promise<{ jobs: Job[], total: number }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -220,6 +222,26 @@ export class DatabaseStorage implements IStorage {
       SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job 
       WHERE status = 'A'
       ORDER BY wfdate DESC
+      LIMIT ${limit} OFFSET ${offset}
+    `);
+    // @ts-ignore
+    return { jobs: result[0], total };
+  }
+
+  async getJobsMy(userId: string, limit: number, offset: number): Promise<{ jobs: Job[], total: number }> {
+    const countResult = await db.execute(sql`
+      SELECT COUNT(*) as count FROM g5_job a
+      LEFT OUTER JOIN g5_work b ON a.idx = b.job
+      WHERE b.status IN ('S', 'R', 'O') AND b.userid = ${userId}
+    `);
+    // @ts-ignore
+    const total = countResult[0][0].count;
+    
+    const result = await db.execute(sql`
+      SELECT a.*, DATE_FORMAT(a.regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job a
+      LEFT OUTER JOIN g5_work b ON a.idx = b.job
+      WHERE b.status IN ('S', 'R', 'O') AND b.userid = ${userId}
+      ORDER BY a.wfdate DESC, a.idx DESC
       LIMIT ${limit} OFFSET ${offset}
     `);
     // @ts-ignore

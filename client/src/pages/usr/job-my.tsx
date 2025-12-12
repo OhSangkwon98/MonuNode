@@ -194,6 +194,8 @@ export default function UsrJobMy() {
     return '';
   };
 
+  const [totalJobs, setTotalJobs] = useState(0);
+
   useEffect(() => {
     const fetchJobs = async () => {
       if (!user?.mb_id) {
@@ -203,23 +205,19 @@ export default function UsrJobMy() {
       
       try {
         setLoading(true);
-        const response = await fetch(`/api/jobs/my/list?userId=${encodeURIComponent(user.mb_id)}`);
+        const savedCount = sessionStorage.getItem('job-my-count');
+        const initialLimit = savedCount ? Math.max(parseInt(savedCount), pageSize) : pageSize;
+        
+        const response = await fetch(`/api/jobs/my/list?userId=${encodeURIComponent(user.mb_id)}&limit=${initialLimit}&offset=0`);
         if (!response.ok) {
           throw new Error('나의 일을 불러올 수 없습니다.');
         }
-        const json = await response.json();
-        const data = json.jobs || [];
-        const sortedData = data.sort((a: Job, b: Job) => {
-          // 작업일(wfdate) desc
-          const aDate = a.wfdate || '';
-          const bDate = b.wfdate || '';
-          return bDate.localeCompare(aDate);
-        });
-        setJobs(sortedData);
-        const savedCount = sessionStorage.getItem('job-my-count');
-        const initialCount = savedCount ? Math.max(parseInt(savedCount), pageSize) : pageSize;
-        setDisplayedJobs(sortedData.slice(0, initialCount));
-        setHasMore(sortedData.length > initialCount);
+        const data = await response.json();
+        
+        setJobs(data.jobs);
+        setDisplayedJobs(data.jobs);
+        setTotalJobs(data.total);
+        setHasMore(data.jobs.length < data.total);
       } catch (err) {
         setError(err instanceof Error ? err.message : '오류가 발생했습니다.');
       } finally {
@@ -232,19 +230,27 @@ export default function UsrJobMy() {
     }
   }, [pageSize, refreshKey, user?.mb_id]);
 
-  const loadMore = useCallback(() => {
-    if (loadingMore || !hasMore) return;
+  const loadMore = useCallback(async () => {
+    if (loadingMore || !hasMore || !user?.mb_id) return;
     
     setLoadingMore(true);
-    const currentLength = displayedJobs.length;
-    const nextItems = jobs.slice(currentLength, currentLength + pageSize);
-    
-    setTimeout(() => {
-      setDisplayedJobs(prev => [...prev, ...nextItems]);
-      setHasMore(currentLength + nextItems.length < jobs.length);
+    try {
+      const currentLength = displayedJobs.length;
+      const response = await fetch(`/api/jobs/my/list?userId=${encodeURIComponent(user.mb_id)}&limit=${pageSize}&offset=${currentLength}`);
+      if (!response.ok) {
+        throw new Error('추가 데이터를 불러올 수 없습니다.');
+      }
+      const data = await response.json();
+      
+      setJobs(prev => [...prev, ...data.jobs]);
+      setDisplayedJobs(prev => [...prev, ...data.jobs]);
+      setHasMore(currentLength + data.jobs.length < totalJobs);
+    } catch (err) {
+      console.error('Load more error:', err);
+    } finally {
       setLoadingMore(false);
-    }, 300);
-  }, [displayedJobs.length, jobs, pageSize, loadingMore, hasMore]);
+    }
+  }, [displayedJobs.length, pageSize, loadingMore, hasMore, totalJobs, user?.mb_id]);
 
   useEffect(() => {
     if (observerRef.current) {

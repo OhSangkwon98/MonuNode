@@ -575,8 +575,15 @@ export async function registerRoutes(
   app.get("/api/jobs/my/list", async (req, res) => {
     try {
       const userId = req.query.userId as string;
-      const jobs = await storage.getJobsByMyWork(userId);
-      res.json({ jobs, total: jobs.length, limit: jobs.length, offset: 0 });
+      const limit = parseInt(req.query.limit as string) || 10;
+      const offset = parseInt(req.query.offset as string) || 0;
+      
+      if (!userId) {
+        return res.json({ jobs: [], total: 0, limit, offset });
+      }
+      
+      const result = await storage.getJobsMy(userId, limit, offset);
+      res.json({ jobs: result.jobs, total: result.total, limit, offset });
     } catch (error) {
       console.error("Get my jobs error:", error);
       res.status(500).json({ message: "나의 일을 불러오는 중 오류가 발생했습니다." });
