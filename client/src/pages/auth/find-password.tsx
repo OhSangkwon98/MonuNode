@@ -354,6 +354,27 @@ export default function FindPassword() {
               "비밀번호 변경"
             )}
           </Button>
+
+          <div className="flex gap-3">
+            <Button 
+              type="button"
+              onClick={() => setLocation('/usr/login')}
+              variant="outline"
+              className="flex-1"
+              data-testid="button-close-find-password"
+            >
+              닫기
+            </Button>
+            <Button 
+              type="button"
+              onClick={() => setStep('verify')}
+              variant="outline"
+              className="flex-1"
+              data-testid="button-back-to-verify-reset"
+            >
+              이전 단계
+            </Button>
+          </div>
         </form>
       </LoginLayout>
     );
