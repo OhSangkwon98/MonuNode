@@ -5,11 +5,75 @@ import { db } from "./db";
 import { sql } from "drizzle-orm";
 import { g5Member, g5Code, g5Job, g5Work } from "@shared/schema";
 
-// SMS 발송 함수 (모의 구현 - 실제 발송하지 않음)
+// SMS 발송 함수
+// SMS_MODE 환경변수: 'real' = 실제 Aligo SMS 발송, 그 외 = 모의 구현
 async function sendAligoSMS(receiver: string, msg: string): Promise<{ success: boolean; message: string }> {
-  // 모의 구현 모드 - 콘솔에 출력만 함
-  console.log(`[SMS Mock] 수신자: ${receiver}, 메시지: ${msg}`);
-  return { success: true, message: "SMS 발송 완료 (테스트 모드)" };
+  const smsMode = process.env.SMS_MODE || 'mock';
+  
+  // 모의 구현 모드 - 콘솔에 출력만 함 (현재 기본값)
+  if (smsMode !== 'real') {
+    console.log(`[SMS Mock] 수신자: ${receiver}, 메시지: ${msg}`);
+    return { success: true, message: "SMS 발송 완료 (테스트 모드)" };
+  }
+
+  // 실제 Aligo SMS 발송 (SMS_MODE=real 일 때 활성화)
+  const userId = process.env.ALIGO_USER_ID;
+  const apiKey = process.env.ALIGO_API_KEY;
+  const sender = process.env.ALIGO_SENDER || '01000000000';
+
+  if (!userId || !apiKey) {
+    console.log(`[SMS] Aligo 설정 없음 - 모의 모드로 전환`);
+    console.log(`[SMS Mock] 수신자: ${receiver}, 메시지: ${msg}`);
+    return { success: true, message: "SMS 발송 완료 (테스트 모드)" };
+  }
+
+  try {
+    const formData = new URLSearchParams();
+    formData.append('user_id', userId);
+    formData.append('key', apiKey);
+    formData.append('sender', sender);
+    formData.append('receiver', receiver);
+    formData.append('msg', msg);
+
+    const response = await fetch('https://apis.aligo.in/send/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: formData.toString(),
+    });
+
+    if (!response.ok) {
+      console.error('[Aligo SMS Error] HTTP Status:', response.status);
+      return { success: false, message: `SMS 발송 실패 (HTTP ${response.status})` };
+    }
+
+    const responseText = await response.text();
+    let result: any;
+    
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      const params = new URLSearchParams(responseText);
+      result = {
+        result_code: params.get('result_code') || '-1',
+        message: params.get('message') || responseText,
+      };
+    }
+    
+    console.log('[Aligo SMS Response]', result);
+
+    if (result.result_code === '1' || result.result_code === 1) {
+      return { success: true, message: "SMS 발송 완료" };
+    } else {
+      const errorMsg = result.message || "SMS 발송 실패";
+      console.error('[Aligo SMS Error]', errorMsg);
+      return { success: false, message: errorMsg };
+    }
+  } catch (error) {
+    console.error('[Aligo SMS Error]', error);
+    return { success: false, message: "SMS 발송 중 오류가 발생했습니다." };
+  }
 }
 
 async function seedDatabase() {
