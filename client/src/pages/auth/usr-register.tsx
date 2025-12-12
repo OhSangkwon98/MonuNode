@@ -330,23 +330,25 @@ export default function UsrRegister() {
                   disabled={isAuthRequested}
                 />
               </div>
-              <Button 
-                type="button"
-                onClick={form.handleSubmit(onAuthRequest)}
-                className="bg-blue-600 hover:bg-blue-700 px-4"
-                disabled={isLoading || isAuthRequested}
-                data-testid="button-send-auth"
-              >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  </>
-                ) : isAuthRequested ? (
-                  "인증요청중"
-                ) : (
-                  "인증요청"
-                )}
-              </Button>
+              {!isAuthVerified && (
+                <Button 
+                  type="button"
+                  onClick={form.handleSubmit(onAuthRequest)}
+                  className="bg-blue-600 hover:bg-blue-700 px-4"
+                  disabled={isLoading || isAuthRequested}
+                  data-testid="button-send-auth"
+                >
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    </>
+                  ) : isAuthRequested ? (
+                    "인증요청중"
+                  ) : (
+                    "인증요청"
+                  )}
+                </Button>
+              )}
             </div>
             {form.formState.errors.mb_hp && (
               <p className="text-sm text-destructive">{form.formState.errors.mb_hp.message}</p>
