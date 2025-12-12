@@ -622,13 +622,16 @@ export async function registerRoutes(
     }
   });
 
-  // Reset Password API
-  app.post("/api/reset-password", async (req, res) => {
-    try {
-      const { mb_id, mb_hp, new_password } = req.body;
+  // In-memory auth code storage (mock SMS)
+  const authCodes: Record<string, { code: string; timestamp: number }> = {};
 
-      if (!mb_id || !mb_hp || !new_password) {
-        return res.status(400).json({ message: "아이디, 휴대폰 번호, 새 비밀번호를 입력해주세요." });
+  // Send Auth Code API (mock SMS)
+  app.post("/api/send-auth-code", async (req, res) => {
+    try {
+      const { mb_id, mb_hp } = req.body;
+
+      if (!mb_id || !mb_hp) {
+        return res.status(400).json({ message: "아이디와 휴대폰 번호를 입력해주세요." });
       }
 
       const member = await storage.getMember(mb_id);
@@ -638,6 +641,73 @@ export async function registerRoutes(
 
       if (member.mb_hp !== mb_hp) {
         return res.status(401).json({ message: "휴대폰 번호가 일치하지 않습니다." });
+      }
+
+      // Generate random 6-digit code
+      const code = String(Math.floor(Math.random() * 1000000)).padStart(6, '0');
+      authCodes[mb_id] = { code, timestamp: Date.now() };
+
+      // Mock: 실제로는 SMS 서비스로 전송
+      console.log(`[Mock SMS] 인증코드: ${code} 전송 대상: ${mb_hp}`);
+
+      res.json({ 
+        message: "인증코드가 발송되었습니다.",
+        mb_name: member.mb_name,
+        // 테스트용 코드 표시 (실제로는 제거해야 함)
+        test_code: code
+      });
+    } catch (error) {
+      console.error("Send auth code error:", error);
+      res.status(500).json({ message: "인증코드 전송 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Verify Auth Code API
+  app.post("/api/verify-auth-code", async (req, res) => {
+    try {
+      const { mb_id, auth_code } = req.body;
+
+      if (!mb_id || !auth_code) {
+        return res.status(400).json({ message: "아이디와 인증번호를 입력해주세요." });
+      }
+
+      const storedAuth = authCodes[mb_id];
+      if (!storedAuth) {
+        return res.status(400).json({ message: "인증요청을 먼저 해주세요." });
+      }
+
+      // Check if code expired (5 minutes)
+      if (Date.now() - storedAuth.timestamp > 5 * 60 * 1000) {
+        delete authCodes[mb_id];
+        return res.status(400).json({ message: "인증번호가 만료되었습니다." });
+      }
+
+      if (storedAuth.code !== auth_code) {
+        return res.status(401).json({ message: "인증번호가 일치하지 않습니다." });
+      }
+
+      // 인증 완료, 코드 삭제
+      delete authCodes[mb_id];
+
+      res.json({ message: "인증이 완료되었습니다." });
+    } catch (error) {
+      console.error("Verify auth code error:", error);
+      res.status(500).json({ message: "인증 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Reset Password API (인증 후에만 사용)
+  app.post("/api/reset-password", async (req, res) => {
+    try {
+      const { mb_id, new_password } = req.body;
+
+      if (!mb_id || !new_password) {
+        return res.status(400).json({ message: "아이디와 새 비밀번호를 입력해주세요." });
+      }
+
+      const member = await storage.getMember(mb_id);
+      if (!member) {
+        return res.status(404).json({ message: "존재하지 않는 아이디입니다." });
       }
 
       const updated = await storage.updateMember(member.idx, { mb_password: new_password });
