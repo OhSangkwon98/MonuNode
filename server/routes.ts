@@ -5,6 +5,69 @@ import { db } from "./db";
 import { sql } from "drizzle-orm";
 import { g5Member, g5Code, g5Job, g5Work } from "@shared/schema";
 
+// Aligo SMS 발송 함수
+async function sendAligoSMS(receiver: string, msg: string): Promise<{ success: boolean; message: string }> {
+  const userId = process.env.ALIGO_USER_ID;
+  const apiKey = process.env.ALIGO_API_KEY;
+  const sender = process.env.ALIGO_SENDER || '01000000000';
+
+  if (!userId || !apiKey) {
+    console.log(`[SMS Mock] 수신자: ${receiver}, 메시지: ${msg}`);
+    return { success: true, message: "SMS 발송 완료 (테스트 모드)" };
+  }
+
+  try {
+    const formData = new URLSearchParams();
+    formData.append('user_id', userId);
+    formData.append('key', apiKey);
+    formData.append('sender', sender);
+    formData.append('receiver', receiver);
+    formData.append('msg', msg);
+
+    const response = await fetch('https://apis.aligo.in/send/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: formData.toString(),
+    });
+
+    if (!response.ok) {
+      console.error('[Aligo SMS Error] HTTP Status:', response.status);
+      return { success: false, message: `SMS 발송 실패 (HTTP ${response.status})` };
+    }
+
+    // Aligo는 기본적으로 form-encoded 응답을 반환
+    // JSON 파싱 시도, 실패하면 텍스트로 파싱
+    const responseText = await response.text();
+    let result: any;
+    
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      // form-encoded 응답 파싱
+      const params = new URLSearchParams(responseText);
+      result = {
+        result_code: params.get('result_code') || '-1',
+        message: params.get('message') || responseText,
+      };
+    }
+    
+    console.log('[Aligo SMS Response]', result);
+
+    if (result.result_code === '1' || result.result_code === 1) {
+      return { success: true, message: "SMS 발송 완료" };
+    } else {
+      const errorMsg = result.message || "SMS 발송 실패";
+      console.error('[Aligo SMS Error]', errorMsg);
+      return { success: false, message: errorMsg };
+    }
+  } catch (error) {
+    console.error('[Aligo SMS Error]', error);
+    return { success: false, message: "SMS 발송 중 오류가 발생했습니다." };
+  }
+}
+
 async function seedDatabase() {
   try {
     // Check if table exists (simple check by trying to count)
@@ -647,14 +710,18 @@ export async function registerRoutes(
       const code = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
       authCodes[mb_id] = { code, timestamp: Date.now() };
 
-      // Mock: 실제로는 SMS 서비스로 전송
-      console.log(`[Mock SMS] 인증코드: ${code} 전송 대상: ${mb_hp}`);
+      // Aligo SMS 발송
+      const smsResult = await sendAligoSMS(mb_hp, `[모누] 인증번호: ${code}`);
+      console.log(`[SMS] 인증코드: ${code} 전송 대상: ${mb_hp}, 결과: ${smsResult.message}`);
+
+      if (!smsResult.success) {
+        delete authCodes[mb_id];
+        return res.status(502).json({ message: smsResult.message });
+      }
 
       res.json({ 
         message: "인증코드가 발송되었습니다.",
         mb_name: member.mb_name,
-        // 테스트용 코드 표시 (실제로는 제거해야 함)
-        test_code: code
       });
     } catch (error) {
       console.error("Send auth code error:", error);
@@ -728,12 +795,17 @@ export async function registerRoutes(
       const code = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
       authCodes[mb_hp] = { code, timestamp: Date.now() };
 
-      // Mock: 실제로는 SMS 서비스로 전송
-      console.log(`[Mock SMS - Register] 인증코드: ${code} 전송 대상: ${mb_hp}`);
+      // Aligo SMS 발송
+      const smsResult = await sendAligoSMS(mb_hp, `[모누] 인증번호: ${code}`);
+      console.log(`[SMS - Register] 인증코드: ${code} 전송 대상: ${mb_hp}, 결과: ${smsResult.message}`);
+
+      if (!smsResult.success) {
+        delete authCodes[mb_hp];
+        return res.status(502).json({ message: smsResult.message });
+      }
 
       res.json({ 
         message: "인증코드가 발송되었습니다.",
-        test_code: code
       });
     } catch (error) {
       console.error("Send auth code error:", error);
