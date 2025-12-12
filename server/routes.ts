@@ -555,5 +555,103 @@ export async function registerRoutes(
     }
   });
 
+  // Registration API
+  app.post("/api/register", async (req, res) => {
+    try {
+      const { mb_id, mb_password, mb_name, mb_hp, mb_personid, mb_sex } = req.body;
+
+      if (!mb_id || !mb_password || !mb_name || !mb_hp || !mb_personid) {
+        return res.status(400).json({ message: "필수 정보를 모두 입력해주세요." });
+      }
+
+      // Check if ID already exists
+      const existingMember = await storage.getMember(mb_id);
+      if (existingMember) {
+        return res.status(409).json({ message: "이미 사용 중인 아이디입니다." });
+      }
+
+      const member = await storage.createMember({
+        ...req.body,
+        mb_nick: mb_name,
+        mb_type: 'U',
+        mb_datetime: new Date(),
+        mb_appr: 'N',
+        mb_level: '5.00',
+        mb_country: 'L',
+        mb_zip: '',
+        mb_addr1: '',
+        mb_addr2: '',
+        mb_sigungu: '',
+        mb_leave: '',
+        mb_comid: '',
+        mb_bank: '',
+        mb_bankno: '',
+        mb_bankuser: '',
+        mb_adv: '',
+        mb_adv_etc: '',
+        mb_wrkcnt: 0,
+      });
+
+      res.status(201).json({ message: "회원가입이 완료되었습니다.", member });
+    } catch (error) {
+      console.error("Registration error:", error);
+      res.status(500).json({ message: "회원가입 처리 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Find ID API
+  app.post("/api/find-id", async (req, res) => {
+    try {
+      const { mb_name, mb_hp } = req.body;
+
+      if (!mb_name || !mb_hp) {
+        return res.status(400).json({ message: "이름과 휴대폰 번호를 입력해주세요." });
+      }
+
+      const members = await storage.getAllMembers();
+      const member = members.find(m => m.mb_name === mb_name && m.mb_hp === mb_hp);
+
+      if (!member) {
+        return res.status(404).json({ message: "일치하는 회원 정보가 없습니다." });
+      }
+
+      res.json({ mb_id: member.mb_id });
+    } catch (error) {
+      console.error("Find ID error:", error);
+      res.status(500).json({ message: "아이디 찾기 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Reset Password API
+  app.post("/api/reset-password", async (req, res) => {
+    try {
+      const { mb_id, mb_hp, new_password } = req.body;
+
+      if (!mb_id || !mb_hp || !new_password) {
+        return res.status(400).json({ message: "아이디, 휴대폰 번호, 새 비밀번호를 입력해주세요." });
+      }
+
+      const member = await storage.getMember(mb_id);
+      if (!member) {
+        return res.status(404).json({ message: "존재하지 않는 아이디입니다." });
+      }
+
+      if (member.mb_hp !== mb_hp) {
+        return res.status(401).json({ message: "휴대폰 번호가 일치하지 않습니다." });
+      }
+
+      const updated = await storage.updateMember(member.idx, { mb_password: new_password });
+
+      if (!updated) {
+        return res.status(500).json({ message: "비밀번호 변경에 실패했습니다." });
+      }
+
+      res.json({ message: "비밀번호가 변경되었습니다." });
+    } catch (error) {
+      console.error("Reset password error:", error);
+      res.status(500).json({ message: "비밀번호 변경 중 오류가 발생했습니다." });
+    }
+  });
+
   return httpServer;
 }

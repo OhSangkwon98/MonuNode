@@ -10,6 +10,9 @@ import { useEffect } from "react";
 // Pages
 import AdmLogin from "@/pages/auth/adm-login";
 import UsrLogin from "@/pages/auth/usr-login";
+import UsrRegister from "@/pages/auth/usr-register";
+import FindId from "@/pages/auth/find-id";
+import FindPassword from "@/pages/auth/find-password";
 import AdmDashboard from "@/pages/adm/dashboard";
 import AdmLinkCode from "@/pages/adm/link-code";
 import AdmLinkMember from "@/pages/adm/link-member";
@@ -46,6 +49,9 @@ function Router() {
       
       <Route path="/adm/login" component={AdmLogin} />
       <Route path="/usr/login" component={UsrLogin} />
+      <Route path="/usr/register" component={UsrRegister} />
+      <Route path="/find-id" component={FindId} />
+      <Route path="/find-password" component={FindPassword} />
       
       <Route path="/adm/dashboard" component={AdmDashboard} />
       <Route path="/adm/link-code" component={AdmLinkCode} />

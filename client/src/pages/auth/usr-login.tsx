@@ -207,33 +207,27 @@ export default function UsrLogin() {
         <div className="flex flex-wrap gap-3 justify-center text-xs sm:text-sm">
           <button
             type="button"
-            onClick={() => toast({
-              title: "준비 중입니다",
-              description: "회원가입 페이지는 준비 중입니다."
-            })}
+            onClick={() => setLocation('/usr/register')}
             className="text-blue-600 hover:underline"
+            data-testid="link-register"
           >
             회원가입
           </button>
           <span className="text-gray-300">|</span>
           <button
             type="button"
-            onClick={() => toast({
-              title: "준비 중입니다",
-              description: "아이디 찾기는 준비 중입니다."
-            })}
+            onClick={() => setLocation('/find-id')}
             className="text-blue-600 hover:underline"
+            data-testid="link-find-id"
           >
             아이디 찾기
           </button>
           <span className="text-gray-300">|</span>
           <button
             type="button"
-            onClick={() => toast({
-              title: "준비 중입니다",
-              description: "비밀번호 찾기는 준비 중입니다."
-            })}
+            onClick={() => setLocation('/find-password')}
             className="text-blue-600 hover:underline"
+            data-testid="link-find-password"
           >
             비밀번호 찾기
           </button>
