@@ -643,8 +643,8 @@ export async function registerRoutes(
         return res.status(401).json({ message: "휴대폰 번호가 일치하지 않습니다." });
       }
 
-      // Generate random 6-digit code
-      const code = String(Math.floor(Math.random() * 1000000)).padStart(6, '0');
+      // Generate random 4-digit code
+      const code = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
       authCodes[mb_id] = { code, timestamp: Date.now() };
 
       // Mock: 실제로는 SMS 서비스로 전송
@@ -688,6 +688,72 @@ export async function registerRoutes(
 
       // 인증 완료, 코드 삭제
       delete authCodes[mb_id];
+
+      res.json({ message: "인증이 완료되었습니다." });
+    } catch (error) {
+      console.error("Verify auth code error:", error);
+      res.status(500).json({ message: "인증 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Registration: Send Auth Code API
+  app.post("/api/register/send-auth-code", async (req, res) => {
+    try {
+      const { mb_id, mb_hp } = req.body;
+
+      if (!mb_id || !mb_hp) {
+        return res.status(400).json({ message: "아이디와 휴대폰 번호를 입력해주세요." });
+      }
+
+      // Check if ID already exists
+      const existingMember = await storage.getMember(mb_id);
+      if (existingMember) {
+        return res.status(409).json({ message: "이미 사용 중인 아이디입니다." });
+      }
+
+      // Generate random 4-digit code
+      const code = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+      authCodes[mb_hp] = { code, timestamp: Date.now() };
+
+      // Mock: 실제로는 SMS 서비스로 전송
+      console.log(`[Mock SMS - Register] 인증코드: ${code} 전송 대상: ${mb_hp}`);
+
+      res.json({ 
+        message: "인증코드가 발송되었습니다.",
+        test_code: code
+      });
+    } catch (error) {
+      console.error("Send auth code error:", error);
+      res.status(500).json({ message: "인증코드 전송 중 오류가 발생했습니다." });
+    }
+  });
+
+  // Registration: Verify Auth Code API
+  app.post("/api/register/verify-auth-code", async (req, res) => {
+    try {
+      const { mb_hp, auth_code } = req.body;
+
+      if (!mb_hp || !auth_code) {
+        return res.status(400).json({ message: "휴대폰 번호와 인증번호를 입력해주세요." });
+      }
+
+      const storedAuth = authCodes[mb_hp];
+      if (!storedAuth) {
+        return res.status(400).json({ message: "인증요청을 먼저 해주세요." });
+      }
+
+      // Check if code expired (5 minutes)
+      if (Date.now() - storedAuth.timestamp > 5 * 60 * 1000) {
+        delete authCodes[mb_hp];
+        return res.status(400).json({ message: "인증번호가 만료되었습니다." });
+      }
+
+      if (storedAuth.code !== auth_code) {
+        return res.status(401).json({ message: "인증번호가 일치하지 않습니다." });
+      }
+
+      // 인증 완료
+      delete authCodes[mb_hp];
 
       res.json({ message: "인증이 완료되었습니다." });
     } catch (error) {

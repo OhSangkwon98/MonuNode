@@ -16,7 +16,7 @@ const verifySchema = z.object({
 });
 
 const authCodeSchema = z.object({
-  auth_code: z.string().length(6, "인증번호는 6자리입니다."),
+  auth_code: z.string().length(4, "인증번호는 4자리입니다."),
 });
 
 const newPasswordSchema = z.object({
@@ -261,11 +261,11 @@ export default function FindPassword() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="auth_code" className="text-sm font-medium">인증번호 (6자리) *</Label>
+            <Label htmlFor="auth_code" className="text-sm font-medium">인증번호 (4자리) *</Label>
             <Input
               id="auth_code"
-              placeholder="000000"
-              maxLength={6}
+              placeholder="0000"
+              maxLength={4}
               {...authCodeForm.register("auth_code")}
               data-testid="input-auth_code"
             />
