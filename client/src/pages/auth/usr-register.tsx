@@ -55,6 +55,7 @@ export default function UsrRegister() {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [isAuthRequested, setIsAuthRequested] = useState(false);
+  const [isAuthVerified, setIsAuthVerified] = useState(false);
   const [step, setStep] = useState<'info' | 'complete'>('info');
   const [formData, setFormData] = useState<Partial<RegisterFormValues>>();
 
@@ -123,12 +124,11 @@ export default function UsrRegister() {
     }
   };
 
-  // 인증번호 검증 및 회원가입
+  // 인증번호 검증만 수행
   const onAuthSubmit = async (data: AuthCodeFormValues) => {
     setIsLoading(true);
     
     try {
-      // 인증번호 검증
       const verifyResponse = await fetch('/api/register/verify-auth-code', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -143,7 +143,27 @@ export default function UsrRegister() {
         throw new Error(error.message || '인증번호가 일치하지 않습니다.');
       }
 
-      // 회원가입
+      setIsAuthVerified(true);
+      toast({
+        title: "인증 성공",
+        description: "인증이 완료되었습니다. 회원가입 버튼을 클릭해주세요.",
+      });
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "인증 실패",
+        description: error.message,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // 회원가입 수행
+  const onRegisterSubmit = async () => {
+    setIsLoading(true);
+    
+    try {
       const registerResponse = await fetch('/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -188,7 +208,7 @@ export default function UsrRegister() {
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "실패",
+        title: "회원가입 실패",
         description: error.message,
       });
     } finally {
@@ -278,6 +298,25 @@ export default function UsrRegister() {
           </div>
 
           <div className="space-y-2">
+            <Label htmlFor="mb_personid" className="text-sm font-medium">주민번호 *</Label>
+            <div className="relative">
+              <FileText className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+              <Input
+                id="mb_personid"
+                placeholder="13자리 숫자"
+                className="pl-9"
+                maxLength={13}
+                {...form.register("mb_personid")}
+                data-testid="input-mb_personid"
+                disabled={isAuthRequested}
+              />
+            </div>
+            {form.formState.errors.mb_personid && (
+              <p className="text-sm text-destructive">{form.formState.errors.mb_personid.message}</p>
+            )}
+          </div>
+
+          <div className="space-y-2">
             <Label htmlFor="mb_hp" className="text-sm font-medium">휴대폰번호 *</Label>
             <div className="flex gap-2">
               <div className="relative flex-1">
@@ -314,7 +353,7 @@ export default function UsrRegister() {
             )}
           </div>
 
-          {isAuthRequested && (
+          {isAuthRequested && !isAuthVerified && (
             <div className="flex gap-2">
               <div className="relative flex-1">
                 <Input
@@ -349,25 +388,6 @@ export default function UsrRegister() {
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="mb_personid" className="text-sm font-medium">주민번호 *</Label>
-            <div className="relative">
-              <FileText className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <Input
-                id="mb_personid"
-                placeholder="13자리 숫자"
-                className="pl-9"
-                maxLength={13}
-                {...form.register("mb_personid")}
-                data-testid="input-mb_personid"
-                disabled={isAuthRequested}
-              />
-            </div>
-            {form.formState.errors.mb_personid && (
-              <p className="text-sm text-destructive">{form.formState.errors.mb_personid.message}</p>
-            )}
-          </div>
-
-          <div className="space-y-2">
             <Label htmlFor="mb_sex" className="text-sm font-medium">성별 *</Label>
             <select
               id="mb_sex"
@@ -385,10 +405,6 @@ export default function UsrRegister() {
           </div>
 
           {!isAuthRequested && (
-            <></>
-          )}
-
-          {!isAuthRequested && (
             <div className="text-center text-sm">
               <span className="text-slate-500">이미 계정이 있으신가요? </span>
               <button
@@ -400,6 +416,25 @@ export default function UsrRegister() {
                 로그인
               </button>
             </div>
+          )}
+
+          {isAuthVerified && (
+            <Button 
+              type="button"
+              onClick={onRegisterSubmit}
+              className="w-full bg-green-600 hover:bg-green-700"
+              disabled={isLoading}
+              data-testid="button-register-submit"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  가입 중...
+                </>
+              ) : (
+                "회원가입"
+              )}
+            </Button>
           )}
         </form>
       </LoginLayout>
