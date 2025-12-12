@@ -196,9 +196,14 @@ export default function UsrJobMy() {
 
   useEffect(() => {
     const fetchJobs = async () => {
+      if (!user?.mb_id) {
+        setLoading(false);
+        return;
+      }
+      
       try {
         setLoading(true);
-        const response = await fetch(`/api/jobs/my/list`);
+        const response = await fetch(`/api/jobs/my/list?userId=${encodeURIComponent(user.mb_id)}`);
         if (!response.ok) {
           throw new Error('나의 일을 불러올 수 없습니다.');
         }
@@ -225,7 +230,7 @@ export default function UsrJobMy() {
     if (pageSize > 0) {
       fetchJobs();
     }
-  }, [pageSize, refreshKey]);
+  }, [pageSize, refreshKey, user?.mb_id]);
 
   const loadMore = useCallback(() => {
     if (loadingMore || !hasMore) return;
