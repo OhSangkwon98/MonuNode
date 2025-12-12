@@ -699,16 +699,29 @@ export async function registerRoutes(
   // Registration: Send Auth Code API
   app.post("/api/register/send-auth-code", async (req, res) => {
     try {
-      const { mb_id, mb_hp } = req.body;
+      const { mb_id, mb_hp, mb_personid } = req.body;
 
-      if (!mb_id || !mb_hp) {
-        return res.status(400).json({ message: "아이디와 휴대폰 번호를 입력해주세요." });
+      if (!mb_id || !mb_hp || !mb_personid) {
+        return res.status(400).json({ message: "아이디, 휴대폰 번호, 주민번호를 입력해주세요." });
       }
 
       // Check if ID already exists
-      const existingMember = await storage.getMember(mb_id);
-      if (existingMember) {
+      const existingById = await storage.getMember(mb_id);
+      if (existingById) {
         return res.status(409).json({ message: "이미 사용 중인 아이디입니다." });
+      }
+
+      // Check if phone number already exists
+      const allMembers = await storage.getAllMembers();
+      const existingByHp = allMembers.find(m => m.mb_hp === mb_hp);
+      if (existingByHp) {
+        return res.status(409).json({ message: "이미 등록된 휴대폰 번호입니다." });
+      }
+
+      // Check if person ID already exists
+      const existingByPersonId = allMembers.find(m => m.mb_personid === mb_personid);
+      if (existingByPersonId) {
+        return res.status(409).json({ message: "이미 등록된 주민번호입니다." });
       }
 
       // Generate random 4-digit code

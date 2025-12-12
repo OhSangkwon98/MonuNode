@@ -54,7 +54,8 @@ export default function UsrRegister() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  const [step, setStep] = useState<'info' | 'auth' | 'complete'>('info');
+  const [isAuthRequested, setIsAuthRequested] = useState(false);
+  const [step, setStep] = useState<'info' | 'complete'>('info');
   const [formData, setFormData] = useState<Partial<RegisterFormValues>>();
 
   const form = useForm<RegisterFormValues>({
@@ -84,8 +85,8 @@ export default function UsrRegister() {
     }
   };
 
-  // Step 1: 기본정보 입력 및 SMS 인증요청
-  const onInfoSubmit = async (data: RegisterFormValues) => {
+  // 인증요청: 휴대폰/주민번호 중복 체크 및 SMS 발송
+  const onAuthRequest = async (data: RegisterFormValues) => {
     setIsLoading(true);
     
     try {
@@ -95,6 +96,7 @@ export default function UsrRegister() {
         body: JSON.stringify({
           mb_id: data.mb_id,
           mb_hp: data.mb_hp,
+          mb_personid: data.mb_personid,
         }),
       });
 
@@ -104,7 +106,7 @@ export default function UsrRegister() {
       }
 
       setFormData(data);
-      setStep('auth');
+      setIsAuthRequested(true);
       
       toast({
         title: "인증번호 전송 완료",
@@ -121,7 +123,7 @@ export default function UsrRegister() {
     }
   };
 
-  // Step 2: 인증번호 검증 및 회원가입
+  // 인증번호 검증 및 회원가입
   const onAuthSubmit = async (data: AuthCodeFormValues) => {
     setIsLoading(true);
     
@@ -194,7 +196,7 @@ export default function UsrRegister() {
     }
   };
 
-  // Step 1: 기본정보 입력
+  // Step 1: 기본정보 입력 + 인증번호 입력
   if (step === 'info') {
     return (
       <LoginLayout 
@@ -202,7 +204,7 @@ export default function UsrRegister() {
         subtitle="새로운 계정을 생성하세요."
         type="user"
       >
-        <form onSubmit={form.handleSubmit(onInfoSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(onAuthRequest)} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="mb_id" className="text-sm font-medium">아이디 *</Label>
             <div className="relative">
@@ -214,6 +216,7 @@ export default function UsrRegister() {
                 onCompositionEnd={(e) => handleCompositionEnd(e, 'mb_id')}
                 {...form.register("mb_id")}
                 data-testid="input-mb_id"
+                disabled={isAuthRequested}
               />
             </div>
             {form.formState.errors.mb_id && (
@@ -233,6 +236,7 @@ export default function UsrRegister() {
                 onCompositionEnd={(e) => handleCompositionEnd(e, 'mb_password')}
                 {...form.register("mb_password")}
                 data-testid="input-mb_password"
+                disabled={isAuthRequested}
               />
             </div>
             {form.formState.errors.mb_password && (
@@ -251,6 +255,7 @@ export default function UsrRegister() {
                 className="pl-9"
                 {...form.register("mb_password_confirm")}
                 data-testid="input-mb_password_confirm"
+                disabled={isAuthRequested}
               />
             </div>
             {form.formState.errors.mb_password_confirm && (
@@ -265,6 +270,7 @@ export default function UsrRegister() {
               placeholder="이름"
               {...form.register("mb_name")}
               data-testid="input-mb_name"
+              disabled={isAuthRequested}
             />
             {form.formState.errors.mb_name && (
               <p className="text-sm text-destructive">{form.formState.errors.mb_name.message}</p>
@@ -281,6 +287,7 @@ export default function UsrRegister() {
                 className="pl-9"
                 {...form.register("mb_hp")}
                 data-testid="input-mb_hp"
+                disabled={isAuthRequested}
               />
             </div>
             {form.formState.errors.mb_hp && (
@@ -299,6 +306,7 @@ export default function UsrRegister() {
                 maxLength={13}
                 {...form.register("mb_personid")}
                 data-testid="input-mb_personid"
+                disabled={isAuthRequested}
               />
             </div>
             {form.formState.errors.mb_personid && (
@@ -310,9 +318,10 @@ export default function UsrRegister() {
             <Label htmlFor="mb_sex" className="text-sm font-medium">성별 *</Label>
             <select
               id="mb_sex"
-              className="w-full px-3 py-2 border border-input rounded-md bg-background text-foreground"
+              className="w-full px-3 py-2 border border-input rounded-md bg-background text-foreground disabled:opacity-50 disabled:cursor-not-allowed"
               {...form.register("mb_sex")}
               data-testid="select-mb_sex"
+              disabled={isAuthRequested}
             >
               <option value="M">남성</option>
               <option value="F">여성</option>
@@ -322,87 +331,83 @@ export default function UsrRegister() {
             )}
           </div>
 
-          <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={isLoading} data-testid="button-send-auth">
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                인증 중...
-              </>
-            ) : (
-              "인증요청"
-            )}
-          </Button>
+          {!isAuthRequested ? (
+            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={isLoading} data-testid="button-send-auth">
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  인증 중...
+                </>
+              ) : (
+                "인증요청"
+              )}
+            </Button>
+          ) : (
+            <div className="space-y-2">
+              <Label htmlFor="auth_code" className="text-sm font-medium">인증번호 (4자리) *</Label>
+              <Input
+                id="auth_code"
+                placeholder="0000"
+                maxLength={4}
+                {...authCodeForm.register("auth_code")}
+                data-testid="input-auth_code-register"
+              />
+              {authCodeForm.formState.errors.auth_code && (
+                <p className="text-sm text-destructive">{authCodeForm.formState.errors.auth_code.message}</p>
+              )}
+              
+              <div className="flex gap-2">
+                <Button 
+                  type="button"
+                  onClick={authCodeForm.handleSubmit(onAuthSubmit)}
+                  className="flex-1 bg-blue-600 hover:bg-blue-700"
+                  disabled={isLoading}
+                  data-testid="button-verify-auth-register"
+                >
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      가입 중...
+                    </>
+                  ) : (
+                    "인증"
+                  )}
+                </Button>
+                <Button 
+                  type="button"
+                  onClick={() => {
+                    setIsAuthRequested(false);
+                    authCodeForm.reset();
+                  }}
+                  variant="outline"
+                  className="flex-1"
+                  data-testid="button-reset-auth"
+                >
+                  취소
+                </Button>
+              </div>
+            </div>
+          )}
 
-          <div className="text-center text-sm">
-            <span className="text-slate-500">이미 계정이 있으신가요? </span>
-            <button
-              type="button"
-              onClick={() => setLocation('/usr/login')}
-              className="text-blue-600 hover:underline font-medium"
-              data-testid="link-to-login"
-            >
-              로그인
-            </button>
-          </div>
+          {!isAuthRequested && (
+            <div className="text-center text-sm">
+              <span className="text-slate-500">이미 계정이 있으신가요? </span>
+              <button
+                type="button"
+                onClick={() => setLocation('/usr/login')}
+                className="text-blue-600 hover:underline font-medium"
+                data-testid="link-to-login"
+              >
+                로그인
+              </button>
+            </div>
+          )}
         </form>
       </LoginLayout>
     );
   }
 
-  // Step 2: 인증번호 입력
-  if (step === 'auth') {
-    return (
-      <LoginLayout 
-        title="휴대폰 인증"
-        subtitle={`${formData?.mb_hp}(으)로 발송된 인증번호를 입력해주세요.`}
-        type="user"
-      >
-        <form onSubmit={authCodeForm.handleSubmit(onAuthSubmit)} className="space-y-4">
-          <div className="bg-blue-50 p-4 rounded-lg space-y-2">
-            <p className="text-sm text-slate-600"><strong>이름:</strong> {formData?.mb_name}</p>
-            <p className="text-sm text-slate-600"><strong>아이디:</strong> {formData?.mb_id}</p>
-            <p className="text-sm text-slate-600"><strong>휴대폰:</strong> {formData?.mb_hp}</p>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="auth_code" className="text-sm font-medium">인증번호 (4자리) *</Label>
-            <Input
-              id="auth_code"
-              placeholder="0000"
-              maxLength={4}
-              {...authCodeForm.register("auth_code")}
-              data-testid="input-auth_code-register"
-            />
-            {authCodeForm.formState.errors.auth_code && (
-              <p className="text-sm text-destructive">{authCodeForm.formState.errors.auth_code.message}</p>
-            )}
-          </div>
-
-          <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={isLoading} data-testid="button-verify-auth-register">
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                가입 중...
-              </>
-            ) : (
-              "인증 및 회원가입"
-            )}
-          </Button>
-
-          <button
-            type="button"
-            onClick={() => setStep('info')}
-            className="w-full text-blue-600 hover:underline text-sm"
-            data-testid="button-back-to-info"
-          >
-            이전 단계로
-          </button>
-        </form>
-      </LoginLayout>
-    );
-  }
-
-  // Step 3: 완료
+  // Step 2: 완료
   return (
     <LoginLayout 
       title="회원가입 완료"
