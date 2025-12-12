@@ -152,6 +152,7 @@ async function seedDatabase() {
       CREATE TABLE IF NOT EXISTS \`g5_work\` (
         \`idx\` int(11) NOT NULL AUTO_INCREMENT COMMENT '자동생성 idx',
         \`job\` int(11) NOT NULL DEFAULT '0' COMMENT '구인 idx',
+        \`userid\` varchar(50) NOT NULL DEFAULT '' COMMENT '신청자 아이디',
         \`status\` varchar(1) NOT NULL DEFAULT '' COMMENT '상태 S(신청),R(수락),O(거절)',
         PRIMARY KEY (\`idx\`)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -547,7 +548,8 @@ export async function registerRoutes(
 
   app.get("/api/jobs/my/list", async (req, res) => {
     try {
-      const jobs = await storage.getJobsByMyWork();
+      const userId = req.query.userId as string;
+      const jobs = await storage.getJobsByMyWork(userId);
       res.json({ jobs, total: jobs.length, limit: jobs.length, offset: 0 });
     } catch (error) {
       console.error("Get my jobs error:", error);
