@@ -226,7 +226,7 @@ export default function UsrJobStaff() {
 
         {!loading && !error && displayedJobs.length === 0 && (
           <div className="bg-white p-8 rounded-lg shadow-sm text-center text-slate-500">
-            <p>구인 정보가 없습니다.</p>
+            <p>등록된 자료가 없습니다.</p>
           </div>
         )}
 
@@ -301,9 +301,6 @@ export default function UsrJobStaff() {
                   <Loader2 className="h-5 w-5 animate-spin" />
                   <span>불러오는 중...</span>
                 </div>
-              )}
-              {!hasMore && displayedJobs.length > 0 && (
-                <p className="text-slate-400 text-sm">모든 구인 정보를 불러왔습니다.</p>
               )}
             </div>
           </div>
