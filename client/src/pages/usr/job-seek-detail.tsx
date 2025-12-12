@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useAuth } from '@/lib/auth';
 import { useParams } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,6 +14,7 @@ import type { Job } from '@shared/schema';
 import UsrJobLayout from './components/usr-job-layout';
 
 export default function UsrJobSeekDetail() {
+  const { user } = useAuth();
   const params = useParams<{ idx: string }>();
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(true);
@@ -93,7 +95,8 @@ export default function UsrJobSeekDetail() {
   const fetchJobDetail = async (idx: string) => {
     try {
       setLoading(true);
-      const response = await fetch(`/api/jobs/${idx}`);
+      const userId = user?.mb_id ? `?userId=${encodeURIComponent(user.mb_id)}` : '';
+      const response = await fetch(`/api/jobs/${idx}${userId}`);
       if (!response.ok) {
         throw new Error('구인 정보를 불러올 수 없습니다.');
       }

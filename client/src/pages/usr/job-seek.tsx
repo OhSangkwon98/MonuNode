@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { 
   MapPin,
@@ -11,6 +12,7 @@ import type { Job } from '@shared/schema';
 import UsrJobLayout from './components/usr-job-layout';
 
 export default function UsrJobSeek() {
+  const { user } = useAuth();
   const [, setLocation] = useLocation();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [displayedJobs, setDisplayedJobs] = useState<Job[]>([]);
@@ -135,7 +137,8 @@ export default function UsrJobSeek() {
     const fetchJobs = async () => {
       try {
         setLoading(true);
-        const response = await fetch('/api/jobs?limit=500&offset=0');
+        const userId = user?.mb_id ? `&userId=${encodeURIComponent(user.mb_id)}` : '';
+        const response = await fetch(`/api/jobs?limit=500&offset=0${userId}`);
         if (!response.ok) {
           throw new Error('구직 정보를 불러올 수 없습니다.');
         }
