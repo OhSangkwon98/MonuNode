@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { ArrowLeft, Navigation, CheckCircle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { Job } from "@shared/schema";
 import UsrJobLayout from "./components/usr-job-layout";
 
@@ -154,36 +154,6 @@ export default function UsrJobSeekDetail() {
           >
             <ArrowLeft size={16} className="mr-1" />
             뒤로
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              /* TODO: 일선택 기능 */
-            }}
-          >
-            <CheckCircle size={16} className="mr-1" />
-            일선택
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              if (job?.latitude && job?.longitude) {
-                window.open(
-                  `https://map.kakao.com/link/to/${encodeURIComponent(job.addr1 || "목적지")},${job.latitude},${job.longitude}`,
-                  "_blank"
-                );
-              } else if (job?.addr1) {
-                window.open(
-                  `https://map.kakao.com/link/search/${encodeURIComponent(job.addr1)}`,
-                  "_blank"
-                );
-              }
-            }}
-          >
-            <Navigation size={16} className="mr-1" />
-            길찾기
           </Button>
         </div>
 
