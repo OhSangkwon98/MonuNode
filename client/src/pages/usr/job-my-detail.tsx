@@ -155,36 +155,6 @@ export default function UsrJobMyDetail() {
             <ArrowLeft size={16} className="mr-1" />
             뒤로
           </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              /* TODO: 일선택 기능 */
-            }}
-          >
-            <CheckCircle size={16} className="mr-1" />
-            일선택
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              if (job?.latitude && job?.longitude) {
-                window.open(
-                  `https://map.kakao.com/link/to/${encodeURIComponent(job.addr1 || "목적지")},${job.latitude},${job.longitude}`,
-                  "_blank"
-                );
-              } else if (job?.addr1) {
-                window.open(
-                  `https://map.kakao.com/link/search/${encodeURIComponent(job.addr1)}`,
-                  "_blank"
-                );
-              }
-            }}
-          >
-            <Navigation size={16} className="mr-1" />
-            길찾기
-          </Button>
         </div>
 
         {loading && (
@@ -235,9 +205,31 @@ export default function UsrJobMyDetail() {
                 <div className="w-[25%]">
                   <Label className="text-slate-500">도착지</Label>
                 </div>
-                <div className="w-[75%]">
-                  <span data-testid="job-detail-addr1">{job.addr1}</span>
-                  {job.addr2 && <span className="ml-2">{job.addr2}</span>}
+                <div className="w-[75%] flex items-center justify-between">
+                  <div>
+                    <span data-testid="job-detail-addr1">{job.addr1}</span>
+                    {job.addr2 && <span className="ml-2">{job.addr2}</span>}
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      if (job?.latitude && job?.longitude) {
+                        window.open(
+                          `https://map.kakao.com/link/to/${encodeURIComponent(job.addr1 || "목적지")},${job.latitude},${job.longitude}`,
+                          "_blank"
+                        );
+                      } else if (job?.addr1) {
+                        window.open(
+                          `https://map.kakao.com/link/search/${encodeURIComponent(job.addr1)}`,
+                          "_blank"
+                        );
+                      }
+                    }}
+                  >
+                    <Navigation size={16} className="mr-1" />
+                    길찾기
+                  </Button>
                 </div>
               </div>
 
