@@ -236,7 +236,7 @@ export default function UsrJobSeek() {
               <div 
                 key={job.idx} 
                 data-testid={`job-card-${job.idx}`}
-                className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden"
+                className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden flex items-start gap-4"
                 onClick={() => handleJobClick(job.idx)}
               >
                 {job.workclose === 'Y' && (
@@ -244,7 +244,7 @@ export default function UsrJobSeek() {
                     <span className="text-6xl font-bold text-red-500/30 rotate-[-15deg] select-none">마감</span>
                   </div>
                 )}
-                <div className={job.workclose === 'Y' ? 'opacity-60' : ''}>
+                <div className={`flex-1 ${job.workclose === 'Y' ? 'opacity-60' : ''}`}>
                   <h3 className="text-lg font-bold text-slate-900 mb-2 truncate" data-testid={`job-title-${job.idx}`}>
                     {job.title}
                   </h3>
@@ -291,6 +291,39 @@ export default function UsrJobSeek() {
                       </span>
                     </div>
                   </div>
+                </div>
+
+                <div className="flex flex-col gap-2 flex-shrink-0">
+                  <button
+                    data-testid={`button-copy-${job.idx}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      /* TODO: 복사 기능 */
+                    }}
+                    className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-slate-600 text-white hover:bg-slate-700 transition-colors"
+                  >
+                    복사
+                  </button>
+                  <button
+                    data-testid={`button-applicants-${job.idx}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      /* TODO: 지원자보기 기능 */
+                    }}
+                    className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-green-600 text-white hover:bg-green-700 transition-colors"
+                  >
+                    지원자보기
+                  </button>
+                  <button
+                    data-testid={`button-print-${job.idx}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      /* TODO: 출력확인 기능 */
+                    }}
+                    className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-orange-600 text-white hover:bg-orange-700 transition-colors"
+                  >
+                    출력확인
+                  </button>
                 </div>
               </div>
             ))}
