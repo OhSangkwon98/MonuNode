@@ -1045,7 +1045,7 @@ export default function AdmLinkBranch() {
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
-                  <Label>연령제한</Label>
+                  <Label>연령</Label>
                 </div>
                 <div className="w-[75%]">
                   {modalMode === 'view' ? (
@@ -1388,6 +1388,8 @@ export default function AdmLinkBranch() {
                 </div>
               </div>
 
+              <Separator className="my-2" />
+
               <div className="w-full">
                 <Textarea 
                   value={formData.memo} 
@@ -1427,6 +1429,8 @@ export default function AdmLinkBranch() {
                   )}
                 </div>
               </div>
+
+              <Separator className="my-2" />
             </div>
           )}
 

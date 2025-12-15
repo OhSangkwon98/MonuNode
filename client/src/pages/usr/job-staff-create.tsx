@@ -542,7 +542,7 @@ export default function UsrJobStaffCreate() {
 
                 <div className="flex gap-4 p-4 items-center">
                   <div className="w-[25%]">
-                    <Label>연령제한</Label>
+                    <Label>연령</Label>
                   </div>
                   <div className="w-[75%]">
                     <div className="flex gap-2 items-center flex-wrap">
