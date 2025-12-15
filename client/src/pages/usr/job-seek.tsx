@@ -411,16 +411,17 @@ export default function UsrJobSeek() {
         )}
 
         {showApplicantsModal && (
-          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-lg shadow-lg max-w-2xl w-full max-h-96 overflow-hidden flex flex-col">
-              <div className="flex items-center justify-between p-6 border-b">
+          <div className="fixed inset-0 bg-black/50 flex items-end sm:items-center justify-center z-50 sm:p-4">
+            <div className="bg-white rounded-t-2xl sm:rounded-lg shadow-lg w-full sm:max-w-2xl h-[85vh] sm:h-auto sm:max-h-[80vh] overflow-hidden flex flex-col relative">
+              <div className="flex items-center justify-between p-4 sm:p-6 border-b">
+                <div className="w-12 h-1 bg-gray-300 rounded-full absolute top-2 left-1/2 -translate-x-1/2 sm:hidden" />
                 <h2 className="text-lg font-bold">지원자 목록</h2>
                 <button
                   onClick={() => setShowApplicantsModal(false)}
-                  className="p-1 hover:bg-gray-100 rounded transition-colors"
+                  className="p-2 hover:bg-gray-100 rounded-full transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                   data-testid="button-close-applicants-modal"
                 >
-                  <X size={20} />
+                  <X size={24} />
                 </button>
               </div>
               
