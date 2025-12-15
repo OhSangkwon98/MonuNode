@@ -274,7 +274,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db.execute(sql`
       CALL sp_pro_job(
         'CREATE',
-        NULL,
+        '',
         ${job.userid},
         ${job.title},
         ${job.addr1},
