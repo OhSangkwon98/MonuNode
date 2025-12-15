@@ -414,39 +414,37 @@ export default function UsrJobSeek() {
                     지원자가 없습니다.
                   </div>
                 ) : (
-                  <div className="divide-y">
-                    {applicants.map((applicant) => (
-                      <div
-                        key={applicant.idx}
-                        data-testid={`applicant-row-${applicant.idx}`}
-                        className="p-4 hover:bg-gray-50 transition-colors"
-                      >
-                        <div className="grid grid-cols-4 gap-4 text-sm">
-                          <div>
-                            <div className="text-gray-600 text-xs mb-1">이름</div>
-                            <div className="font-medium">{applicant.username}</div>
-                          </div>
-                          <div>
-                            <div className="text-gray-600 text-xs mb-1">전화번호</div>
-                            <div className="font-medium">{applicant.mb_hp || '-'}</div>
-                          </div>
-                          <div>
-                            <div className="text-gray-600 text-xs mb-1">상태</div>
+                  <table className="w-full">
+                    <thead className="bg-gray-50 sticky top-0">
+                      <tr>
+                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">지원자</th>
+                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">전화번호</th>
+                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">상태</th>
+                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">일시</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y">
+                      {applicants.map((applicant) => (
+                        <tr
+                          key={applicant.idx}
+                          data-testid={`applicant-row-${applicant.idx}`}
+                          className="hover:bg-gray-50 transition-colors"
+                        >
+                          <td className="px-4 py-3 text-sm font-medium">{applicant.username}</td>
+                          <td className="px-4 py-3 text-sm">{applicant.mb_hp || '-'}</td>
+                          <td className="px-4 py-3 text-sm">
                             <span
                               data-testid={`status-${applicant.idx}`}
                               className={`inline-block px-2 py-1 rounded text-xs font-medium ${getStatusColor(applicant.status)}`}
                             >
                               {getStatusLabel(applicant.status)}
                             </span>
-                          </div>
-                          <div>
-                            <div className="text-gray-600 text-xs mb-1">등록일자</div>
-                            <div className="font-medium text-xs">{applicant.regdate}</div>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                          </td>
+                          <td className="px-4 py-3 text-sm">{applicant.regdate}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 )}
               </div>
             </div>
