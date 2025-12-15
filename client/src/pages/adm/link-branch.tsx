@@ -157,7 +157,13 @@ export default function AdmLinkBranch() {
       if (res.ok) {
         const data = await res.json();
         const filtered = data.filter((item: any) => item.seq !== 0);
-        setAgeRestrictionOptions(filtered);
+        // Sort by code: 'N' (제한없음) first, then 'Y' (제한)
+        const sorted = filtered.sort((a: any, b: any) => {
+          if (a.code === 'N') return -1;
+          if (b.code === 'N') return 1;
+          return 0;
+        });
+        setAgeRestrictionOptions(sorted);
       }
     } catch (error) {
       console.error("Failed to load age restriction options", error);
