@@ -102,6 +102,27 @@ export default function UsrJobSeek() {
     return 'bg-gray-100 text-gray-700';
   };
 
+  const formatApplicantDate = (dateStr: string) => {
+    if (!dateStr) return '-';
+    try {
+      const date = new Date(dateStr);
+      const yy = String(date.getFullYear()).slice(-2);
+      const mm = String(date.getMonth() + 1).padStart(2, '0');
+      const dd = String(date.getDate()).padStart(2, '0');
+      const hh = String(date.getHours()).padStart(2, '0');
+      const mi = String(date.getMinutes()).padStart(2, '0');
+      return `${yy}-${mm}-${dd} ${hh}:${mi}`;
+    } catch {
+      return dateStr;
+    }
+  };
+
+  const handleCancelApplicant = (applicantIdx: number, e: React.MouseEvent) => {
+    e.stopPropagation();
+    // TODO: 취소 기능 구현 예정
+    console.log('Cancel applicant:', applicantIdx);
+  };
+
   useEffect(() => {
     const fetchPageSize = async () => {
       try {
@@ -421,6 +442,7 @@ export default function UsrJobSeek() {
                         <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">전화번호</th>
                         <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">상태</th>
                         <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">일시</th>
+                        <th className="px-4 py-3 text-center text-sm font-semibold text-gray-700">취소</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y">
@@ -433,14 +455,25 @@ export default function UsrJobSeek() {
                           <td className="px-4 py-3 text-sm font-medium">{applicant.username}</td>
                           <td className="px-4 py-3 text-sm">{applicant.mb_hp || '-'}</td>
                           <td className="px-4 py-3 text-sm">
-                            <span
-                              data-testid={`status-${applicant.idx}`}
-                              className={`inline-block px-2 py-1 rounded text-xs font-medium ${getStatusColor(applicant.status)}`}
-                            >
-                              {getStatusLabel(applicant.status)}
-                            </span>
+                            {applicant.status === 'S' && (
+                              <span
+                                data-testid={`status-${applicant.idx}`}
+                                className="inline-block px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-700"
+                              >
+                                지원
+                              </span>
+                            )}
                           </td>
-                          <td className="px-4 py-3 text-sm">{applicant.regdate}</td>
+                          <td className="px-4 py-3 text-sm">{formatApplicantDate(applicant.regdate)}</td>
+                          <td className="px-4 py-3 text-center">
+                            <button
+                              onClick={(e) => handleCancelApplicant(applicant.idx, e)}
+                              data-testid={`button-cancel-applicant-${applicant.idx}`}
+                              className="px-3 py-1 text-xs font-medium text-red-600 hover:bg-red-50 border border-red-300 rounded transition-colors"
+                            >
+                              취소
+                            </button>
+                          </td>
                         </tr>
                       ))}
                     </tbody>
