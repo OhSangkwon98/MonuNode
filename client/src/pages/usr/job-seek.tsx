@@ -404,11 +404,8 @@ export default function UsrJobSeek() {
                   </button>
                   <button
                     data-testid={`button-print-${job.idx}`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      /* TODO: 출력확인 기능 */
-                    }}
-                    className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-orange-600 text-white hover:bg-orange-700 transition-colors"
+                    disabled
+                    className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-orange-300 text-white cursor-not-allowed opacity-60"
                   >
                     출력확인
                   </button>
