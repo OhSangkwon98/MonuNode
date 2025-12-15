@@ -1065,5 +1065,61 @@ export async function registerRoutes(
     }
   });
 
+  // FCM 푸시 테스트 발송 API
+  app.post("/api/fcm/test", async (req, res) => {
+    try {
+      const { userid, title, body, fcm_token } = req.body;
+
+      if (!title || !body) {
+        return res.status(400).json({ message: "제목과 내용을 입력해주세요." });
+      }
+
+      let result;
+
+      if (fcm_token) {
+        result = await sendFCMPush(fcm_token, title, body);
+        res.json({ 
+          success: result.success, 
+          message: result.message,
+          mode: process.env.FCM_MODE || 'mock'
+        });
+      } else if (userid) {
+        result = await sendFCMToUser(userid, title, body);
+        res.json({ 
+          success: result.success, 
+          message: result.message,
+          sentCount: result.sentCount,
+          mode: process.env.FCM_MODE || 'mock'
+        });
+      } else {
+        return res.status(400).json({ message: "userid 또는 fcm_token을 입력해주세요." });
+      }
+    } catch (error) {
+      console.error("FCM test error:", error);
+      res.status(500).json({ message: "FCM 테스트 발송 중 오류가 발생했습니다." });
+    }
+  });
+
+  // FCM 푸시 발송 API (실제 사용)
+  app.post("/api/fcm/send", async (req, res) => {
+    try {
+      const { userid, title, body, data } = req.body;
+
+      if (!userid || !title || !body) {
+        return res.status(400).json({ message: "userid, 제목, 내용을 입력해주세요." });
+      }
+
+      const result = await sendFCMToUser(userid, title, body, data);
+      res.json({ 
+        success: result.success, 
+        message: result.message,
+        sentCount: result.sentCount
+      });
+    } catch (error) {
+      console.error("FCM send error:", error);
+      res.status(500).json({ message: "FCM 발송 중 오류가 발생했습니다." });
+    }
+  });
+
   return httpServer;
 }
