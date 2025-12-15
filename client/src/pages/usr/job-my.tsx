@@ -364,13 +364,8 @@ export default function UsrJobMy() {
                 <div className="flex flex-col gap-2 flex-shrink-0">
                   <button
                     data-testid={`button-field-trip-${job.idx}`}
-                    onClick={(e) => handleFieldTrip(e, job.idx)}
-                    disabled={!isFieldTripButtonEnabled(job.wfdate)}
-                    className={`px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors ${
-                      isFieldTripButtonEnabled(job.wfdate)
-                        ? 'bg-blue-600 text-white hover:bg-blue-700 cursor-pointer'
-                        : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    }`}
+                    disabled
+                    className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-blue-300 text-white cursor-not-allowed opacity-60"
                   >
                     현장출발
                   </button>
