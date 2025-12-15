@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { ArrowLeft, Navigation } from "lucide-react";
+import { ArrowLeft, Navigation, CheckCircle } from "lucide-react";
 import type { Job } from "@shared/schema";
 import UsrJobLayout from "./components/usr-job-layout";
 
@@ -158,6 +158,16 @@ export default function UsrJobDetail() {
           >
             <ArrowLeft size={16} className="mr-1" />
             뒤로
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              /* TODO: 일선택 기능 */
+            }}
+          >
+            <CheckCircle size={16} className="mr-1" />
+            일선택
           </Button>
         </div>
 
