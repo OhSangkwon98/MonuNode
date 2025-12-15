@@ -26,6 +26,7 @@ import SettingsLogs from "@/pages/adm/settings/logs";
 import UsrDashboard from "@/pages/usr/dashboard";
 import UsrJobList from "@/pages/usr/joblist";
 import UsrJobStaff from "@/pages/usr/job-staff";
+import UsrJobStaffCreate from "@/pages/usr/job-staff-create";
 import UsrJobMy from "@/pages/usr/job-my";
 import UsrJobSeek from "@/pages/usr/job-seek";
 import UsrJobDetail from "@/pages/usr/job-detail";
@@ -66,6 +67,7 @@ function Router() {
       <Route path="/usr/dashboard" component={UsrDashboard} />
       <Route path="/usr/joblist" component={UsrJobList} />
       <Route path="/usr/job-staff" component={UsrJobStaff} />
+      <Route path="/usr/job-staff-create" component={UsrJobStaffCreate} />
       <Route path="/usr/job-my" component={UsrJobMy} />
       <Route path="/usr/job-seek" component={UsrJobSeek} />
       <Route path="/usr/job-detail/:idx" component={UsrJobDetail} />
