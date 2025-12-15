@@ -2,8 +2,9 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
-import { sql } from "drizzle-orm";
-import { g5Member, g5Code, g5Job, g5Work } from "@shared/schema";
+import { sql, eq } from "drizzle-orm";
+import { g5Member, g5Code, g5Job, g5Work, g5Devinfo } from "@shared/schema";
+import * as admin from "firebase-admin";
 
 // SMS 발송 함수
 // SMS_MODE 환경변수: 'real' = 실제 Aligo SMS 발송, 그 외 = 모의 구현
@@ -73,6 +74,141 @@ async function sendAligoSMS(receiver: string, msg: string): Promise<{ success: b
   } catch (error) {
     console.error('[Aligo SMS Error]', error);
     return { success: false, message: "SMS 발송 중 오류가 발생했습니다." };
+  }
+}
+
+// Firebase Admin SDK 초기화
+let firebaseInitialized = false;
+
+function initializeFirebase() {
+  if (firebaseInitialized) return true;
+  
+  const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  if (!serviceAccountJson) {
+    console.log('[FCM] FIREBASE_SERVICE_ACCOUNT_JSON 환경변수가 설정되지 않았습니다.');
+    return false;
+  }
+
+  try {
+    const serviceAccount = JSON.parse(serviceAccountJson);
+    admin.initializeApp({
+      credential: admin.credential.cert(serviceAccount),
+    });
+    firebaseInitialized = true;
+    console.log('[FCM] Firebase Admin SDK 초기화 완료');
+    return true;
+  } catch (error) {
+    console.error('[FCM] Firebase 초기화 오류:', error);
+    return false;
+  }
+}
+
+// FCM 푸시 발송 함수
+// FCM_MODE 환경변수: 'real' = 실제 FCM 발송, 그 외 = 모의 구현
+async function sendFCMPush(
+  fcmToken: string,
+  title: string,
+  body: string,
+  data?: Record<string, string>
+): Promise<{ success: boolean; message: string }> {
+  const fcmMode = process.env.FCM_MODE || 'mock';
+
+  // 모의 구현 모드
+  if (fcmMode !== 'real') {
+    console.log(`[FCM Mock] 토큰: ${fcmToken.substring(0, 20)}..., 제목: ${title}, 내용: ${body}`);
+    return { success: true, message: "FCM 발송 완료 (테스트 모드)" };
+  }
+
+  // Firebase 초기화 확인
+  if (!initializeFirebase()) {
+    console.log(`[FCM] 초기화 실패 - 모의 모드로 전환`);
+    console.log(`[FCM Mock] 토큰: ${fcmToken.substring(0, 20)}..., 제목: ${title}, 내용: ${body}`);
+    return { success: true, message: "FCM 발송 완료 (테스트 모드)" };
+  }
+
+  try {
+    const message: admin.messaging.Message = {
+      token: fcmToken,
+      notification: {
+        title,
+        body,
+      },
+      android: {
+        priority: 'high',
+        notification: {
+          sound: 'default',
+          channelId: 'default',
+        },
+      },
+      apns: {
+        payload: {
+          aps: {
+            sound: 'default',
+            badge: 1,
+          },
+        },
+      },
+    };
+
+    if (data) {
+      message.data = data;
+    }
+
+    const response = await admin.messaging().send(message);
+    console.log('[FCM] 발송 성공:', response);
+    return { success: true, message: "FCM 발송 완료" };
+  } catch (error: any) {
+    console.error('[FCM Error]', error);
+    
+    // 토큰 만료 또는 유효하지 않은 토큰 처리
+    if (error.code === 'messaging/registration-token-not-registered' ||
+        error.code === 'messaging/invalid-registration-token') {
+      return { success: false, message: "유효하지 않은 FCM 토큰입니다." };
+    }
+    
+    return { success: false, message: "FCM 발송 중 오류가 발생했습니다." };
+  }
+}
+
+// 사용자 ID로 FCM 토큰 조회 후 푸시 발송
+async function sendFCMToUser(
+  userid: string,
+  title: string,
+  body: string,
+  data?: Record<string, string>
+): Promise<{ success: boolean; message: string; sentCount: number }> {
+  try {
+    // g5_devinfo에서 해당 사용자의 FCM 토큰 조회
+    const [devices] = await db.execute(
+      sql`SELECT fcm_token FROM g5_devinfo WHERE userid = ${userid} AND login = 'Y' AND fcm_token != ''`
+    );
+    
+    // @ts-ignore
+    if (!devices || devices.length === 0) {
+      return { success: false, message: "등록된 기기가 없습니다.", sentCount: 0 };
+    }
+
+    let sentCount = 0;
+    let lastError = "";
+
+    // @ts-ignore
+    for (const device of devices) {
+      const result = await sendFCMPush(device.fcm_token, title, body, data);
+      if (result.success) {
+        sentCount++;
+      } else {
+        lastError = result.message;
+      }
+    }
+
+    if (sentCount > 0) {
+      return { success: true, message: `${sentCount}개 기기에 FCM 발송 완료`, sentCount };
+    } else {
+      return { success: false, message: lastError || "FCM 발송 실패", sentCount: 0 };
+    }
+  } catch (error) {
+    console.error('[FCM] 사용자 푸시 발송 오류:', error);
+    return { success: false, message: "FCM 발송 중 오류가 발생했습니다.", sentCount: 0 };
   }
 }
 

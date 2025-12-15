@@ -111,3 +111,19 @@ export type Job = typeof g5Job.$inferSelect;
 export const insertWorkSchema = createInsertSchema(g5Work);
 export type InsertWork = z.infer<typeof insertWorkSchema>;
 export type Work = typeof g5Work.$inferSelect;
+
+export const g5Devinfo = mysqlTable("g5_devinfo", {
+  device_id: varchar("device_id", { length: 100 }).notNull().default('').primaryKey(),
+  fcm_token: varchar("fcm_token", { length: 200 }).notNull().default(''),
+  userid: varchar("userid", { length: 50 }).notNull().default(''),
+  passwd: varchar("passwd", { length: 45 }).notNull().default(''),
+  login: varchar("login", { length: 1 }).notNull().default('Y'),
+  lat: varchar("lat", { length: 20 }).notNull().default(''),
+  lon: varchar("lon", { length: 20 }).notNull().default(''),
+  platform: varchar("platform", { length: 20 }).notNull().default(''),
+  app_version: varchar("app_version", { length: 45 }).notNull().default(''),
+  updatedt: datetime("updatedt").notNull().default(new Date()),
+  createddate: datetime("createddate").notNull().default(new Date()),
+});
+
+export type Devinfo = typeof g5Devinfo.$inferSelect;
