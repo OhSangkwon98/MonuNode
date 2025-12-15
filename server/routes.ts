@@ -564,7 +564,8 @@ export async function registerRoutes(
     try {
       const limit = parseInt(req.query.limit as string) || 10;
       const offset = parseInt(req.query.offset as string) || 0;
-      const result = await storage.getJobsSeek(limit, offset);
+      const userId = req.query.userId as string | undefined;
+      const result = await storage.getJobsSeek(limit, offset, userId);
       res.json({ jobs: result.jobs, total: result.total, limit, offset });
     } catch (error) {
       console.error("Get seek jobs error:", error);

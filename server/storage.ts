@@ -32,8 +32,8 @@ export interface IStorage {
   
   // 구인정보 (오늘 이후 승인된 일자리)
   getJobsStaff(limit: number, offset: number): Promise<{ jobs: Job[], total: number }>;
-  // 구직정보 (승인된 모든 일자리)
-  getJobsSeek(limit: number, offset: number): Promise<{ jobs: Job[], total: number }>;
+  // 구직정보 (승인된 모든 일자리, 선택적으로 userId로 필터링)
+  getJobsSeek(limit: number, offset: number, userId?: string): Promise<{ jobs: Job[], total: number }>;
   // 나의모누 (내가 선택한 일자리)
   getJobsMy(userId: string, limit: number, offset: number): Promise<{ jobs: Job[], total: number }>;
 }
@@ -211,16 +211,22 @@ export class DatabaseStorage implements IStorage {
     return { jobs: result[0], total };
   }
 
-  async getJobsSeek(limit: number, offset: number): Promise<{ jobs: Job[], total: number }> {
+  async getJobsSeek(limit: number, offset: number, userId?: string): Promise<{ jobs: Job[], total: number }> {
+    let whereClause = "status = 'A'";
+    
+    if (userId) {
+      whereClause += ` AND userid = '${userId}'`;
+    }
+    
     const countResult = await db.execute(sql`
-      SELECT COUNT(*) as count FROM g5_job WHERE status = 'A'
+      SELECT COUNT(*) as count FROM g5_job WHERE ${sql.raw(whereClause)}
     `);
     // @ts-ignore
     const total = countResult[0][0].count;
     
     const result = await db.execute(sql`
       SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job 
-      WHERE status = 'A'
+      WHERE ${sql.raw(whereClause)}
       ORDER BY wfdate DESC
       LIMIT ${limit} OFFSET ${offset}
     `);
