@@ -143,6 +143,69 @@ export default function UsrJobMyDetail() {
     return found ? found.codenm : code;
   };
 
+  const getWorkStartTime = (wfdate: string): Date | null => {
+    if (!wfdate || wfdate.length < 10) return null;
+    const year = parseInt(wfdate.slice(0, 4));
+    const month = parseInt(wfdate.slice(4, 6));
+    const day = parseInt(wfdate.slice(6, 8));
+    const hour = parseInt(wfdate.slice(8, 10));
+    const min = parseInt(wfdate.slice(10, 12)) || 0;
+    return new Date(year, month - 1, day, hour, min);
+  };
+
+  const isFieldTripButtonEnabled = (wfdate: string): boolean => {
+    const startTime = getWorkStartTime(wfdate);
+    if (!startTime) return false;
+    const now = new Date();
+    const threeHoursBefore = new Date(startTime.getTime() - 3 * 60 * 60 * 1000);
+    return now >= threeHoursBefore && now <= startTime;
+  };
+
+  const isCancelButtonEnabled = (wfdate: string): boolean => {
+    const startTime = getWorkStartTime(wfdate);
+    if (!startTime) return false;
+    const now = new Date();
+    return now <= startTime;
+  };
+
+  const handleFieldTrip = async () => {
+    if (!params.idx) return;
+    try {
+      const response = await fetch(`/api/work/${params.idx}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'S' })
+      });
+      if (response.ok) {
+        // 성공 시 목록으로 돌아가기
+        window.history.back();
+      } else {
+        console.error('Failed to update work status');
+      }
+    } catch (err) {
+      console.error('Error updating work status:', err);
+    }
+  };
+
+  const handleCancel = async () => {
+    if (!params.idx) return;
+    try {
+      const response = await fetch(`/api/work/${params.idx}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'O' })
+      });
+      if (response.ok) {
+        // 성공 시 목록으로 돌아가기
+        window.history.back();
+      } else {
+        console.error('Failed to update work status');
+      }
+    } catch (err) {
+      console.error('Error updating work status:', err);
+    }
+  };
+
   return (
     <UsrJobLayout activeTab="my">
       <div className="max-w-2xl mx-auto">
@@ -155,6 +218,34 @@ export default function UsrJobMyDetail() {
             <ArrowLeft size={16} className="mr-1" />
             뒤로
           </Button>
+          {job && (
+            <>
+              <Button
+                data-testid="button-field-trip"
+                onClick={handleFieldTrip}
+                disabled={!isFieldTripButtonEnabled(job.wfdate)}
+                className={`px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors ${
+                  isFieldTripButtonEnabled(job.wfdate)
+                    ? 'bg-blue-600 text-white hover:bg-blue-700 cursor-pointer'
+                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                }`}
+              >
+                현장출발
+              </Button>
+              <Button
+                data-testid="button-cancel"
+                onClick={handleCancel}
+                disabled={!isCancelButtonEnabled(job.wfdate)}
+                className={`px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors ${
+                  isCancelButtonEnabled(job.wfdate)
+                    ? 'bg-purple-600 text-white hover:bg-purple-700 cursor-pointer'
+                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                }`}
+              >
+                선택취소
+              </Button>
+            </>
+          )}
         </div>
 
         {loading && (
