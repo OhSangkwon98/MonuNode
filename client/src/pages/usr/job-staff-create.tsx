@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Loader2 } from 'lucide-react';
+import { ArrowLeft, Loader2, ChevronRight } from 'lucide-react';
 import UsrJobLayout from './components/usr-job-layout';
 
 export default function UsrJobStaffCreate() {
@@ -10,6 +10,7 @@ export default function UsrJobStaffCreate() {
   const [, setLocation] = useLocation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [selectedField, setSelectedField] = useState<string | null>(null);
   
   const [formData, setFormData] = useState({
     title: '',
@@ -99,252 +100,131 @@ export default function UsrJobStaffCreate() {
     }
   };
 
+  const fields = [
+    { key: 'title', label: '제목', type: 'text', required: true, placeholder: '예: 편의점 야간 알바' },
+    { key: 'comname', label: '업체명', type: 'text', required: true, placeholder: '구인업체명' },
+    { key: 'custname', label: '거래처명', type: 'text', required: false, placeholder: '' },
+    { key: 'sitename', label: '현장명', type: 'text', required: false, placeholder: '' },
+    { key: 'workcount', label: '인원', type: 'text', required: true, placeholder: '예: 5' },
+    { key: 'paymoney', label: '임금', type: 'text', required: true, placeholder: '예: 12000' },
+    { key: 'addr1', label: '주소', type: 'text', required: false, placeholder: '근무지 주소' },
+    { key: 'contact', label: '연락처', type: 'tel', required: false, placeholder: '010-1234-5678' },
+    { key: 'workdate', label: '작업일자', type: 'date', required: false },
+    { key: 'wfdate', label: '시작시간', type: 'datetime-local', required: false },
+    { key: 'wtdate', label: '종료시간', type: 'datetime-local', required: false },
+  ];
+
   return (
-    <UsrJobLayout activeTab="staff">
+    <UsrJobLayout activeTab="seek">
       <div className="max-w-4xl mx-auto p-4">
         <button
-          onClick={() => setLocation('/usr/job-staff')}
+          onClick={() => setLocation('/usr/job-seek')}
           className="flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-4"
         >
           <ArrowLeft size={20} />
           뒤로가기
         </button>
 
-        <div className="bg-white rounded-lg shadow-sm p-6">
-          <h1 className="text-2xl font-bold mb-6">구인정보 등록</h1>
+        <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+          <div className="p-4 border-b bg-gray-50">
+            <h1 className="text-xl font-bold">구인정보 등록</h1>
+          </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-800 p-4 rounded-lg mb-6">
+            <div className="bg-red-50 border-b border-red-200 text-red-800 p-4">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  제목 <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="title"
-                  value={formData.title}
-                  onChange={handleChange}
-                  placeholder="예: 편의점 야간 알바"
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                  required
-                />
+          <form onSubmit={handleSubmit} className="divide-y">
+            {fields.map((field) => (
+              <div
+                key={field.key}
+                onClick={() => setSelectedField(selectedField === field.key ? null : field.key)}
+                className="p-4 cursor-pointer hover:bg-gray-50 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm font-medium text-slate-900 flex items-center gap-1">
+                      {field.label}
+                      {field.required && <span className="text-red-500">*</span>}
+                    </div>
+                    <div className="text-sm text-slate-600 mt-1 truncate">
+                      {formData[field.key as keyof typeof formData] || '입력 필요'}
+                    </div>
+                  </div>
+                  <ChevronRight size={20} className={`text-slate-400 flex-shrink-0 transition-transform ${selectedField === field.key ? 'rotate-90' : ''}`} />
+                </div>
+
+                {selectedField === field.key && (
+                  <div className="mt-4 pt-4 border-t">
+                    {field.key === 'con_sex' ? (
+                      <select
+                        name={field.key}
+                        value={formData[field.key as keyof typeof formData]}
+                        onChange={handleChange}
+                        className="w-full px-3 py-2 border rounded-md text-sm"
+                      >
+                        <option value="A">모두</option>
+                        <option value="M">남</option>
+                        <option value="F">여</option>
+                      </select>
+                    ) : field.key === 'con_con' ? (
+                      <select
+                        name={field.key}
+                        value={formData[field.key as keyof typeof formData]}
+                        onChange={handleChange}
+                        className="w-full px-3 py-2 border rounded-md text-sm"
+                      >
+                        <option value="A">모두</option>
+                        <option value="L">내국인</option>
+                        <option value="F">외국인</option>
+                      </select>
+                    ) : (
+                      <input
+                        type={field.type}
+                        name={field.key}
+                        value={formData[field.key as keyof typeof formData]}
+                        onChange={handleChange}
+                        placeholder={field.placeholder}
+                        className="w-full px-3 py-2 border rounded-md text-sm"
+                        required={field.required}
+                      />
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+
+            <div
+              onClick={() => setSelectedField(selectedField === 'memo' ? null : 'memo')}
+              className="p-4 cursor-pointer hover:bg-gray-50 transition-colors"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex-1">
+                  <div className="text-sm font-medium text-slate-900">상세설명</div>
+                  <div className="text-sm text-slate-600 mt-1 line-clamp-2">
+                    {formData.memo || '입력 필요'}
+                  </div>
+                </div>
+                <ChevronRight size={20} className={`text-slate-400 flex-shrink-0 transition-transform ${selectedField === 'memo' ? 'rotate-90' : ''}`} />
               </div>
 
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  업체명 <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="comname"
-                  value={formData.comname}
-                  onChange={handleChange}
-                  placeholder="구인업체명"
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">거래처명</label>
-                <input
-                  type="text"
-                  name="custname"
-                  value={formData.custname}
-                  onChange={handleChange}
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">현장명</label>
-                <input
-                  type="text"
-                  name="sitename"
-                  value={formData.sitename}
-                  onChange={handleChange}
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  인원 <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="workcount"
-                  value={formData.workcount}
-                  onChange={handleChange}
-                  placeholder="예: 5"
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  임금 <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="paymoney"
-                  value={formData.paymoney}
-                  onChange={handleChange}
-                  placeholder="예: 12000"
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">작업일자</label>
-                <input
-                  type="date"
-                  name="workdate"
-                  value={formData.workdate}
-                  onChange={handleChange}
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">시작시간</label>
-                <input
-                  type="datetime-local"
-                  name="wfdate"
-                  value={formData.wfdate}
-                  onChange={handleChange}
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">종료시간</label>
-                <input
-                  type="datetime-local"
-                  name="wtdate"
-                  value={formData.wtdate}
-                  onChange={handleChange}
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">주소</label>
-                <input
-                  type="text"
-                  name="addr1"
-                  value={formData.addr1}
-                  onChange={handleChange}
-                  placeholder="근무지 주소"
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">연락처</label>
-                <input
-                  type="tel"
-                  name="contact"
-                  value={formData.contact}
-                  onChange={handleChange}
-                  placeholder="010-1234-5678"
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">성별</label>
-                <select
-                  name="con_sex"
-                  value={formData.con_sex}
-                  onChange={handleChange}
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                >
-                  <option value="A">모두</option>
-                  <option value="M">남</option>
-                  <option value="F">여</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">국적</label>
-                <select
-                  name="con_con"
-                  value={formData.con_con}
-                  onChange={handleChange}
-                  className="w-full px-3 py-2 border rounded-md text-sm"
-                >
-                  <option value="A">모두</option>
-                  <option value="L">내국인</option>
-                  <option value="F">외국인</option>
-                </select>
-              </div>
+              {selectedField === 'memo' && (
+                <div className="mt-4 pt-4 border-t">
+                  <textarea
+                    name="memo"
+                    value={formData.memo}
+                    onChange={handleChange}
+                    placeholder="업무 설명, 특이사항 등"
+                    rows={3}
+                    className="w-full px-3 py-2 border rounded-md text-sm"
+                  />
+                </div>
+              )}
             </div>
 
-            <div>
-              <label className="block text-sm font-medium mb-2">상세설명</label>
-              <textarea
-                name="memo"
-                value={formData.memo}
-                onChange={handleChange}
-                placeholder="업무 설명, 특이사항 등"
-                rows={4}
-                className="w-full px-3 py-2 border rounded-md text-sm"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  name="con_age"
-                  checked={formData.con_age === 'Y'}
-                  onChange={handleChange}
-                  className="rounded"
-                />
-                <span className="text-sm">나이 제한</span>
-              </label>
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  name="con_par"
-                  checked={formData.con_par === 'Y'}
-                  onChange={handleChange}
-                  className="rounded"
-                />
-                <span className="text-sm">주차 가능</span>
-              </label>
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  name="con_bee"
-                  checked={formData.con_bee === 'Y'}
-                  onChange={handleChange}
-                  className="rounded"
-                />
-                <span className="text-sm">식비 지원</span>
-              </label>
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  name="con_tax"
-                  checked={formData.con_tax === 'Y'}
-                  onChange={handleChange}
-                  className="rounded"
-                />
-                <span className="text-sm">세금 공제</span>
-              </label>
-            </div>
-
-            <div className="flex gap-4 pt-6">
+            <div className="p-4 bg-gray-50 border-t flex gap-3">
               <Button
                 type="submit"
                 disabled={loading}
@@ -361,7 +241,7 @@ export default function UsrJobStaffCreate() {
               </Button>
               <Button
                 type="button"
-                onClick={() => setLocation('/usr/job-staff')}
+                onClick={() => setLocation('/usr/job-seek')}
                 variant="outline"
                 className="flex-1"
               >

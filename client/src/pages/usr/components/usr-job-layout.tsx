@@ -101,8 +101,9 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
             </Button>
             <Button
               onClick={() => setLocation('/usr/job-staff-create')}
+              variant="outline"
               size="sm"
-              className="text-sm bg-green-600 text-white hover:bg-green-700"
+              className="text-sm"
             >
               구인등록
             </Button>
