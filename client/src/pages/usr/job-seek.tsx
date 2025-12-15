@@ -405,7 +405,7 @@ export default function UsrJobSeek() {
                   <button
                     data-testid={`button-print-${job.idx}`}
                     disabled
-                    className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-orange-300 text-white cursor-not-allowed opacity-60"
+                    className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-gray-300 text-gray-500 cursor-not-allowed"
                   >
                     출력확인
                   </button>
