@@ -738,6 +738,17 @@ export async function registerRoutes(
     }
   });
 
+  app.put("/api/work/:idx/cancel", async (req, res) => {
+    try {
+      const idx = parseInt(req.params.idx);
+      await db.execute(sql`UPDATE g5_work SET status = 'C' WHERE idx = ${idx}`);
+      res.json({ success: true, message: "지원이 취소되었습니다." });
+    } catch (error) {
+      console.error("Cancel applicant error:", error);
+      res.status(500).json({ message: "지원 취소 중 오류가 발생했습니다." });
+    }
+  });
+
   app.get("/api/jobs/:idx", async (req, res) => {
     try {
       const idx = parseInt(req.params.idx);

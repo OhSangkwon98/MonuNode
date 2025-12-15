@@ -117,10 +117,27 @@ export default function UsrJobSeek() {
     }
   };
 
-  const handleCancelApplicant = (applicantIdx: number, e: React.MouseEvent) => {
+  const handleCancelApplicant = async (applicantIdx: number, e: React.MouseEvent) => {
     e.stopPropagation();
-    // TODO: 취소 기능 구현 예정
-    console.log('Cancel applicant:', applicantIdx);
+    if (!confirm('지원을 취소하시겠습니까?')) return;
+    
+    try {
+      const response = await fetch(`/api/work/${applicantIdx}/cancel`, {
+        method: 'PUT',
+      });
+      
+      if (response.ok) {
+        setApplicants(prev => prev.map(a => 
+          a.idx === applicantIdx ? { ...a, status: 'C' } : a
+        ));
+      } else {
+        const data = await response.json();
+        alert(data.message || '취소 처리 중 오류가 발생했습니다.');
+      }
+    } catch (err) {
+      console.error('Cancel applicant error:', err);
+      alert('취소 처리 중 오류가 발생했습니다.');
+    }
   };
 
   useEffect(() => {
@@ -456,24 +473,26 @@ export default function UsrJobSeek() {
                           <td className="px-4 py-3 text-sm font-medium">{applicant.username}</td>
                           <td className="px-4 py-3 text-sm">{applicant.mb_hp || '-'}</td>
                           <td className="px-4 py-3 text-sm">
-                            {applicant.status === 'S' && (
-                              <span
-                                data-testid={`status-${applicant.idx}`}
-                                className="inline-block px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-700"
-                              >
-                                지원
-                              </span>
-                            )}
+                            <span
+                              data-testid={`status-${applicant.idx}`}
+                              className={`inline-block px-2 py-1 rounded text-xs font-medium ${getStatusColor(applicant.status)}`}
+                            >
+                              {getStatusLabel(applicant.status)}
+                            </span>
                           </td>
                           <td className="px-4 py-3 text-sm">{formatApplicantDate(applicant.regdate)}</td>
                           <td className="px-4 py-3 text-center">
-                            <button
-                              onClick={(e) => handleCancelApplicant(applicant.idx, e)}
-                              data-testid={`button-cancel-applicant-${applicant.idx}`}
-                              className="px-3 py-1 text-xs font-medium text-red-600 hover:bg-red-50 border border-red-300 rounded transition-colors"
-                            >
-                              취소
-                            </button>
+                            {applicant.status === 'S' ? (
+                              <button
+                                onClick={(e) => handleCancelApplicant(applicant.idx, e)}
+                                data-testid={`button-cancel-applicant-${applicant.idx}`}
+                                className="px-3 py-1 text-xs font-medium text-red-600 hover:bg-red-50 border border-red-300 rounded transition-colors"
+                              >
+                                취소
+                              </button>
+                            ) : (
+                              <span className="text-gray-400 text-xs">-</span>
+                            )}
                           </td>
                         </tr>
                       ))}
