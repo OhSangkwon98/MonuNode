@@ -257,10 +257,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createJob(job: any): Promise<Job> {
-    // Call stored procedure with 'create' action
+    // Call stored procedure with 'CREATE' action
     const result = await db.execute(sql`
       CALL sp_pro_job(
-        'create',
+        'CREATE',
         NULL,
         ${job.unid},
         ${job.userid},
