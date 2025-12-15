@@ -210,7 +210,7 @@ export default function UsrJobStaffCreate() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.title || !formData.comname || !formData.workcount || !formData.paymoney) {
+    if (!formData.title || !formData.workcount || !formData.paymoney) {
       setError('필수 항목을 입력하세요.');
       return;
     }
@@ -311,22 +311,6 @@ export default function UsrJobStaffCreate() {
                       onChange={(e) => setFormData({...formData, title: e.target.value})}
                       placeholder="예: 편의점 야간 알바"
                       data-testid="input-title"
-                    />
-                  </div>
-                </div>
-
-                <Separator />
-
-                <div className="flex gap-4 p-4 items-center">
-                  <div className="w-[25%]">
-                    <Label>업체명 <span className="text-red-500">*</span></Label>
-                  </div>
-                  <div className="w-[75%]">
-                    <Input 
-                      value={formData.comname}
-                      onChange={(e) => setFormData({...formData, comname: e.target.value})}
-                      placeholder="구인업체명"
-                      data-testid="input-comname"
                     />
                   </div>
                 </div>
@@ -839,19 +823,15 @@ export default function UsrJobStaffCreate() {
 
                 <Separator />
 
-                <div className="flex gap-4 p-4">
-                  <div className="w-[25%]">
-                    <Label>상세설명</Label>
-                  </div>
-                  <div className="w-[75%]">
-                    <Textarea 
-                      value={formData.memo}
-                      onChange={(e) => setFormData({...formData, memo: e.target.value})}
-                      placeholder="업무 설명, 특이사항 등"
-                      rows={3}
-                      data-testid="input-memo"
-                    />
-                  </div>
+                <div className="p-4">
+                  <Textarea 
+                    value={formData.memo}
+                    onChange={(e) => setFormData({...formData, memo: e.target.value})}
+                    placeholder="업무 설명, 특이사항 등"
+                    rows={3}
+                    className="w-full"
+                    data-testid="input-memo"
+                  />
                 </div>
               </div>
 

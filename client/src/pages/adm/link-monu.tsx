@@ -1045,36 +1045,6 @@ export default function AdmLinkMonu() {
 
               <div className="flex gap-4">
                 <div className="w-[25%]">
-                  <Label>상태</Label>
-                </div>
-                <div className="w-[75%]">
-                  {modalMode === 'view' ? (
-                    <Input 
-                      value={getCodeName(statusOptions, formData.status)} 
-                      disabled
-                      className="bg-slate-100"
-                    />
-                  ) : (
-                    <RadioGroup 
-                      value={formData.status}
-                      onValueChange={(value) => setFormData({...formData, status: value})}
-                      className="flex gap-4"
-                    >
-                      {statusOptions.map((option) => (
-                        <div key={option.code} className="flex items-center gap-2">
-                          <RadioGroupItem value={option.code} id={`status-${option.code}`} />
-                          <Label htmlFor={`status-${option.code}`} className="cursor-pointer font-normal">{option.codenm}</Label>
-                        </div>
-                      ))}
-                    </RadioGroup>
-                  )}
-                </div>
-              </div>
-
-              <Separator className="my-2" />
-
-              <div className="flex gap-4">
-                <div className="w-[25%]">
                   <Label>연령제한</Label>
                 </div>
                 <div className="w-[75%]">
@@ -1426,6 +1396,36 @@ export default function AdmLinkMonu() {
                   rows={3}
                   placeholder="메모"
                 />
+              </div>
+
+              <Separator className="my-2" />
+
+              <div className="flex gap-4">
+                <div className="w-[25%]">
+                  <Label>상태</Label>
+                </div>
+                <div className="w-[75%]">
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={getCodeName(statusOptions, formData.status)} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <RadioGroup 
+                      value={formData.status}
+                      onValueChange={(value) => setFormData({...formData, status: value})}
+                      className="flex gap-4"
+                    >
+                      {statusOptions.map((option) => (
+                        <div key={option.code} className="flex items-center gap-2">
+                          <RadioGroupItem value={option.code} id={`status-${option.code}`} />
+                          <Label htmlFor={`status-${option.code}`} className="cursor-pointer font-normal">{option.codenm}</Label>
+                        </div>
+                      ))}
+                    </RadioGroup>
+                  )}
+                </div>
               </div>
             </div>
           )}

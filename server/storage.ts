@@ -258,6 +258,9 @@ export class DatabaseStorage implements IStorage {
 
   async createJob(job: any): Promise<Job> {
     // Call stored procedure with 'CREATE' action
+    // Helper function to convert null/undefined to empty string
+    const n = (val: any) => val == null ? '' : val;
+    
     // Extract hour and minute from wfdate (YYYYMMDDhhmm format)
     const wfdate = job.wfdate || '';
     const frhour = wfdate.slice(8, 10) || '00';
@@ -275,34 +278,34 @@ export class DatabaseStorage implements IStorage {
       CALL sp_pro_job(
         'CREATE',
         '',
-        ${job.userid},
-        ${job.title},
-        ${job.addr1},
-        ${job.addr2},
-        ${job.paymoney},
-        ${job.workcount},
-        ${job.paymethod},
-        ${job.con_age},
-        ${job.con_fromage},
-        ${job.con_toage},
-        ${job.con_par},
-        ${job.con_blo},
-        ${job.con_sex},
-        ${job.con_con},
-        ${job.con_bee},
-        ${job.con_tax},
-        ${job.contact},
-        ${job.memo},
-        ${job.status},
-        ${workdate},
-        ${frhour},
-        ${frmin},
-        ${tohour},
-        ${tomin},
-        ${job.mlevel},
-        ${job.slevel},
-        ${job.mgrade},
-        ${job.sgrade}
+        ${n(job.userid)},
+        ${n(job.title)},
+        ${n(job.addr1)},
+        ${n(job.addr2)},
+        ${n(job.paymoney)},
+        ${n(job.workcount)},
+        ${n(job.paymethod)},
+        ${n(job.con_age)},
+        ${n(job.con_fromage)},
+        ${n(job.con_toage)},
+        ${n(job.con_par)},
+        ${n(job.con_blo)},
+        ${n(job.con_sex)},
+        ${n(job.con_con)},
+        ${n(job.con_bee)},
+        ${n(job.con_tax)},
+        ${n(job.contact)},
+        ${n(job.memo)},
+        ${n(job.status)},
+        ${n(workdate)},
+        ${n(frhour)},
+        ${n(frmin)},
+        ${n(tohour)},
+        ${n(tomin)},
+        ${n(job.mlevel)},
+        ${n(job.slevel)},
+        ${n(job.mgrade)},
+        ${n(job.sgrade)}
       )
     `);
     
@@ -313,6 +316,9 @@ export class DatabaseStorage implements IStorage {
 
   async updateJob(idx: number, job: any): Promise<Job | undefined> {
     // Call stored procedure with 'update' or 'copy' action
+    // Helper function to convert null/undefined to empty string
+    const n = (val: any) => val == null ? '' : val;
+    
     const { idx: _, regdate, _process, ...updateData } = job;
     const process = _process || 'UPDATE';
     
@@ -333,34 +339,34 @@ export class DatabaseStorage implements IStorage {
       CALL sp_pro_job(
         ${process},
         ${idx},
-        ${updateData.userid},
-        ${updateData.title},
-        ${updateData.addr1},
-        ${updateData.addr2},
-        ${updateData.paymoney},
-        ${updateData.workcount},
-        ${updateData.paymethod},
-        ${updateData.con_age},
-        ${updateData.con_fromage},
-        ${updateData.con_toage},
-        ${updateData.con_par},
-        ${updateData.con_blo},
-        ${updateData.con_sex},
-        ${updateData.con_con},
-        ${updateData.con_bee},
-        ${updateData.con_tax},
-        ${updateData.contact},
-        ${updateData.memo},
-        ${updateData.status},
-        ${workdate},
-        ${frhour},
-        ${frmin},
-        ${tohour},
-        ${tomin},
-        ${updateData.mlevel},
-        ${updateData.slevel},
-        ${updateData.mgrade},
-        ${updateData.sgrade}
+        ${n(updateData.userid)},
+        ${n(updateData.title)},
+        ${n(updateData.addr1)},
+        ${n(updateData.addr2)},
+        ${n(updateData.paymoney)},
+        ${n(updateData.workcount)},
+        ${n(updateData.paymethod)},
+        ${n(updateData.con_age)},
+        ${n(updateData.con_fromage)},
+        ${n(updateData.con_toage)},
+        ${n(updateData.con_par)},
+        ${n(updateData.con_blo)},
+        ${n(updateData.con_sex)},
+        ${n(updateData.con_con)},
+        ${n(updateData.con_bee)},
+        ${n(updateData.con_tax)},
+        ${n(updateData.contact)},
+        ${n(updateData.memo)},
+        ${n(updateData.status)},
+        ${n(workdate)},
+        ${n(frhour)},
+        ${n(frmin)},
+        ${n(tohour)},
+        ${n(tomin)},
+        ${n(updateData.mlevel)},
+        ${n(updateData.slevel)},
+        ${n(updateData.mgrade)},
+        ${n(updateData.sgrade)}
       )
     `);
     
@@ -375,6 +381,9 @@ export class DatabaseStorage implements IStorage {
     if (!jobData) {
       return false;
     }
+    
+    // Helper function to convert null/undefined to empty string
+    const n = (val: any) => val == null ? '' : val;
     
     // Call stored procedure with 'DELETE' action, same as UPDATE
     // Extract hour and minute from wfdate (YYYYMMDDhhmm format)
@@ -394,34 +403,34 @@ export class DatabaseStorage implements IStorage {
       CALL sp_pro_job(
         'DELETE',
         ${idx},
-        ${jobData.userid},
-        ${jobData.title},
-        ${jobData.addr1},
-        ${jobData.addr2},
-        ${jobData.paymoney},
-        ${jobData.workcount},
-        ${jobData.paymethod},
-        ${jobData.con_age},
-        ${jobData.con_fromage},
-        ${jobData.con_toage},
-        ${jobData.con_par},
-        ${jobData.con_blo},
-        ${jobData.con_sex},
-        ${jobData.con_con},
-        ${jobData.con_bee},
-        ${jobData.con_tax},
-        ${jobData.contact},
-        ${jobData.memo},
-        ${jobData.status},
-        ${workdate},
-        ${frhour},
-        ${frmin},
-        ${tohour},
-        ${tomin},
-        ${jobData.mlevel},
-        ${jobData.slevel},
-        ${jobData.mgrade},
-        ${jobData.sgrade}
+        ${n(jobData.userid)},
+        ${n(jobData.title)},
+        ${n(jobData.addr1)},
+        ${n(jobData.addr2)},
+        ${n(jobData.paymoney)},
+        ${n(jobData.workcount)},
+        ${n(jobData.paymethod)},
+        ${n(jobData.con_age)},
+        ${n(jobData.con_fromage)},
+        ${n(jobData.con_toage)},
+        ${n(jobData.con_par)},
+        ${n(jobData.con_blo)},
+        ${n(jobData.con_sex)},
+        ${n(jobData.con_con)},
+        ${n(jobData.con_bee)},
+        ${n(jobData.con_tax)},
+        ${n(jobData.contact)},
+        ${n(jobData.memo)},
+        ${n(jobData.status)},
+        ${n(workdate)},
+        ${n(frhour)},
+        ${n(frmin)},
+        ${n(tohour)},
+        ${n(tomin)},
+        ${n(jobData.mlevel)},
+        ${n(jobData.slevel)},
+        ${n(jobData.mgrade)},
+        ${n(jobData.sgrade)}
       )
     `);
     return true;
