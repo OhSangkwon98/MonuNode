@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { 
   MapPin,
@@ -11,6 +12,7 @@ import type { Job } from '@shared/schema';
 import UsrJobLayout from './components/usr-job-layout';
 
 export default function UsrJobSeek() {
+  const { user } = useAuth();
   const [, setLocation] = useLocation();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [displayedJobs, setDisplayedJobs] = useState<Job[]>([]);
@@ -135,12 +137,18 @@ export default function UsrJobSeek() {
 
   useEffect(() => {
     const fetchJobs = async () => {
+      if (!user?.mb_id) {
+        setLoading(false);
+        return;
+      }
+      
       try {
         setLoading(true);
         const savedCount = sessionStorage.getItem('job-seek-count');
         const initialLimit = savedCount ? Math.max(parseInt(savedCount), pageSize) : pageSize;
         
-        const response = await fetch(`/api/jobs/seek/list?limit=${initialLimit}&offset=0`);
+        const userId = `?userId=${encodeURIComponent(user.mb_id)}`;
+        const response = await fetch(`/api/jobs/seek/list${userId}&limit=${initialLimit}&offset=0`);
         if (!response.ok) {
           throw new Error('구직 정보를 불러올 수 없습니다.');
         }
@@ -160,15 +168,16 @@ export default function UsrJobSeek() {
     if (pageSize > 0) {
       fetchJobs();
     }
-  }, [pageSize, refreshKey]);
+  }, [pageSize, refreshKey, user?.mb_id]);
 
   const loadMore = useCallback(async () => {
-    if (loadingMore || !hasMore) return;
+    if (loadingMore || !hasMore || !user?.mb_id) return;
     
     setLoadingMore(true);
     try {
       const currentLength = displayedJobs.length;
-      const response = await fetch(`/api/jobs/seek/list?limit=${pageSize}&offset=${currentLength}`);
+      const userId = `?userId=${encodeURIComponent(user.mb_id)}`;
+      const response = await fetch(`/api/jobs/seek/list${userId}&limit=${pageSize}&offset=${currentLength}`);
       if (!response.ok) {
         throw new Error('추가 데이터를 불러올 수 없습니다.');
       }
@@ -182,7 +191,7 @@ export default function UsrJobSeek() {
     } finally {
       setLoadingMore(false);
     }
-  }, [displayedJobs.length, pageSize, loadingMore, hasMore, totalJobs]);
+  }, [displayedJobs.length, pageSize, loadingMore, hasMore, totalJobs, user?.mb_id]);
 
   useEffect(() => {
     if (observerRef.current) {
