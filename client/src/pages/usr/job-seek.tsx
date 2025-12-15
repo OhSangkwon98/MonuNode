@@ -468,7 +468,7 @@ export default function UsrJobSeek() {
                         <tr
                           key={applicant.idx}
                           data-testid={`applicant-row-${applicant.idx}`}
-                          className={`transition-colors ${applicant.status === 'S' ? 'bg-yellow-100 hover:bg-yellow-200' : applicant.status === 'C' ? 'bg-blue-100 hover:bg-blue-200' : 'hover:bg-gray-50'}`}
+                          className={applicant.status === 'S' ? 'bg-yellow-200' : applicant.status === 'C' ? 'bg-red-100' : ''}
                         >
                           <td className="px-4 py-3 text-sm font-medium">{applicant.username}</td>
                           <td className="px-4 py-3 text-sm">{applicant.mb_hp || '-'}</td>
