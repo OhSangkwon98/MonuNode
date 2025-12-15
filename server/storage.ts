@@ -258,33 +258,29 @@ export class DatabaseStorage implements IStorage {
 
   async createJob(job: any): Promise<Job> {
     // Call stored procedure with 'CREATE' action
+    // Extract hour and minute from wfdate (YYYYMMDDhhmm format)
+    const wfdate = job.wfdate || '';
+    const frhour = wfdate.slice(8, 10) || '00';
+    const frmin = wfdate.slice(10, 12) || '00';
+    
+    // Extract hour and minute from wtdate (YYYYMMDDhhmm format)
+    const wtdate = job.wtdate || '';
+    const tohour = wtdate.slice(8, 10) || '00';
+    const tomin = wtdate.slice(10, 12) || '00';
+    
+    // Extract workdate (YYYYMMDD format)
+    const workdate = job.workdate || wfdate.slice(0, 8) || '';
+    
     const result = await db.execute(sql`
       CALL sp_pro_job(
         'CREATE',
         NULL,
-        ${job.unid},
         ${job.userid},
-        ${job.username},
-        ${job.comid},
-        ${job.comname},
-        ${job.custid},
-        ${job.custname},
-        ${job.siteid},
-        ${job.sitename},
-        ${job.transid},
-        ${job.transname},
         ${job.title},
-        ${job.workcount},
-        ${job.setcount},
-        ${job.wfdate},
-        ${job.wtdate},
-        ${job.workdate},
-        ${job.workclose},
         ${job.addr1},
         ${job.addr2},
-        ${job.latitude},
-        ${job.longitude},
         ${job.paymoney},
+        ${job.workcount},
         ${job.paymethod},
         ${job.con_age},
         ${job.con_fromage},
@@ -298,12 +294,13 @@ export class DatabaseStorage implements IStorage {
         ${job.contact},
         ${job.memo},
         ${job.status},
-        ${job.distance},
+        ${workdate},
+        ${frhour},
+        ${frmin},
+        ${tohour},
+        ${tomin},
         ${job.mlevel},
         ${job.slevel},
-        ${job.limit_type},
-        ${job.postingdt},
-        ${job.sigungu},
         ${job.mgrade},
         ${job.sgrade}
       )
