@@ -369,9 +369,59 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteJob(idx: number): Promise<boolean> {
-    // Call stored procedure with 'delete' action
+    // Fetch the job data first
+    const [jobData] = await db.select().from(g5Job).where(eq(g5Job.idx, idx));
+    if (!jobData) {
+      return false;
+    }
+    
+    // Call stored procedure with 'DELETE' action, same as UPDATE
+    // Extract hour and minute from wfdate (YYYYMMDDhhmm format)
+    const wfdate = jobData.wfdate || '';
+    const frhour = wfdate.slice(8, 10) || '00';
+    const frmin = wfdate.slice(10, 12) || '00';
+    
+    // Extract hour and minute from wtdate (YYYYMMDDhhmm format)
+    const wtdate = jobData.wtdate || '';
+    const tohour = wtdate.slice(8, 10) || '00';
+    const tomin = wtdate.slice(10, 12) || '00';
+    
+    // Extract workdate (YYYYMMDD format)
+    const workdate = jobData.workdate || wfdate.slice(0, 8) || '';
+    
     const result = await db.execute(sql`
-      CALL sp_pro_job('delete', ${idx})
+      CALL sp_pro_job(
+        'DELETE',
+        ${idx},
+        ${jobData.userid},
+        ${jobData.title},
+        ${jobData.addr1},
+        ${jobData.addr2},
+        ${jobData.paymoney},
+        ${jobData.workcount},
+        ${jobData.paymethod},
+        ${jobData.con_age},
+        ${jobData.con_fromage},
+        ${jobData.con_toage},
+        ${jobData.con_par},
+        ${jobData.con_blo},
+        ${jobData.con_sex},
+        ${jobData.con_con},
+        ${jobData.con_bee},
+        ${jobData.con_tax},
+        ${jobData.contact},
+        ${jobData.memo},
+        ${jobData.status},
+        ${workdate},
+        ${frhour},
+        ${frmin},
+        ${tohour},
+        ${tomin},
+        ${jobData.mlevel},
+        ${jobData.slevel},
+        ${jobData.mgrade},
+        ${jobData.sgrade}
+      )
     `);
     return true;
   }
