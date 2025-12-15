@@ -21,7 +21,7 @@ interface UsrJobLayoutProps {
 
 export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobLayoutProps) {
   const { user, logout } = useAuth();
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
   const [menuLevel, setMenuLevel] = useState<MenuLevel>('main');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -103,7 +103,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
               onClick={() => setLocation('/usr/job-staff-create')}
               variant="outline"
               size="sm"
-              className="text-sm"
+              className={`text-sm ${location === '/usr/job-staff-create' ? 'bg-blue-50 border-blue-300' : ''}`}
             >
               구인등록
             </Button>
