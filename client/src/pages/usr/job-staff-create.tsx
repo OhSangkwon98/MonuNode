@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
@@ -10,6 +10,8 @@ export default function UsrJobStaffCreate() {
   const [, setLocation] = useLocation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [isCopy, setIsCopy] = useState(false);
+  const [copyJobIdx, setCopyJobIdx] = useState<number | null>(null);
   
   const [formData, setFormData] = useState({
     title: '',
@@ -35,6 +37,43 @@ export default function UsrJobStaffCreate() {
     con_tax: 'Y'
   });
 
+  useEffect(() => {
+    const copyData = sessionStorage.getItem('copyJobData');
+    if (copyData) {
+      try {
+        const job = JSON.parse(copyData);
+        setFormData({
+          title: job.title || '',
+          comname: job.comname || '',
+          custname: job.custname || '',
+          sitename: job.sitename || '',
+          workcount: job.workcount || '',
+          addr1: job.addr1 || '',
+          paymoney: job.paymoney || '',
+          wfdate: job.wfdate || '',
+          wtdate: job.wtdate || '',
+          workdate: job.workdate || '',
+          contact: job.contact || '',
+          memo: job.memo || '',
+          con_age: job.con_age || 'N',
+          con_fromage: job.con_fromage || '',
+          con_toage: job.con_toage || '',
+          con_par: job.con_par || 'N',
+          con_blo: job.con_blo || 'Y',
+          con_sex: job.con_sex || 'A',
+          con_con: job.con_con || 'A',
+          con_bee: job.con_bee || 'N',
+          con_tax: job.con_tax || 'Y'
+        });
+        setIsCopy(true);
+        setCopyJobIdx(job.idx);
+        sessionStorage.removeItem('copyJobData');
+      } catch (err) {
+        console.error('Failed to parse copy data:', err);
+      }
+    }
+  }, []);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
     setFormData(prev => ({
@@ -53,39 +92,44 @@ export default function UsrJobStaffCreate() {
 
     setLoading(true);
     try {
-      const response = await fetch('/api/jobs', {
-        method: 'POST',
+      const method = isCopy ? 'PATCH' : 'POST';
+      const url = isCopy ? `/api/jobs/${copyJobIdx}` : '/api/jobs';
+      const body = {
+        ...formData,
+        userid: user?.mb_id,
+        username: user?.mb_name,
+        unid: user?.mb_unid,
+        custid: '',
+        siteid: '',
+        transid: '',
+        transname: '',
+        setcount: 0,
+        workclose: 'N',
+        addr2: '',
+        latitude: '',
+        longitude: '',
+        paymethod: 'H',
+        distance: '',
+        mlevel: '5',
+        slevel: '0',
+        limit_type: '',
+        postingdt: new Date().toISOString().slice(0, 12),
+        sigungu: '',
+        mgrade: '',
+        sgrade: '',
+        status: 'W',
+        regdate: new Date(),
+        _process: isCopy ? 'COPY' : undefined
+      };
+
+      const response = await fetch(url, {
+        method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...formData,
-          userid: user?.mb_id,
-          username: user?.mb_name,
-          unid: user?.mb_unid,
-          custid: '',
-          siteid: '',
-          transid: '',
-          transname: '',
-          setcount: 0,
-          workclose: 'N',
-          addr2: '',
-          latitude: '',
-          longitude: '',
-          paymethod: 'H',
-          distance: '',
-          mlevel: '5',
-          slevel: '0',
-          limit_type: '',
-          postingdt: new Date().toISOString().slice(0, 12),
-          sigungu: '',
-          mgrade: '',
-          sgrade: '',
-          status: 'W',
-          regdate: new Date()
-        })
+        body: JSON.stringify(body)
       });
 
       if (response.ok) {
-        alert('구인정보가 등록되었습니다.');
+        alert(isCopy ? '구인정보가 복사되었습니다.' : '구인정보가 등록되었습니다.');
         setLocation('/usr/job-seek');
       } else {
         const data = await response.json();
@@ -112,7 +156,7 @@ export default function UsrJobStaffCreate() {
 
         <div className="bg-white rounded-lg shadow-sm overflow-hidden">
           <div className="p-4 border-b bg-gray-50">
-            <h1 className="text-xl font-bold">구인정보 등록</h1>
+            <h1 className="text-xl font-bold">{isCopy ? '구인정보 복사' : '구인정보 등록'}</h1>
           </div>
 
           {error && (

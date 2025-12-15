@@ -389,7 +389,8 @@ export default function UsrJobSeek() {
                     data-testid={`button-copy-${job.idx}`}
                     onClick={(e) => {
                       e.stopPropagation();
-                      /* TODO: 복사 기능 */
+                      sessionStorage.setItem('copyJobData', JSON.stringify(job));
+                      setLocation('/usr/job-staff-create');
                     }}
                     className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-slate-600 text-white hover:bg-slate-700 transition-colors"
                   >

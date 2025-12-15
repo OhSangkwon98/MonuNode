@@ -312,8 +312,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateJob(idx: number, job: any): Promise<Job | undefined> {
-    // Call stored procedure with 'update' action
-    const { idx: _, regdate, ...updateData } = job;
+    // Call stored procedure with 'update' or 'copy' action
+    const { idx: _, regdate, _process, ...updateData } = job;
+    const process = _process || 'UPDATE';
     
     // Extract hour and minute from wfdate (YYYYMMDDhhmm format)
     const wfdate = updateData.wfdate || '';
@@ -330,7 +331,7 @@ export class DatabaseStorage implements IStorage {
     
     const result = await db.execute(sql`
       CALL sp_pro_job(
-        'UPDATE',
+        ${process},
         ${idx},
         ${updateData.userid},
         ${updateData.title},
