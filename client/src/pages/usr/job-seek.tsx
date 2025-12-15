@@ -6,10 +6,20 @@ import {
   Users,
   Calendar,
   Loader2,
-  Info
+  Info,
+  X
 } from 'lucide-react';
 import type { Job } from '@shared/schema';
 import UsrJobLayout from './components/usr-job-layout';
+
+interface Applicant {
+  idx: number;
+  userid: string;
+  username: string;
+  mb_hp: string;
+  status: string;
+  regdate: string;
+}
 
 export default function UsrJobSeek() {
   const { user } = useAuth();
@@ -26,6 +36,10 @@ export default function UsrJobSeek() {
   const observerRef = useRef<IntersectionObserver | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const scrollRestoredRef = useRef(false);
+  const [showApplicantsModal, setShowApplicantsModal] = useState(false);
+  const [applicants, setApplicants] = useState<Applicant[]>([]);
+  const [applicantsLoading, setApplicantsLoading] = useState(false);
+  const [selectedJobIdx, setSelectedJobIdx] = useState<number | null>(null);
 
   const handleRefresh = useCallback(() => {
     setRefreshKey(prev => prev + 1);
@@ -56,6 +70,36 @@ export default function UsrJobSeek() {
     sessionStorage.setItem('job-seek-scroll', window.scrollY.toString());
     sessionStorage.setItem('job-seek-count', displayedJobs.length.toString());
     setLocation(`/usr/job-seek-detail/${jobIdx}`);
+  };
+
+  const handleShowApplicants = async (jobIdx: number, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSelectedJobIdx(jobIdx);
+    setApplicantsLoading(true);
+    try {
+      const response = await fetch(`/api/jobs/${jobIdx}/applicants`);
+      if (response.ok) {
+        const data = await response.json();
+        setApplicants(data);
+      }
+    } catch (err) {
+      console.error('Failed to fetch applicants:', err);
+    } finally {
+      setApplicantsLoading(false);
+      setShowApplicantsModal(true);
+    }
+  };
+
+  const getStatusLabel = (status: string) => {
+    if (status === 'S') return '지원';
+    if (status === 'C') return '취소';
+    return status;
+  };
+
+  const getStatusColor = (status: string) => {
+    if (status === 'S') return 'bg-blue-100 text-blue-700';
+    if (status === 'C') return 'bg-red-100 text-red-700';
+    return 'bg-gray-100 text-gray-700';
   };
 
   useEffect(() => {
@@ -315,10 +359,7 @@ export default function UsrJobSeek() {
                   </button>
                   <button
                     data-testid={`button-applicants-${job.idx}`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      /* TODO: 지원자보기 기능 */
-                    }}
+                    onClick={(e) => handleShowApplicants(job.idx, e)}
                     className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-green-600 text-white hover:bg-green-700 transition-colors"
                   >
                     지원자보기
@@ -344,6 +385,70 @@ export default function UsrJobSeek() {
                   <span>불러오는 중...</span>
                 </div>
               )}
+            </div>
+          </div>
+        )}
+
+        {showApplicantsModal && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-lg shadow-lg max-w-2xl w-full max-h-96 overflow-hidden flex flex-col">
+              <div className="flex items-center justify-between p-6 border-b">
+                <h2 className="text-lg font-bold">지원자 목록</h2>
+                <button
+                  onClick={() => setShowApplicantsModal(false)}
+                  className="p-1 hover:bg-gray-100 rounded transition-colors"
+                  data-testid="button-close-applicants-modal"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+              
+              <div className="flex-1 overflow-y-auto">
+                {applicantsLoading ? (
+                  <div className="flex items-center justify-center h-32 text-slate-500">
+                    <Loader2 className="h-5 w-5 animate-spin mr-2" />
+                    로딩 중...
+                  </div>
+                ) : applicants.length === 0 ? (
+                  <div className="flex items-center justify-center h-32 text-slate-500">
+                    지원자가 없습니다.
+                  </div>
+                ) : (
+                  <div className="divide-y">
+                    {applicants.map((applicant) => (
+                      <div
+                        key={applicant.idx}
+                        data-testid={`applicant-row-${applicant.idx}`}
+                        className="p-4 hover:bg-gray-50 transition-colors"
+                      >
+                        <div className="grid grid-cols-4 gap-4 text-sm">
+                          <div>
+                            <div className="text-gray-600 text-xs mb-1">이름</div>
+                            <div className="font-medium">{applicant.username}</div>
+                          </div>
+                          <div>
+                            <div className="text-gray-600 text-xs mb-1">전화번호</div>
+                            <div className="font-medium">{applicant.mb_hp || '-'}</div>
+                          </div>
+                          <div>
+                            <div className="text-gray-600 text-xs mb-1">상태</div>
+                            <span
+                              data-testid={`status-${applicant.idx}`}
+                              className={`inline-block px-2 py-1 rounded text-xs font-medium ${getStatusColor(applicant.status)}`}
+                            >
+                              {getStatusLabel(applicant.status)}
+                            </span>
+                          </div>
+                          <div>
+                            <div className="text-gray-600 text-xs mb-1">등록일자</div>
+                            <div className="font-medium text-xs">{applicant.regdate}</div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )}

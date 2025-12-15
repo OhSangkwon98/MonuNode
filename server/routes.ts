@@ -591,6 +591,17 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/jobs/:idx/applicants", async (req, res) => {
+    try {
+      const idx = parseInt(req.params.idx);
+      const applicants = await storage.getJobApplicants(idx);
+      res.json(applicants);
+    } catch (error) {
+      console.error("Get job applicants error:", error);
+      res.status(500).json({ message: "지원자 정보를 불러오는 중 오류가 발생했습니다." });
+    }
+  });
+
   app.get("/api/jobs/:idx", async (req, res) => {
     try {
       const idx = parseInt(req.params.idx);

@@ -36,6 +36,8 @@ export interface IStorage {
   getJobsSeek(limit: number, offset: number, userId?: string): Promise<{ jobs: Job[], total: number }>;
   // 나의모누 (내가 선택한 일자리)
   getJobsMy(userId: string, limit: number, offset: number): Promise<{ jobs: Job[], total: number }>;
+  // 지원자 조회
+  getJobApplicants(jobIdx: number): Promise<any[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -405,6 +407,24 @@ export class DatabaseStorage implements IStorage {
       UPDATE g5_work SET status = ${status} WHERE job = ${jobIdx}
     `);
     return true;
+  }
+
+  async getJobApplicants(jobIdx: number): Promise<any[]> {
+    const result = await db.execute(sql`
+      SELECT 
+        w.idx,
+        w.userid,
+        w.status,
+        w.regdate,
+        m.mb_hp,
+        (SELECT COALESCE(username, '') FROM g5_work WHERE idx = w.idx LIMIT 1) as username
+      FROM g5_work w
+      LEFT JOIN g5_member m ON m.mb_id = w.userid
+      WHERE w.job = ${jobIdx}
+      ORDER BY w.regdate DESC
+    `);
+    // @ts-ignore
+    return result[0] || [];
   }
 }
 
