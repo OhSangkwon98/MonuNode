@@ -86,7 +86,7 @@ export default function UsrJobStaffCreate() {
 
       if (response.ok) {
         alert('구인정보가 등록되었습니다.');
-        setLocation('/usr/job-staff');
+        setLocation('/usr/job-seek');
       } else {
         const data = await response.json();
         setError(data.message || '등록 실패');
