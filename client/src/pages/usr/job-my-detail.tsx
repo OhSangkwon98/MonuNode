@@ -211,7 +211,7 @@ export default function UsrJobMyDetail() {
                     {job.addr2 && <span className="ml-2">{job.addr2}</span>}
                   </div>
                   <Button
-                    variant="outline"
+                    variant="default"
                     size="sm"
                     onClick={() => {
                       if (job?.latitude && job?.longitude) {
@@ -226,6 +226,7 @@ export default function UsrJobMyDetail() {
                         );
                       }
                     }}
+                    className="bg-blue-600 text-white hover:bg-blue-700"
                   >
                     <Navigation size={16} className="mr-1" />
                     길찾기
