@@ -100,7 +100,7 @@ export default function UsrJobStaffCreate() {
   };
 
   return (
-    <UsrJobLayout activeTab="seek">
+    <UsrJobLayout activeTab="create">
       <div className="max-w-2xl mx-auto p-4">
         <button
           onClick={() => setLocation('/usr/job-seek')}

@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-type TabType = 'staff' | 'my' | 'seek';
+type TabType = 'staff' | 'my' | 'seek' | 'create';
 type MenuLevel = 'main' | 'profile' | 'profile1' | 'profile2' | 'profile3';
 
 interface UsrJobLayoutProps {
@@ -42,7 +42,8 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
     const urls = {
       staff: '/usr/job-staff',
       my: '/usr/job-my',
-      seek: '/usr/job-seek'
+      seek: '/usr/job-seek',
+      create: '/usr/job-staff-create'
     };
     if (tab === activeTab) {
       if (onRefresh) {
