@@ -11,7 +11,9 @@ export default function UsrJobStaffCreate() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [isCopy, setIsCopy] = useState(false);
+  const [isEdit, setIsEdit] = useState(false);
   const [copyJobIdx, setCopyJobIdx] = useState<number | null>(null);
+  const [editJobIdx, setEditJobIdx] = useState<number | null>(null);
   
   const [formData, setFormData] = useState({
     title: '',
@@ -38,38 +40,79 @@ export default function UsrJobStaffCreate() {
   });
 
   useEffect(() => {
-    const copyData = sessionStorage.getItem('copyJobData');
-    if (copyData) {
-      try {
-        const job = JSON.parse(copyData);
-        setFormData({
-          title: job.title || '',
-          comname: job.comname || '',
-          custname: job.custname || '',
-          sitename: job.sitename || '',
-          workcount: job.workcount || '',
-          addr1: job.addr1 || '',
-          paymoney: job.paymoney || '',
-          wfdate: job.wfdate || '',
-          wtdate: job.wtdate || '',
-          workdate: job.workdate || '',
-          contact: job.contact || '',
-          memo: job.memo || '',
-          con_age: job.con_age || 'N',
-          con_fromage: job.con_fromage || '',
-          con_toage: job.con_toage || '',
-          con_par: job.con_par || 'N',
-          con_blo: job.con_blo || 'Y',
-          con_sex: job.con_sex || 'A',
-          con_con: job.con_con || 'A',
-          con_bee: job.con_bee || 'N',
-          con_tax: job.con_tax || 'Y'
-        });
-        setIsCopy(true);
-        setCopyJobIdx(job.idx);
-        sessionStorage.removeItem('copyJobData');
-      } catch (err) {
-        console.error('Failed to parse copy data:', err);
+    const urlParams = new URLSearchParams(window.location.search);
+    const mode = urlParams.get('mode');
+    const idx = urlParams.get('idx');
+    
+    if (mode === 'edit' && idx) {
+      setIsEdit(true);
+      setEditJobIdx(parseInt(idx));
+      const editData = sessionStorage.getItem('editJobData');
+      if (editData) {
+        try {
+          const job = JSON.parse(editData);
+          setFormData({
+            title: job.title || '',
+            comname: job.comname || '',
+            custname: job.custname || '',
+            sitename: job.sitename || '',
+            workcount: job.workcount || '',
+            addr1: job.addr1 || '',
+            paymoney: job.paymoney || '',
+            wfdate: job.wfdate || '',
+            wtdate: job.wtdate || '',
+            workdate: job.workdate || '',
+            contact: job.contact || '',
+            memo: job.memo || '',
+            con_age: job.con_age || 'N',
+            con_fromage: job.con_fromage || '',
+            con_toage: job.con_toage || '',
+            con_par: job.con_par || 'N',
+            con_blo: job.con_blo || 'Y',
+            con_sex: job.con_sex || 'A',
+            con_con: job.con_con || 'A',
+            con_bee: job.con_bee || 'N',
+            con_tax: job.con_tax || 'Y'
+          });
+          sessionStorage.removeItem('editJobData');
+        } catch (err) {
+          console.error('Failed to parse edit data:', err);
+        }
+      }
+    } else {
+      const copyData = sessionStorage.getItem('copyJobData');
+      if (copyData) {
+        try {
+          const job = JSON.parse(copyData);
+          setFormData({
+            title: job.title || '',
+            comname: job.comname || '',
+            custname: job.custname || '',
+            sitename: job.sitename || '',
+            workcount: job.workcount || '',
+            addr1: job.addr1 || '',
+            paymoney: job.paymoney || '',
+            wfdate: job.wfdate || '',
+            wtdate: job.wtdate || '',
+            workdate: job.workdate || '',
+            contact: job.contact || '',
+            memo: job.memo || '',
+            con_age: job.con_age || 'N',
+            con_fromage: job.con_fromage || '',
+            con_toage: job.con_toage || '',
+            con_par: job.con_par || 'N',
+            con_blo: job.con_blo || 'Y',
+            con_sex: job.con_sex || 'A',
+            con_con: job.con_con || 'A',
+            con_bee: job.con_bee || 'N',
+            con_tax: job.con_tax || 'Y'
+          });
+          setIsCopy(true);
+          setCopyJobIdx(job.idx);
+          sessionStorage.removeItem('copyJobData');
+        } catch (err) {
+          console.error('Failed to parse copy data:', err);
+        }
       }
     }
   }, []);
@@ -92,8 +135,8 @@ export default function UsrJobStaffCreate() {
 
     setLoading(true);
     try {
-      const method = isCopy ? 'PATCH' : 'POST';
-      const url = isCopy ? `/api/jobs/${copyJobIdx}` : '/api/jobs';
+      const method = isCopy || isEdit ? 'PATCH' : 'POST';
+      const url = isCopy || isEdit ? `/api/jobs/${isCopy ? copyJobIdx : editJobIdx}` : '/api/jobs';
       const body = {
         ...formData,
         userid: user?.mb_id,
@@ -119,7 +162,7 @@ export default function UsrJobStaffCreate() {
         sgrade: '',
         status: 'W',
         regdate: new Date(),
-        _process: isCopy ? 'COPY' : undefined
+        _process: isCopy ? 'COPY' : isEdit ? 'UPDATE' : undefined
       };
 
       const response = await fetch(url, {
@@ -129,14 +172,17 @@ export default function UsrJobStaffCreate() {
       });
 
       if (response.ok) {
-        alert(isCopy ? '구인정보가 복사되었습니다.' : '구인정보가 등록되었습니다.');
+        let message = '구인정보가 등록되었습니다.';
+        if (isCopy) message = '구인정보가 복사되었습니다.';
+        if (isEdit) message = '구인정보가 수정되었습니다.';
+        alert(message);
         setLocation('/usr/job-seek');
       } else {
         const data = await response.json();
-        setError(data.message || '등록 실패');
+        setError(data.message || '요청 실패');
       }
     } catch (err) {
-      setError('등록 중 오류가 발생했습니다.');
+      setError('요청 중 오류가 발생했습니다.');
       console.error(err);
     } finally {
       setLoading(false);
@@ -156,7 +202,7 @@ export default function UsrJobStaffCreate() {
 
         <div className="bg-white rounded-lg shadow-sm overflow-hidden">
           <div className="p-4 border-b bg-gray-50">
-            <h1 className="text-xl font-bold">{isCopy ? '구인정보 복사' : '구인정보 등록'}</h1>
+            <h1 className="text-xl font-bold">{isEdit ? '구인정보 수정' : isCopy ? '구인정보 복사' : '구인정보 등록'}</h1>
           </div>
 
           {error && (

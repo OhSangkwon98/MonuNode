@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/lib/auth";
-import { useParams } from "wouter";
+import { useParams, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -52,6 +52,7 @@ function NaverMap({ latitude, longitude, address }: NaverMapProps) {
 export default function UsrJobSeekDetail() {
   const { user } = useAuth();
   const params = useParams<{ idx: string }>();
+  const [, setLocation] = useLocation();
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -143,6 +144,13 @@ export default function UsrJobSeekDetail() {
     return found ? found.codenm : code;
   };
 
+  const handleEdit = () => {
+    if (job) {
+      sessionStorage.setItem('editJobData', JSON.stringify(job));
+      setLocation(`/usr/job-staff-create?mode=edit&idx=${job.idx}`);
+    }
+  };
+
   return (
     <UsrJobLayout activeTab="seek">
       <div className="max-w-2xl mx-auto">
@@ -155,6 +163,16 @@ export default function UsrJobSeekDetail() {
             <ArrowLeft size={16} className="mr-1" />
             뒤로
           </Button>
+          {job && job.userid === user?.mb_id && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleEdit}
+              data-testid="button-edit-job"
+            >
+              편집
+            </Button>
+          )}
         </div>
 
         {loading && (
