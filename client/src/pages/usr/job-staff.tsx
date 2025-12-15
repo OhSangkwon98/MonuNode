@@ -5,7 +5,8 @@ import {
   Users,
   Calendar,
   Loader2,
-  Info
+  Info,
+  Navigation
 } from 'lucide-react';
 import type { Job } from '@shared/schema';
 import UsrJobLayout from './components/usr-job-layout';
@@ -236,7 +237,7 @@ export default function UsrJobStaff() {
               <div 
                 key={job.idx} 
                 data-testid={`job-card-${job.idx}`}
-                className={`bg-white p-6 rounded-lg shadow-sm relative overflow-hidden ${job.workclose === 'Y' ? 'cursor-not-allowed' : 'hover:shadow-md transition-shadow cursor-pointer'}`}
+                className={`bg-white p-6 rounded-lg shadow-sm relative overflow-hidden flex items-start gap-4 ${job.workclose === 'Y' ? 'cursor-not-allowed' : 'hover:shadow-md transition-shadow cursor-pointer'}`}
                 onClick={() => job.workclose !== 'Y' && handleJobClick(job.idx)}
               >
                 {job.workclose === 'Y' && (
@@ -244,7 +245,7 @@ export default function UsrJobStaff() {
                     <span className="text-6xl font-bold text-red-500/30 rotate-[-15deg] select-none">마감</span>
                   </div>
                 )}
-                <div className={job.workclose === 'Y' ? 'opacity-60' : ''}>
+                <div className={`flex-1 ${job.workclose === 'Y' ? 'opacity-60' : ''}`}>
                   <h3 className="text-lg font-bold text-slate-900 mb-2 truncate" data-testid={`job-title-${job.idx}`}>
                     {job.title}
                   </h3>
@@ -292,6 +293,28 @@ export default function UsrJobStaff() {
                     </div>
                   </div>
                 </div>
+
+                <button
+                  data-testid={`button-directions-${job.idx}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (job?.latitude && job?.longitude) {
+                      window.open(
+                        `https://map.kakao.com/link/to/${encodeURIComponent(job.addr1 || "목적지")},${job.latitude},${job.longitude}`,
+                        "_blank"
+                      );
+                    } else if (job?.addr1) {
+                      window.open(
+                        `https://map.kakao.com/link/search/${encodeURIComponent(job.addr1)}`,
+                        "_blank"
+                      );
+                    }
+                  }}
+                  className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-blue-600 text-white hover:bg-blue-700 transition-colors flex-shrink-0"
+                >
+                  <Navigation size={16} className="inline mr-1" />
+                  길찾기
+                </button>
               </div>
             ))}
 
