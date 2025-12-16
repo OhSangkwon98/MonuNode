@@ -49,7 +49,7 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
       onRefresh();
     }
     if (tab === 'create') {
-      window.location.href = urls[tab];
+      setLocation(`${urls[tab]}?t=${Date.now()}`);
     } else {
       setLocation(urls[tab]);
     }
