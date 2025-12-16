@@ -284,9 +284,6 @@ export default function UsrJobStaffCreate() {
         </Button>
 
         <Card>
-          <CardHeader className="bg-gray-50 border-b">
-            <CardTitle>{isEdit ? '구인정보 수정' : isCopy ? '구인정보 복사' : '구인정보 등록'}</CardTitle>
-          </CardHeader>
           <CardContent className="p-0">
             {error && (
               <div className="bg-red-50 border-b border-red-200 text-red-800 p-4">
