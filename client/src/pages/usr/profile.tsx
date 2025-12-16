@@ -30,12 +30,26 @@ interface ProfileFormData {
   mb_country: string;
 }
 
+interface DocumentFile {
+  type: 'id_card' | 'safety_cert' | 'business_cert';
+  file?: File;
+  preview?: string;
+  isLoading?: boolean;
+  error?: string;
+  data?: Record<string, any>;
+}
+
 export default function UsrProfile() {
   const { user, login } = useAuth();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [bankCodes, setBankCodes] = useState<{ code: string; codenm: string }[]>([]);
+  const [documents, setDocuments] = useState<Record<string, DocumentFile>>({
+    id_card: { type: 'id_card' },
+    safety_cert: { type: 'safety_cert' },
+    business_cert: { type: 'business_cert' }
+  });
   
   const [formData, setFormData] = useState<ProfileFormData>({
     mb_name: '',
@@ -92,6 +106,74 @@ export default function UsrProfile() {
 
   const handleChange = (field: keyof ProfileFormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleDocumentUpload = async (docType: string, file: File) => {
+    if (!file) return;
+
+    setDocuments(prev => ({
+      ...prev,
+      [docType]: { ...prev[docType], isLoading: true, error: '' }
+    }));
+
+    try {
+      const formData = new FormData();
+      formData.append('image', file);
+      formData.append('documentType', docType);
+
+      const response = await fetch('/api/members/upload-document', {
+        method: 'POST',
+        body: formData
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        const preview = URL.createObjectURL(file);
+        setDocuments(prev => ({
+          ...prev,
+          [docType]: {
+            ...prev[docType],
+            file,
+            preview,
+            data: result.data,
+            isLoading: false
+          }
+        }));
+        toast({
+          title: '업로드 성공',
+          description: '문서가 업로드되었습니다.'
+        });
+      } else {
+        setDocuments(prev => ({
+          ...prev,
+          [docType]: {
+            ...prev[docType],
+            isLoading: false,
+            error: result.error || '업로드 실패'
+          }
+        }));
+        toast({
+          variant: 'destructive',
+          title: '업로드 실패',
+          description: result.error || '다시 시도해주세요.'
+        });
+      }
+    } catch (error) {
+      setDocuments(prev => ({
+        ...prev,
+        [docType]: {
+          ...prev[docType],
+          isLoading: false,
+          error: '업로드 중 오류가 발생했습니다.'
+        }
+      }));
+      toast({
+        variant: 'destructive',
+        title: '오류',
+        description: '파일 업로드 중 오류가 발생했습니다.'
+      });
+    }
   };
 
   const handleSubmit = async () => {
@@ -274,83 +356,82 @@ export default function UsrProfile() {
           <div>
             <h2 className="text-lg font-semibold mb-4">증빙서류</h2>
             <div className="space-y-4">
-              <div>
-                <Label>신분증</Label>
-                <div className="mt-2 border-2 border-dashed border-gray-300 rounded-lg p-4">
-                  <div className="flex items-center justify-center gap-2 text-gray-500">
-                    <Upload className="h-5 w-5" />
-                    <span className="text-sm">이미지를 업로드하세요</span>
-                  </div>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    id="id-card-upload"
-                    data-testid="input-id-card"
-                  />
-                  <label
-                    htmlFor="id-card-upload"
-                    className="mt-2 block w-full text-center cursor-pointer"
-                  >
-                    <span className="inline-flex items-center gap-1 px-3 py-1.5 text-sm bg-blue-50 text-blue-600 rounded-md hover:bg-blue-100">
-                      <FileText className="h-4 w-4" />
-                      파일 선택
-                    </span>
-                  </label>
+              {(['id_card', 'safety_cert', 'business_cert'] as const).map((docType) => (
+                <div key={docType}>
+                  <Label>
+                    {docType === 'id_card' && '신분증'}
+                    {docType === 'safety_cert' && '안전교육이수증'}
+                    {docType === 'business_cert' && '사업자등록증'}
+                  </Label>
+                  {documents[docType]?.preview ? (
+                    <div className="mt-2 relative">
+                      <img
+                        src={documents[docType].preview}
+                        alt="preview"
+                        className="w-full max-h-48 object-cover rounded-lg border"
+                      />
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        className="absolute top-2 right-2"
+                        onClick={() => {
+                          setDocuments(prev => ({
+                            ...prev,
+                            [docType]: { type: docType as any }
+                          }));
+                        }}
+                        data-testid={`button-remove-${docType}`}
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                      {documents[docType]?.data && (
+                        <div className="mt-2 text-sm text-gray-600 bg-blue-50 p-2 rounded">
+                          <div>이름: {documents[docType].data?.name || '-'}</div>
+                          <div>발급일: {documents[docType].data?.issueDate || '-'}</div>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="mt-2 border-2 border-dashed border-gray-300 rounded-lg p-4">
+                      {documents[docType]?.isLoading ? (
+                        <div className="flex items-center justify-center gap-2 text-gray-500">
+                          <div className="animate-spin">⏳</div>
+                          <span className="text-sm">처리 중...</span>
+                        </div>
+                      ) : documents[docType]?.error ? (
+                        <div className="text-red-600 text-sm">{documents[docType].error}</div>
+                      ) : (
+                        <div className="flex items-center justify-center gap-2 text-gray-500">
+                          <Upload className="h-5 w-5" />
+                          <span className="text-sm">이미지를 업로드하세요</span>
+                        </div>
+                      )}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        id={`${docType}-upload`}
+                        data-testid={`input-${docType}`}
+                        onChange={(e) => {
+                          const file = e.currentTarget.files?.[0];
+                          if (file) {
+                            handleDocumentUpload(docType, file);
+                          }
+                        }}
+                      />
+                      <label
+                        htmlFor={`${docType}-upload`}
+                        className="mt-2 block w-full text-center cursor-pointer"
+                      >
+                        <span className="inline-flex items-center gap-1 px-3 py-1.5 text-sm bg-blue-50 text-blue-600 rounded-md hover:bg-blue-100">
+                          <FileText className="h-4 w-4" />
+                          파일 선택
+                        </span>
+                      </label>
+                    </div>
+                  )}
                 </div>
-              </div>
-
-              <div>
-                <Label>안전교육이수증</Label>
-                <div className="mt-2 border-2 border-dashed border-gray-300 rounded-lg p-4">
-                  <div className="flex items-center justify-center gap-2 text-gray-500">
-                    <Upload className="h-5 w-5" />
-                    <span className="text-sm">이미지를 업로드하세요</span>
-                  </div>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    id="safety-cert-upload"
-                    data-testid="input-safety-cert"
-                  />
-                  <label
-                    htmlFor="safety-cert-upload"
-                    className="mt-2 block w-full text-center cursor-pointer"
-                  >
-                    <span className="inline-flex items-center gap-1 px-3 py-1.5 text-sm bg-blue-50 text-blue-600 rounded-md hover:bg-blue-100">
-                      <FileText className="h-4 w-4" />
-                      파일 선택
-                    </span>
-                  </label>
-                </div>
-              </div>
-
-              <div>
-                <Label>사업자등록증</Label>
-                <div className="mt-2 border-2 border-dashed border-gray-300 rounded-lg p-4">
-                  <div className="flex items-center justify-center gap-2 text-gray-500">
-                    <Upload className="h-5 w-5" />
-                    <span className="text-sm">이미지를 업로드하세요</span>
-                  </div>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    id="business-cert-upload"
-                    data-testid="input-business-cert"
-                  />
-                  <label
-                    htmlFor="business-cert-upload"
-                    className="mt-2 block w-full text-center cursor-pointer"
-                  >
-                    <span className="inline-flex items-center gap-1 px-3 py-1.5 text-sm bg-blue-50 text-blue-600 rounded-md hover:bg-blue-100">
-                      <FileText className="h-4 w-4" />
-                      파일 선택
-                    </span>
-                  </label>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 

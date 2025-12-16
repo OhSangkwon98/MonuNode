@@ -5,6 +5,14 @@ import { db } from "./db";
 import { sql, eq } from "drizzle-orm";
 import { g5Member, g5Code, g5Job, g5Work, g5Devinfo } from "@shared/schema";
 import * as admin from "firebase-admin";
+import multer from "multer";
+import * as fs from "fs/promises";
+import { performOCR } from "./ocr";
+
+const upload = multer({
+  dest: "uploads/",
+  limits: { fileSize: 20 * 1024 * 1024 }, // 20MB limit
+});
 
 // SMS 발송 함수
 // SMS_MODE 환경변수: 'real' = 실제 Aligo SMS 발송, 그 외 = 모의 구현
@@ -1129,6 +1137,55 @@ export async function registerRoutes(
     } catch (error) {
       console.error("FCM send error:", error);
       res.status(500).json({ message: "FCM 발송 중 오류가 발생했습니다." });
+    }
+  });
+
+  // 이미지 업로드 및 OCR 처리
+  app.post("/api/members/upload-document", upload.single("image"), async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ error: "이미지 파일이 제공되지 않았습니다." });
+      }
+
+      const { documentType } = req.body;
+      const imagePath = req.file.path;
+      const mimeType = req.file.mimetype;
+
+      // OCR 처리
+      const ocrResult = await performOCR(imagePath, mimeType);
+      const parsedData = ocrResult.data;
+
+      // 임시 파일 삭제
+      await fs.unlink(imagePath);
+
+      if (ocrResult.warnings && ocrResult.warnings.length > 0) {
+        return res.json({
+          success: false,
+          data: parsedData,
+          confidence: ocrResult.confidence,
+          warnings: ocrResult.warnings,
+          error: "문서 정보를 완전히 인식하지 못했습니다. 다시 시도해주세요.",
+        });
+      }
+
+      return res.json({
+        success: true,
+        data: parsedData,
+        confidence: ocrResult.confidence,
+        rawText: ocrResult.rawText,
+      });
+    } catch (error) {
+      console.error("OCR processing error:", error);
+
+      // 실패 시 파일 삭제
+      if (req.file) {
+        await fs.unlink(req.file.path).catch(() => {});
+      }
+
+      return res.status(500).json({
+        error: "이미지 처리 중 오류가 발생했습니다.",
+        details: error instanceof Error ? error.message : "Unknown error",
+      });
     }
   });
 
