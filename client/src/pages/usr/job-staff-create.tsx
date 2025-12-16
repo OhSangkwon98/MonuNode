@@ -18,7 +18,7 @@ import UsrJobLayout from './components/usr-job-layout';
 
 export default function UsrJobStaffCreate() {
   const { user } = useAuth();
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [isCopy, setIsCopy] = useState(false);
@@ -75,6 +75,12 @@ export default function UsrJobStaffCreate() {
     const urlParams = new URLSearchParams(window.location.search);
     const mode = urlParams.get('mode');
     const idx = urlParams.get('idx');
+    
+    setIsEdit(false);
+    setIsCopy(false);
+    setEditJobIdx(null);
+    setCopyJobIdx(null);
+    setError('');
     
     if (mode === 'edit' && idx) {
       setIsEdit(true);
@@ -163,9 +169,42 @@ export default function UsrJobStaffCreate() {
         } catch (err) {
           console.error('Failed to parse copy data:', err);
         }
+      } else {
+        setFormData({
+          title: '',
+          comname: '',
+          custname: '',
+          sitename: '',
+          workcount: '',
+          addr1: '',
+          addr2: '',
+          latitude: '',
+          longitude: '',
+          paymoney: '',
+          paymethod: 'H',
+          wfdate: '',
+          wtdate: '',
+          workdate: '',
+          contact: '',
+          memo: '',
+          status: 'A',
+          con_age: 'N',
+          con_fromage: '18',
+          con_toage: '65',
+          con_par: '2',
+          con_blo: '2',
+          con_sex: 'A',
+          con_con: '1',
+          con_bee: '2',
+          con_tax: '1',
+          mlevel: '1',
+          slevel: '0',
+          mgrade: '1',
+          sgrade: '0'
+        });
       }
     }
-  }, []);
+  }, [location]);
 
   const loadCodeOptions = async () => {
     try {
