@@ -50,6 +50,7 @@ export default function UsrJobStaffCreate() {
     workdate: '',
     contact: '',
     memo: '',
+    status: 'A',
     con_age: 'N',
     con_fromage: '18',
     con_toage: '65',
@@ -94,6 +95,7 @@ export default function UsrJobStaffCreate() {
             workdate: job.workdate || '',
             contact: job.contact || '',
             memo: job.memo || '',
+            status: job.status || 'A',
             con_age: job.con_age || 'N',
             con_fromage: job.con_fromage || '18',
             con_toage: job.con_toage || '65',
@@ -133,6 +135,7 @@ export default function UsrJobStaffCreate() {
             workdate: job.workdate || '',
             contact: job.contact || '',
             memo: job.memo || '',
+            status: 'A',
             con_age: job.con_age || 'N',
             con_fromage: job.con_fromage || '18',
             con_toage: job.con_toage || '65',
@@ -836,6 +839,29 @@ export default function UsrJobStaffCreate() {
                     data-testid="input-memo"
                   />
                 </div>
+
+                {isEdit && (
+                  <>
+                    <Separator />
+                    <div className="flex gap-4 p-4 items-center">
+                      <div className="w-[25%]">
+                        <Label>상태</Label>
+                      </div>
+                      <div className="w-[75%]">
+                        <Select value={formData.status} onValueChange={(value) => setFormData({...formData, status: value})}>
+                          <SelectTrigger data-testid="select-status">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="W">대기</SelectItem>
+                            <SelectItem value="A">승인</SelectItem>
+                            <SelectItem value="D">삭제</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
 
               <div className="p-4 bg-gray-50 border-t flex gap-3">
