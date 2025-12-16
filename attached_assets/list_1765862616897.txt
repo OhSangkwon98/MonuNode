@@ -1,0 +1,2032 @@
+ D 드라이브의 볼륨: D
+ 볼륨 일련 번호: EC73-0288
+
+ D:\000\Auto-License-Reader\Auto-License-Reader 디렉터리
+
+2025-12-16  오후 02:23    <DIR>          .
+2025-12-16  오후 02:23    <DIR>          ..
+2025-12-16  오후 02:21    <DIR>          .git
+2025-12-16  오후 02:20                67 .gitignore
+2025-12-16  오후 02:21    <DIR>          .local
+2025-12-16  오후 02:20               791 .replit
+2025-12-16  오후 02:21    <DIR>          attached_assets
+2025-12-16  오후 02:21    <DIR>          client
+2025-12-16  오후 02:20               451 components.json
+2025-12-16  오후 02:20               325 drizzle.config.ts
+2025-12-16  오후 02:23                 0 list.txt
+2025-12-16  오후 02:20           325,082 package-lock.json
+2025-12-16  오후 02:20             3,632 package.json
+2025-12-16  오후 02:20                80 postcss.config.js
+2025-12-16  오후 02:21    <DIR>          script
+2025-12-16  오후 02:21    <DIR>          server
+2025-12-16  오후 02:21    <DIR>          shared
+2025-12-16  오후 02:20               657 tsconfig.json
+2025-12-16  오후 02:20    <DIR>          uploads
+2025-12-16  오후 02:20             2,333 vite-plugin-meta-images.ts
+2025-12-16  오후 02:20             1,330 vite.config.ts
+              11개 파일             334,748 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               512 COMMIT_EDITMSG
+2025-12-16  오후 02:20               229 config
+2025-12-16  오후 02:20                73 description
+2025-12-16  오후 02:20                21 HEAD
+2025-12-16  오후 02:21    <DIR>          hooks
+2025-12-16  오후 02:20             9,011 index
+2025-12-16  오후 02:21    <DIR>          info
+2025-12-16  오후 02:21    <DIR>          logs
+2025-12-16  오후 02:21    <DIR>          objects
+2025-12-16  오후 02:20                41 ORIG_HEAD
+2025-12-16  오후 02:21    <DIR>          refs
+               6개 파일               9,887 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\hooks 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               535 applypatch-msg.sample
+2025-12-16  오후 02:20               953 commit-msg.sample
+2025-12-16  오후 02:20             4,777 fsmonitor-watchman.sample
+2025-12-16  오후 02:20               246 post-update.sample
+2025-12-16  오후 02:20               481 pre-applypatch.sample
+2025-12-16  오후 02:20             1,706 pre-commit.sample
+2025-12-16  오후 02:20               473 pre-merge-commit.sample
+2025-12-16  오후 02:20             1,431 pre-push.sample
+2025-12-16  오후 02:20             5,006 pre-rebase.sample
+2025-12-16  오후 02:20               601 pre-receive.sample
+2025-12-16  오후 02:20             1,702 prepare-commit-msg.sample
+2025-12-16  오후 02:20             2,840 push-to-checkout.sample
+2025-12-16  오후 02:20             2,365 sendemail-validate.sample
+2025-12-16  오후 02:20             3,707 update.sample
+              14개 파일              26,823 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\info 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               240 exclude
+               1개 파일                 240 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\logs 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             6,266 HEAD
+2025-12-16  오후 02:21    <DIR>          refs
+               1개 파일               6,266 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\logs\refs 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:21    <DIR>          heads
+2025-12-16  오후 02:21    <DIR>          remotes
+               0개 파일                   0 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\logs\refs\heads 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             6,266 main
+2025-12-16  오후 02:20             4,228 replit-agent
+               2개 파일              10,494 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\logs\refs\remotes 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:21    <DIR>          gitsafe-backup
+               0개 파일                   0 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\logs\refs\remotes\gitsafe-backup 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             4,648 main
+               1개 파일               4,648 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:21    <DIR>          00
+2025-12-16  오후 02:21    <DIR>          03
+2025-12-16  오후 02:21    <DIR>          04
+2025-12-16  오후 02:21    <DIR>          05
+2025-12-16  오후 02:21    <DIR>          06
+2025-12-16  오후 02:21    <DIR>          08
+2025-12-16  오후 02:21    <DIR>          09
+2025-12-16  오후 02:21    <DIR>          0a
+2025-12-16  오후 02:21    <DIR>          0b
+2025-12-16  오후 02:21    <DIR>          0c
+2025-12-16  오후 02:21    <DIR>          0d
+2025-12-16  오후 02:21    <DIR>          0e
+2025-12-16  오후 02:21    <DIR>          0f
+2025-12-16  오후 02:21    <DIR>          10
+2025-12-16  오후 02:21    <DIR>          11
+2025-12-16  오후 02:21    <DIR>          12
+2025-12-16  오후 02:21    <DIR>          13
+2025-12-16  오후 02:21    <DIR>          14
+2025-12-16  오후 02:21    <DIR>          16
+2025-12-16  오후 02:21    <DIR>          18
+2025-12-16  오후 02:21    <DIR>          19
+2025-12-16  오후 02:21    <DIR>          1a
+2025-12-16  오후 02:21    <DIR>          1b
+2025-12-16  오후 02:21    <DIR>          1c
+2025-12-16  오후 02:21    <DIR>          1e
+2025-12-16  오후 02:21    <DIR>          1f
+2025-12-16  오후 02:21    <DIR>          20
+2025-12-16  오후 02:21    <DIR>          21
+2025-12-16  오후 02:21    <DIR>          23
+2025-12-16  오후 02:21    <DIR>          24
+2025-12-16  오후 02:21    <DIR>          25
+2025-12-16  오후 02:21    <DIR>          27
+2025-12-16  오후 02:21    <DIR>          28
+2025-12-16  오후 02:21    <DIR>          29
+2025-12-16  오후 02:21    <DIR>          2a
+2025-12-16  오후 02:21    <DIR>          2b
+2025-12-16  오후 02:21    <DIR>          2c
+2025-12-16  오후 02:21    <DIR>          2e
+2025-12-16  오후 02:21    <DIR>          2f
+2025-12-16  오후 02:21    <DIR>          30
+2025-12-16  오후 02:21    <DIR>          31
+2025-12-16  오후 02:21    <DIR>          32
+2025-12-16  오후 02:21    <DIR>          33
+2025-12-16  오후 02:21    <DIR>          34
+2025-12-16  오후 02:21    <DIR>          35
+2025-12-16  오후 02:21    <DIR>          37
+2025-12-16  오후 02:21    <DIR>          38
+2025-12-16  오후 02:21    <DIR>          3a
+2025-12-16  오후 02:21    <DIR>          3b
+2025-12-16  오후 02:21    <DIR>          3e
+2025-12-16  오후 02:21    <DIR>          3f
+2025-12-16  오후 02:21    <DIR>          41
+2025-12-16  오후 02:21    <DIR>          42
+2025-12-16  오후 02:21    <DIR>          43
+2025-12-16  오후 02:21    <DIR>          44
+2025-12-16  오후 02:21    <DIR>          45
+2025-12-16  오후 02:21    <DIR>          4a
+2025-12-16  오후 02:21    <DIR>          4b
+2025-12-16  오후 02:21    <DIR>          4c
+2025-12-16  오후 02:21    <DIR>          4f
+2025-12-16  오후 02:21    <DIR>          50
+2025-12-16  오후 02:21    <DIR>          51
+2025-12-16  오후 02:21    <DIR>          52
+2025-12-16  오후 02:21    <DIR>          53
+2025-12-16  오후 02:21    <DIR>          55
+2025-12-16  오후 02:21    <DIR>          56
+2025-12-16  오후 02:21    <DIR>          57
+2025-12-16  오후 02:21    <DIR>          58
+2025-12-16  오후 02:21    <DIR>          59
+2025-12-16  오후 02:21    <DIR>          5a
+2025-12-16  오후 02:21    <DIR>          5b
+2025-12-16  오후 02:21    <DIR>          5c
+2025-12-16  오후 02:21    <DIR>          5d
+2025-12-16  오후 02:21    <DIR>          5f
+2025-12-16  오후 02:21    <DIR>          60
+2025-12-16  오후 02:21    <DIR>          62
+2025-12-16  오후 02:21    <DIR>          63
+2025-12-16  오후 02:21    <DIR>          67
+2025-12-16  오후 02:21    <DIR>          68
+2025-12-16  오후 02:21    <DIR>          69
+2025-12-16  오후 02:21    <DIR>          6a
+2025-12-16  오후 02:21    <DIR>          6c
+2025-12-16  오후 02:21    <DIR>          6d
+2025-12-16  오후 02:21    <DIR>          6e
+2025-12-16  오후 02:21    <DIR>          6f
+2025-12-16  오후 02:21    <DIR>          70
+2025-12-16  오후 02:21    <DIR>          71
+2025-12-16  오후 02:21    <DIR>          72
+2025-12-16  오후 02:21    <DIR>          73
+2025-12-16  오후 02:21    <DIR>          76
+2025-12-16  오후 02:21    <DIR>          77
+2025-12-16  오후 02:21    <DIR>          78
+2025-12-16  오후 02:21    <DIR>          7c
+2025-12-16  오후 02:21    <DIR>          7d
+2025-12-16  오후 02:21    <DIR>          82
+2025-12-16  오후 02:21    <DIR>          83
+2025-12-16  오후 02:21    <DIR>          85
+2025-12-16  오후 02:21    <DIR>          88
+2025-12-16  오후 02:21    <DIR>          8c
+2025-12-16  오후 02:21    <DIR>          8d
+2025-12-16  오후 02:21    <DIR>          8e
+2025-12-16  오후 02:21    <DIR>          8f
+2025-12-16  오후 02:21    <DIR>          90
+2025-12-16  오후 02:21    <DIR>          91
+2025-12-16  오후 02:21    <DIR>          93
+2025-12-16  오후 02:21    <DIR>          94
+2025-12-16  오후 02:21    <DIR>          95
+2025-12-16  오후 02:21    <DIR>          97
+2025-12-16  오후 02:21    <DIR>          9a
+2025-12-16  오후 02:21    <DIR>          9c
+2025-12-16  오후 02:21    <DIR>          9d
+2025-12-16  오후 02:21    <DIR>          9e
+2025-12-16  오후 02:21    <DIR>          9f
+2025-12-16  오후 02:21    <DIR>          a0
+2025-12-16  오후 02:21    <DIR>          a1
+2025-12-16  오후 02:21    <DIR>          a2
+2025-12-16  오후 02:21    <DIR>          a3
+2025-12-16  오후 02:21    <DIR>          a5
+2025-12-16  오후 02:21    <DIR>          a6
+2025-12-16  오후 02:21    <DIR>          a7
+2025-12-16  오후 02:21    <DIR>          a8
+2025-12-16  오후 02:21    <DIR>          a9
+2025-12-16  오후 02:21    <DIR>          ab
+2025-12-16  오후 02:21    <DIR>          ac
+2025-12-16  오후 02:21    <DIR>          ad
+2025-12-16  오후 02:21    <DIR>          ae
+2025-12-16  오후 02:21    <DIR>          af
+2025-12-16  오후 02:21    <DIR>          b1
+2025-12-16  오후 02:21    <DIR>          b4
+2025-12-16  오후 02:21    <DIR>          b5
+2025-12-16  오후 02:21    <DIR>          b7
+2025-12-16  오후 02:21    <DIR>          b8
+2025-12-16  오후 02:21    <DIR>          b9
+2025-12-16  오후 02:21    <DIR>          ba
+2025-12-16  오후 02:21    <DIR>          bb
+2025-12-16  오후 02:21    <DIR>          bd
+2025-12-16  오후 02:21    <DIR>          c0
+2025-12-16  오후 02:21    <DIR>          c1
+2025-12-16  오후 02:21    <DIR>          c3
+2025-12-16  오후 02:21    <DIR>          c4
+2025-12-16  오후 02:21    <DIR>          c5
+2025-12-16  오후 02:21    <DIR>          c6
+2025-12-16  오후 02:21    <DIR>          c7
+2025-12-16  오후 02:21    <DIR>          c8
+2025-12-16  오후 02:21    <DIR>          ca
+2025-12-16  오후 02:21    <DIR>          cd
+2025-12-16  오후 02:21    <DIR>          ce
+2025-12-16  오후 02:21    <DIR>          cf
+2025-12-16  오후 02:21    <DIR>          d0
+2025-12-16  오후 02:21    <DIR>          d1
+2025-12-16  오후 02:21    <DIR>          d3
+2025-12-16  오후 02:21    <DIR>          d4
+2025-12-16  오후 02:21    <DIR>          d5
+2025-12-16  오후 02:21    <DIR>          d6
+2025-12-16  오후 02:21    <DIR>          d7
+2025-12-16  오후 02:21    <DIR>          d8
+2025-12-16  오후 02:21    <DIR>          da
+2025-12-16  오후 02:21    <DIR>          db
+2025-12-16  오후 02:21    <DIR>          dc
+2025-12-16  오후 02:21    <DIR>          de
+2025-12-16  오후 02:21    <DIR>          df
+2025-12-16  오후 02:21    <DIR>          e0
+2025-12-16  오후 02:21    <DIR>          e1
+2025-12-16  오후 02:21    <DIR>          e2
+2025-12-16  오후 02:21    <DIR>          e3
+2025-12-16  오후 02:21    <DIR>          e4
+2025-12-16  오후 02:21    <DIR>          e5
+2025-12-16  오후 02:21    <DIR>          e6
+2025-12-16  오후 02:21    <DIR>          e7
+2025-12-16  오후 02:21    <DIR>          ea
+2025-12-16  오후 02:21    <DIR>          ec
+2025-12-16  오후 02:21    <DIR>          ee
+2025-12-16  오후 02:21    <DIR>          ef
+2025-12-16  오후 02:21    <DIR>          f2
+2025-12-16  오후 02:21    <DIR>          f3
+2025-12-16  오후 02:21    <DIR>          f4
+2025-12-16  오후 02:21    <DIR>          f5
+2025-12-16  오후 02:21    <DIR>          f7
+2025-12-16  오후 02:21    <DIR>          f9
+2025-12-16  오후 02:21    <DIR>          fa
+2025-12-16  오후 02:21    <DIR>          fd
+2025-12-16  오후 02:21    <DIR>          fe
+2025-12-16  오후 02:21    <DIR>          ff
+2025-12-16  오후 02:20    <DIR>          info
+2025-12-16  오후 02:20    <DIR>          pack
+               0개 파일                   0 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\00 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               202 50bacfeb065db705a1653f2b58a76a5cffc307
+2025-12-16  오후 02:20               239 ce87b0a7217200ccaed0648584bec9772efd58
+2025-12-16  오후 02:20             1,924 dca1828069b60970265ed5c247f8b2b03bf37c
+2025-12-16  오후 02:20               713 f985a3841c5c472932a23996ac0a4d907346c4
+               4개 파일               3,078 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\03 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               117 c330fef936cb0f0f021eec6cbed7b5e602adc7
+               1개 파일                 117 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\04 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               498 39280437ea0677ac33d731225e808e5194cc10
+               1개 파일                 498 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\05 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,321 1e86c3ad17ac4b6f09dbb6666e29105487be2f
+2025-12-16  오후 02:20               661 4dd8425ecf0429e98ffe5858676092cf57dd18
+2025-12-16  오후 02:20             1,636 6354bf824bf1f06e9dbceeacad512ce21b03d1
+               3개 파일               4,618 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\06 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               493 ac10add8e3b3acc7e8091fc2b09ad984b2f602
+               1개 파일                 493 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\08 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,037 cf82075435f92a80689961810bd1f5886469c5
+               1개 파일               2,037 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\09 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                93 2f1044a06a0c756a0fbbb4d46aa24dcf9f4c25
+               1개 파일                  93 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\0a 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                87 0d39e00a44dbea2883f6d555a4ba988d03c515
+2025-12-16  오후 02:20             2,239 276fcb1d7623b0d57fd649fddfb043b535ea62
+               2개 파일               2,326 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\0b 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               493 2ef88ca7e6285d4c49d7d5e0484c4662f3d7c0
+2025-12-16  오후 02:20         3,944,572 ef767507d8e1103041c8ac0c7b8dc3279b6b18
+               2개 파일           3,945,065 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\0c 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               681 cf16379d71c0e2a29c1e147c0dc7d35f6e47b0
+2025-12-16  오후 02:20             1,831 d4b2c03d306c38836d43c7f3dc2cb2547c64a7
+               2개 파일               2,512 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\0d 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               239 c4b0a1f0f636e842641c548bae74db413c9829
+               1개 파일                 239 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\0e 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               239 a867a3707add032d3865d256630f60a13ff19e
+               1개 파일                 239 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\0f 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,666 7db4ff48c550502462ae632bcc8bbddff12ea6
+2025-12-16  오후 02:20                54 8905ac7b76bb3873bfce696995b9240585d6c2
+               2개 파일               1,720 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\10 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               946 4ec94abdf29f349de68a5cbc68535761e63525
+               1개 파일                 946 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\11 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               470 3a68f30f4240616892bbda3e27280ff152a35d
+2025-12-16  오후 02:20             1,376 5aa18c36739dff2f7d8b6e0aadcbace41fd1cf
+               2개 파일               1,846 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\12 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               118 1002f0b2fa0cb7c8c856b8f974e6b6bbdd9908
+2025-12-16  오후 02:20             1,946 33eff82050abcd053131fd15ab80f87ecc15c6
+2025-12-16  오후 02:20                53 5a64fef13d31ef88c4af3576350e8d30aa8236
+2025-12-16  오후 02:20             1,154 6e0b39e3f27f45a0bf8204065698ecb6b7cab6
+2025-12-16  오후 02:20             1,685 aabfab83c46ade46c001ce3a2dbbdf2ab04a16
+               5개 파일               4,956 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\13 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               660 3ebf3d5afc58353dcb13118c1ce3cb8ce8835d
+2025-12-16  오후 02:20             3,055 5fef88c9c2f827027dd39792ab03712cc211e8
+2025-12-16  오후 02:20               175 95db6008457eaf398d111fb040f70a534e799d
+2025-12-16  오후 02:20               131 a88107ca3123bd985fb037390b375d44c5da5e
+2025-12-16  오후 02:20             1,499 ff2225aa4379dcec3657001364674318d3049d
+               5개 파일               5,520 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\14 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               669 beb80e56a4f8fb4168318ae50c6db5ecbd25f6
+               1개 파일                 669 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\16 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               130 966e4749dafcf81c0ec701893a84da6427d84f
+2025-12-16  오후 02:20               482 a0dbbab6fc7475cf5729e1545d8e5773188f30
+2025-12-16  오후 02:20             1,299 eb95d1cca6cdc61889bdf0d9206ad0dfcec427
+               3개 파일               1,911 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\18 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               130 114788a4b47a5db41646a2a4d09a79a082b3b9
+               1개 파일                 130 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\19 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20         8,228,065 81089f6cacb15bd769336d45e1b62dc24e4908
+               1개 파일           8,228,065 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\1a 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                57 22f8834477ce98ad7b9da9162ada864f28f11d
+               1개 파일                  57 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\1b 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               240 8b17076598d9c0dfde8e73cc384092e14a5a6f
+2025-12-16  오후 02:20               131 c972cab55c1d1b1d17810f387d0af8be97d5cd
+               2개 파일                 371 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\1c 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               740 876bbeecabe59b684719afe58e684f34cdecbf
+               1개 파일                 740 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\1e 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               117 613c7541638524aa8eb352da070f77c6f4b95b
+               1개 파일                 117 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\1f 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,549 e22e6f0be2750d1b5ec3efc7346fef4612b2e3
+               1개 파일               1,549 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\20 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               203 8c9ff2d441c6d82196bb5a178a55a303609640
+               1개 파일                 203 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\21 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               746 18c580e9ff29e87b5961bcda89ac64ec77eb8e
+2025-12-16  오후 02:20             2,784 193ce856009fc75ed045b4474a812ab266cec4
+2025-12-16  오후 02:20             1,183 9d75e018e8e6baaeae4ab2f8854d84f8e210fa
+2025-12-16  오후 02:20             3,674 c150c91aac1b28ddc102a10f24a293a49dc82d
+2025-12-16  오후 02:20                77 e972ec3c358183f9899f438bd8c21fba7cfb30
+2025-12-16  오후 02:20             2,522 f004f6d6d6dd07bc8c5a28704ffa09beb4bf46
+               6개 파일              10,986 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\23 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             4,085 dc1c1bb3a575bdb557e5fce9348f3815458178
+               1개 파일               4,085 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\24 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               556 5f66721d666ca8c6e0a9f0502e0863bce8ef30
+               1개 파일                 556 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\25 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,164 290a2d523035c0eebca177b702bf1c08d6de5f
+               1개 파일               2,164 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\27 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,648 2cb721eb48b7a5833ccd51f940a8830d85b64e
+2025-12-16  오후 02:20             1,869 89a4b2bce925544a555d988789d0d744ed3534
+               2개 파일               3,517 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\28 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               262 723fa64f60ab84e71d21f5281fdb0ac42f66b6
+2025-12-16  오후 02:20             1,521 99425863fabf32f6d191975ea0cf33892ff355
+2025-12-16  오후 02:20               664 e19183f4d9dfbb73c82928190556b69575eb2b
+               3개 파일               2,447 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\29 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               493 0b962c7eb2dded53c4046c2ea3ac7de5ba9041
+2025-12-16  오후 02:20               668 7d3feb35c4c11f2e109ebbd8dc6cf9123b1b74
+2025-12-16  오후 02:20               493 cf7da2de9d7d04326cba985f6274311a11ebb7
+               3개 파일               1,654 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\2a 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               117 b9846433ad59594c31269458487aae12e788a0
+               1개 파일                 117 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\2b 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               348 0fe1dfef3b17850bbac040665f514a8ffd0f15
+               1개 파일                 348 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\2c 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,797 14125ac48b874740770da80d9e424daf1db58b
+2025-12-16  오후 02:20               622 4a36eec0d7123f26fa327061825f39852410d8
+2025-12-16  오후 02:20             1,612 ecd9104b27be82d238aa2f1cbb351e05446af7
+2025-12-16  오후 02:20               203 f1578a8e92699e8c1dfa090a5cf0cc9ea880d2
+               4개 파일               4,234 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\2e 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                87 7af2b7f1a6f391da1631d93968a9d487ba977d
+               1개 파일                  87 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\2f 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               493 742e9eb90c3fe90a3e26d246d433a6ec6e9ebe
+               1개 파일                 493 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\30 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                86 3ec858268125b83f84c57577a109d1edac8946
+               1개 파일                  86 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\31 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               673 cdd0dd0ec8691b4ae0cc70541cc3b577112b83
+               1개 파일                 673 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\32 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,940 c14aa8510225cdd2a79c23a1cae6fe7d4f6d12
+               1개 파일               1,940 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\33 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,616 c7ce8307da5f63241a1ed809283365ddaa1801
+               1개 파일               1,616 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\34 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               130 14220c3f0d142643ca1d8bcceb1ae5aad783be
+               1개 파일                 130 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\35 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               593 24b3f22c7aec03b1b96019a5ee0bdc0af98264
+2025-12-16  오후 02:20               500 4c4f5be96d41e3f6c8544a4590ae06a557e8f3
+               2개 파일               1,093 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\37 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               130 53cf44a16c05c30580119454722ffecddf12d1
+               1개 파일                 130 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\38 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               239 f2f3fd416f0e295d245752c88cab1d7b409d76
+               1개 파일                 239 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\3a 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               543 895d8020a2182d5a388cbdab1a62b701682992
+               1개 파일                 543 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\3b 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               800 82d3a1441820ff7288fce76d71b77356bf67cd
+2025-12-16  오후 02:20               117 922aea47a599aca38522f943a2c2288f91436e
+2025-12-16  오후 02:20             1,673 c3677323a9daf9d49cd129e4255c154017bff8
+               3개 파일               2,590 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\3e 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               493 02c55c3737934e146b46cf7fd3d639372ed1ee
+               1개 파일                 493 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\3f 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               812 03665878d609428688f5736ab2300297115e5f
+2025-12-16  오후 02:20               117 326ac8a3736dadbd404ecb921bdf7b159d275f
+               2개 파일                 929 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\41 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             6,959 362f6f40769bd800e4b1e77dfcc0ca61300636
+               1개 파일               6,959 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\42 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               723 7a7152066fc5f51a5179116e14b4e4484b3916
+2025-12-16  오후 02:20               533 cffab958bd2564ab869e5cbbb961d0ad9c0250
+2025-12-16  오후 02:20            75,003 d69e7ce959325c746005d2f509a70edee97d67
+               3개 파일              76,259 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\43 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,047 a24cc258e18f42f8fcf5cb65ed2aa4d4eb4d8e
+               1개 파일               2,047 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\44 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               117 2a534f436860f42a05b62e1529dc2e15259635
+2025-12-16  오후 02:20             1,367 31e4abb940017c5553e1c5c935354b386f1aeb
+2025-12-16  오후 02:20               240 437239b325a7b5a27f0abc458349d4aea1c7a9
+2025-12-16  오후 02:20               493 78ad0a91c873ee92f9753360a6b1dda87bcd00
+2025-12-16  오후 02:20               493 d8ba842d739468527fd004503f4546cc152576
+               5개 파일               2,710 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\45 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               469 2f4d9f0dde88611113632c1d759d60155fe4d3
+2025-12-16  오후 02:20               708 36d55b4de7ae0265208c80bf98480b54be410c
+2025-12-16  오후 02:20               670 5c23b6cd5adcb0278792568cdddf084a4a37c9
+               3개 파일               1,847 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\4a 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,761 166ea7d90edec12f4271f4c2a0ecd1641b4f77
+2025-12-16  오후 02:20               556 3f95daac599c815872c150c6c789dc86f5aab5
+2025-12-16  오후 02:20               116 a781febfd0acda889205b529f405f114abcd34
+               3개 파일               2,433 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\4b 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               492 d32ca173965bd5ce09ff963c14b64c278e8bfb
+               1개 파일                 492 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\4c 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,400 35b400b591af1b7784c9492f18d99251f8b396
+2025-12-16  오후 02:20               275 d7b4cb3770a444d70ce72acabcb58e4e3ab18a
+               2개 파일               2,675 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\4f 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               500 c3b473e6f51afa972f840fb0f4476f8663c256
+               1개 파일                 500 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\50 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               130 529476d6041f2456bc5154c3dffd1d5f8bd588
+               1개 파일                 130 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\51 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,647 6b0c84a268c63d3bdd56780a7545751283e6aa
+2025-12-16  오후 02:20               540 e507ba9d08bcdbb1fb630498f1cbdf2bf50093
+               2개 파일               2,187 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\52 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                48 05232d1a61991a090ced5469e66e709e3f39f6
+2025-12-16  오후 02:20             2,398 a026e831bfbac5a90961a54378ee3896f6e271
+2025-12-16  오후 02:20                54 fb916b5814e1b2bfeeca8a4256bee62120df5c
+               3개 파일               2,500 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\53 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               462 4182176bf87f9308355514adc884d2b69750a5
+               1개 파일                 462 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\55 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,758 60f8fff700a4d75e383e809b56cb223dc37818
+               1개 파일               1,758 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\56 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               152 eaac69d6fc15dce795329d1dd3e52c25d27570
+               1개 파일                 152 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\57 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20            20,692 bf24cfe5ab638e97cfab78622df063b451bc8f
+               1개 파일              20,692 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\58 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20            89,116 ab3c065da37e872b2cfa47056f93f896d5c61c
+               1개 파일              89,116 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\59 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               706 a24f0ca757d57108b15a8d9ac94bb1381c4b3c
+2025-12-16  오후 02:20               664 bad639102fb8efd2a74bd3611ee9d78f34fad4
+2025-12-16  오후 02:20                53 e2677b9c018f1acbf8c2df74a0ea9388dda139
+               3개 파일               1,423 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\5a 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,941 20503b547ea0e4e467d63fe1ae78e4171afb52
+2025-12-16  오후 02:20               551 e9f54659e3c5f70a93812f7f812d09ba8f792d
+2025-12-16  오후 02:20               130 eb92c82e257829d83a9a648efacca84a865674
+2025-12-16  오후 02:20               773 fd41d142c95c74069ebb5460117e74ead3b9df
+               4개 파일               3,395 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\5b 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               714 992c89ea59910dd86b7b8d270f29923f7df696
+               1개 파일                 714 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\5c 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               117 ab3f3be9f06df17637102f831ddaed9171706e
+2025-12-16  오후 02:20                56 ebb00ee796e53482b5847b1b30623e303adc7b
+               2개 파일                 173 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\5d 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               202 ac2810089a873afb8a34e51680bff20344e16a
+               1개 파일                 202 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\5f 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               240 bb274e0edad78a01c2007f817e9befba5ab264
+2025-12-16  오후 02:20               202 da058eb482fd7e7781c5e6aa3f5b027e315c0d
+               2개 파일                 442 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\60 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               736 8b6728f84d4a9da2aa0a223139c6b65fe92f5e
+2025-12-16  오후 02:20             1,134 e6c96f72f0350d08b47e4730cab8f3975dc853
+               2개 파일               1,870 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\62 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,191 5caff34364d36bfd33beef352fb38c93cba110
+               1개 파일               1,191 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\63 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               130 012bd44954c7d92113fa6b77e1d8d939267056
+2025-12-16  오후 02:20             1,210 5bc4d0db4d20131fe4aa4197a8c1efdb6e2474
+2025-12-16  오후 02:20               656 e7ec330499bfb0dbf791a6b6b522fa1512e7c2
+               3개 파일               1,996 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\67 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               117 a49c9c5769004e4b86c39e1d093635cb1b5811
+               1개 파일                 117 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\68 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               672 24a73e6627f11b894d2875732f2c24f7007b5e
+2025-12-16  오후 02:20               320 4ca2d78d09ce54937df9049f564d51b0f6050d
+2025-12-16  오후 02:20                93 832d4a5c9cba3c969be52e75bf4ace0be80cd4
+2025-12-16  오후 02:20                90 e9d41c43aae32ee5314e0006e01345589570f4
+               4개 파일               1,175 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\69 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,113 19168b87c646d3b27fd66d68cdd7e391757583
+2025-12-16  오후 02:20                54 4c7694893374bcac0d2cb6e32671c29c76c35f
+2025-12-16  오후 02:20               144 6e0d2b94fbc09e5bf2378678cfe86625c2f15c
+2025-12-16  오후 02:20               240 8b8cb7464834ff0f89233f53476cf9183862c5
+2025-12-16  오후 02:20                53 a5417c5431298029a8766546a100fdf0043e88
+2025-12-16  오후 02:20               543 b64fb2455114c3eeda2d18741af0027b3c5e89
+               6개 파일               3,147 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\6a 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               130 c6a4aa0feb192baf61257b70f37225f919c846
+               1개 파일                 130 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\6c 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               405 67edff67a48c6ac1c46f25a6d468dd461e66cb
+               1개 파일                 405 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\6d 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               441 7f12265ba0338704f013930ce4d52c56527dd1
+               1개 파일                 441 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\6e 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,887 637f7dc67daa0b2ce4f440e4bbdb3f14ce3c03
+2025-12-16  오후 02:20               972 bfd76c1b6b5b88edeb15ab4d59548d8657801b
+               2개 파일               2,859 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\6f 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               118 7b3508a02116b72dbd711d6c8b6c2239a0154a
+2025-12-16  오후 02:20               493 a7f74d500725ce699f0437281741d0fc379114
+               2개 파일                 611 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\70 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               525 8c13e97712ba12a1074028f94b722cb474ee1f
+2025-12-16  오후 02:20               533 904afa079a011279233dae576c79a883fac50d
+2025-12-16  오후 02:20               492 af5e7bbeb2479d89525a3469698144e9b4130b
+               3개 파일               1,550 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\71 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               652 0813065eb1bdebc5132f06af206ed213b99baf
+2025-12-16  오후 02:20               926 667632e77bf4265ab740e906f785fee806eec2
+               2개 파일               1,578 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\72 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               203 76685c0f69c3b341af932aa290c71827d9a26f
+2025-12-16  오후 02:20             1,060 a2fdec3ceea0d51672d052e590f833a0c83a6b
+2025-12-16  오후 02:20                54 b8b1f1c03e7f20f54fc2e66f769e3a25cd2584
+2025-12-16  오후 02:20             1,860 d47818397576d9c105d11a829c095635070dc2
+               4개 파일               3,177 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\73 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               240 2effb9857f050cdab1735103087ed40796ca6b
+               1개 파일                 240 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\76 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               492 195dfc7d003dec340050dc88bbfdca0e14a8cc
+               1개 파일                 492 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\77 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               508 089fd216fc3ef8bc4320f2749fbc712a464487
+2025-12-16  오후 02:20             3,464 09e05c969cd778379cc0c110030ba7ea10c0c8
+               2개 파일               3,972 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\78 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               117 fb6833c04eda3381b5341bc652ad30b5bb6ce2
+               1개 파일                 117 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\7c 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,837 53f6d306a15a4987405ccf886d8f40b44f5c21
+               1개 파일               1,837 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\7d 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               694 12d9e8d0dacddacd7bb7bd3758b587bbf56b62
+2025-12-16  오후 02:20            75,507 8ac5b6aa698a1da276ed69eefdbddb7b74b582
+               2개 파일              76,201 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\82 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                88 13d23abff0b87993bcac640b6c5b9a1fd63b3a
+2025-12-16  오후 02:20               954 79abb6d6e2cb13ca8d06813ff5550dd0edfca1
+               2개 파일               1,042 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\83 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               698 04b9428b43f7cb205aa143c33f8415529ab555
+2025-12-16  오후 02:20               240 6b0efd886006ae63a3684edee9c4568b574ec6
+2025-12-16  오후 02:20               493 9af86a058192be6331df59dd958001e281d4ab
+               3개 파일               1,431 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\85 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               706 d83beab3224580318b1dd85f93e9294fae32c0
+               1개 파일                 706 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\88 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,842 10e5efc8ec18dcd894b21ec8d006c45261493d
+               1개 파일               1,842 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\8c 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20            20,749 844f66e689f6fd7103a54019ccfc77cd5a9c47
+               1개 파일              20,749 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\8d 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                93 51c461a9774504962d49c790b8a11c846e94c5
+2025-12-16  오후 02:20               745 89340eac7125dee245503209c8a0e49eda478e
+               2개 파일                 838 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\8e 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               494 15d04bb69d44da1e50bc8d56504aac50521612
+2025-12-16  오후 02:20               369 7189199494f3ee8ccb0f450cf2a14b2f14ad76
+2025-12-16  오후 02:20             3,084 f86afbd80dc4da4bf2bbc628c62b24f2c21c68
+               3개 파일               3,947 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\8f 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               671 4fbd75d7a225df56557ef7074ec3a20f3de475
+2025-12-16  오후 02:20               441 5def1641719c547e73994827e59d65014e5806
+               2개 파일               1,112 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\90 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               130 25f5808ad1f626babd66518f34f20ef6e1e8ff
+2025-12-16  오후 02:20               734 5f261e7b8fdc54ffd239218c454c0c0cfd74cf
+2025-12-16  오후 02:20             2,366 966c39461f0f9e75d4dfd5372a83a33f6cec14
+2025-12-16  오후 02:20               601 b71e4131b047201b35476638ea324b12f76113
+               4개 파일               3,831 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\91 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               493 b1db16fb5b934c2d5fef104fa976c6bf2cca56
+               1개 파일                 493 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\93 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               616 98b331513e9668b8d76f2905d570c34d080fd2
+2025-12-16  오후 02:20             2,292 c3c80485e134a516788e62185360d5234523ce
+2025-12-16  오후 02:20             1,590 d2b8122ddd7119c3580afa71e8c53708982983
+               3개 파일               4,498 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\94 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               239 f1a36a558dd4962a17efb7cf79e95ecddbc9a7
+               1개 파일                 239 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\95 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               669 643d9c7099c1179f8a876fbf8840dc077e1b38
+2025-12-16  오후 02:20             3,788 743716cac0097209d09772904ce65103a6cc2b
+2025-12-16  오후 02:20             1,556 817184c87710180c2302b3d5b26c7236402ec0
+               3개 파일               6,013 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\97 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20            79,298 161e2f9625f6bcaa9bb0d7a190c19cf72df745
+2025-12-16  오후 02:20               130 1c420afc2ff90d13220d7788796578f6c2d83d
+2025-12-16  오후 02:20               240 ecae7bd2e37f37bf1f4595b452cf2061e66761
+               3개 파일              79,668 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\9a 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               203 a705957209363e50fa695ea63f27034ccb60be
+2025-12-16  오후 02:20                77 d47f50933b9220a5f9891bfbdc14f31bb8a92e
+               2개 파일                 280 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\9c 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,274 2b9bf3705d8421bef00704c0c52e83d371ca11
+               1개 파일               2,274 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\9d 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               666 134942c3e2e0edfc6dc100f08a86c10beb744c
+2025-12-16  오후 02:20               679 3a26e6ec5d8647f22d754be5affd9e8eba1ec5
+2025-12-16  오후 02:20               211 78ae07d1402724edece08d161fcd14580eeac4
+2025-12-16  오후 02:20             1,406 beaa096eef7b54a3272898770c4c32e00630af
+2025-12-16  오후 02:20               494 c67c118d3251a83dd17e284081153d255efa14
+               5개 파일               3,456 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\9e 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               514 2bad8b86001138511100a324243238a0f270f3
+2025-12-16  오후 02:20               704 58d25a448e67a52eb439212d134199d5247237
+2025-12-16  오후 02:20               543 ae97e21539ab21a95cffd20573fa9e5e2c3146
+               3개 파일               1,761 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\9f 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               688 38217df375cbcb0cd23e6e5d6d6e78d2ce4b61
+2025-12-16  오후 02:20               161 a48946afd1eb56bd932377fd888e3986304676
+               2개 파일                 849 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\a0 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               429 203eefcb88d0dcf5e5ff0e2f90150a1b46ee05
+               1개 파일                 429 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\a1 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               656 4b42d1f933b291d0d2dac2e850d1be8069edb3
+               1개 파일                 656 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\a2 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,573 dfc151ea1a86d3b3e78331b9062a815bafa3bb
+2025-12-16  오후 02:20               493 fbc35275cd3f0cfa1061720e47c1cc2cd96a76
+               2개 파일               2,066 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\a3 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               492 7e4d5679c4b16d0e2bd0d9cadf3d6eaf4a37cd
+               1개 파일                 492 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\a5 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               239 e44b8691f73bda89251f8eab8324bbf137b560
+2025-12-16  오후 02:20                54 e93e2f14df8b6ce58af274dd448e53156dbae0
+               2개 파일                 293 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\a6 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,703 23682dab53fbe9e1777b83b2e93763837653d8
+               1개 파일               2,703 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\a7 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               265 0e713c5b4ecb2af186efe3fadea51805f26ba5
+2025-12-16  오후 02:20               730 8f3ee1edaba22d629955b6bba7592cf8fadb90
+2025-12-16  오후 02:20               715 a0c686eb12a29388085ecda849cebb090136ae
+2025-12-16  오후 02:20             1,632 e217b936184534d0b2e86920e13530c6f0b565
+               4개 파일               3,342 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\a8 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,728 22477534192c4df5073e4015f7461e739d3344
+               1개 파일               1,728 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\a9 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               345 3ed1fbcc0951a376eaf02020a6d59b8dca2b8c
+2025-12-16  오후 02:20             1,607 47c588f120e53eb6f1b353f537cc500d0fbbbc
+2025-12-16  오후 02:20               130 d7da2d78b42dc35051de0af4b3b30f89857bca
+2025-12-16  오후 02:20               130 faf131cf9f7ac1987665827008a4ffbd7eedfa
+               4개 파일               2,212 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ab 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               838 0a30fb3daa5b3fe5a4158ee1372405aac50aba
+2025-12-16  오후 02:20               494 43dd109f79e7d0613d243ce9f1640036a9f6d0
+2025-12-16  오후 02:20               638 6efeb9633399ad9111e02a3d333f267a43fdfb
+2025-12-16  오후 02:20               202 dc3c8b0792f7de2279639c1196fda4aee25aaa
+               4개 파일               2,172 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ac 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20            23,463 1432d2a32bc62774a04272d461194a80f8997c
+               1개 파일              23,463 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ad 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               657 0190078003b3c22cbd0e98133b4fa6b9348b8e
+2025-12-16  오후 02:20               595 dd29c329f18d8e2444e79470528c3f43ef9041
+               2개 파일               1,252 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ae 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               329 68e0153e434682d6fbb82cd6c05be779e42502
+2025-12-16  오후 02:20             1,763 bda4ce18b17ffb94a0bca5f1e6a7688b898955
+               2개 파일               2,092 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\af 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               240 a2a5c1dc9373ca90b31c1c6099a4df3bf1d0ee
+               1개 파일                 240 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\b1 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               624 12780561f872addf6e1e31b78132a7bf6d194a
+2025-12-16  오후 02:20                46 7ffe0d1dc0707896b0ab589858dbb4b5edf9de
+               2개 파일                 670 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\b4 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               390 c5b9ef73c69a3569ec24643fbd9c26b0548feb
+               1개 파일                 390 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\b5 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20            25,341 f7b0f211cbe5ee06a659608936f937fb77e65c
+               1개 파일              25,341 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\b7 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               117 b6a05e7226e1c80f116f22c5e14cbd777a16d1
+               1개 파일                 117 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\b8 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               543 f860967933cb423f4ea566a92a121d32b82f8f
+               1개 파일                 543 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\b9 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,109 39bc48b9f98304619f19118852cd1ea0d01cfe
+2025-12-16  오후 02:20               703 83013ab86a57aae4c884bcd6b4f440953b12bb
+               2개 파일               2,812 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ba 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               718 71f8b6ee232634416f97b7b54837d5c0db91f6
+               1개 파일                 718 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\bb 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               514 9ce0c5aa26f33c167c7779dab6a83a26df316f
+               1개 파일                 514 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\bd 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               141 0c391ddd1088e9067844c48835bf4abcd61783
+2025-12-16  오후 02:20               130 b3b934b3d23c19f2ed3c7d86b4e7c72f9f5a68
+               2개 파일                 271 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\c0 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               284 7b71d36e214d4a416c6bc38ab4079da9f2288c
+2025-12-16  오후 02:20               618 9f4abda2fe0f5ec63647a4ec097966a4d3642a
+2025-12-16  오후 02:20               887 df655c0bf26af1148d038e1d013e884663b240
+               3개 파일               1,789 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\c1 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,056 7b0ccaa95dccfb96c75618e078efd263e54fd0
+               1개 파일               1,056 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\c3 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               720 1dc0d899e55852180b3873154511669babf03f
+2025-12-16  오후 02:20               117 ed66d2bbd73c9c3cf4ca35ada8a038443452fa
+               2개 파일                 837 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\c4 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               112 abbf37f217c715a0eaade7f45ac78600df419f
+2025-12-16  오후 02:20            62,498 b877f2c3a3a174eb8c6f70621724e2e0477237
+2025-12-16  오후 02:20               202 bbd5296d9922339a997e7b4e69a67412e05733
+               3개 파일              62,812 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\c5 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,987 957459f759aeccb69304b5cecdc488901a56b4
+               1개 파일               1,987 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\c6 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               494 46bde30c41146a9a72d66070c22e9de85e719e
+               1개 파일                 494 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\c7 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               203 16c8757eba559e939debdbdba3131289465231
+2025-12-16  오후 02:20                93 345dfcaa8ba1bf1930370308323a2debc9737e
+2025-12-16  오후 02:20               240 3b3b23c6fc6612da193c831ba2442c19fa493a
+               3개 파일                 536 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\c8 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,893 c3c3ca15ade7da4086e5d2924dd091aedd9703
+               1개 파일               1,893 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ca 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               117 4283acc81ad6c279e91a1539dd175fe928b882
+2025-12-16  오후 02:20               581 bfbfc59d955db9efc2049783cad4a71db55442
+               2개 파일                 698 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\cd 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,295 7d847a192b19c5541ac8a291923e4106722551
+               1개 파일               2,295 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ce 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                87 31344be476a9896108305ea20111a46105b084
+               1개 파일                  87 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\cf 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               709 253cf17056ce04827219643e484ea99c77cf6b
+2025-12-16  오후 02:20                77 5c07dc8577e2bf42c0da98804d3fff9cc0dd2c
+2025-12-16  오후 02:20             3,318 9fa8f3bdf781f18c7ed1794be36aa9e5e4ab92
+2025-12-16  오후 02:20               629 cb51942585315bc714dd22315167225a9bc545
+2025-12-16  오후 02:20             2,016 d510aaf091d619eab64e699bfe13bd400ac02e
+               5개 파일               6,749 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\d0 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               667 25129089dea02149b1b8c1736ebfcbd6098c35
+2025-12-16  오후 02:20               676 c8bd6ac2c940ec41dc7dd9c582955554a5b831
+               2개 파일               1,343 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\d1 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               669 8bd1396f29948eabdcc22fce087cebf7a9e7f1
+               1개 파일                 669 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\d3 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               639 287886c3e98deb1d1dc3808b9bd183a7ff197f
+2025-12-16  오후 02:20             1,075 311054cd07a90d130f7996c79b3fc0feeede39
+               2개 파일               1,714 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\d4 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               121 56ff4b3be8f2e753ee1a529866abbbd05f118f
+2025-12-16  오후 02:20               526 801c9da820714f3ff6a4da66ffd972e9bf6579
+2025-12-16  오후 02:20               494 f31b7a4b107ee4d6819d6be893001a6f953802
+               3개 파일               1,141 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\d5 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                87 e11e42a2d0af31b93f6b84de64890cd69be0d0
+               1개 파일                  87 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\d6 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,046 e78014fc491465c059253d541b10afdaa3227a
+               1개 파일               1,046 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\d7 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               234 e45f7bd315f86eabf32f2c9425223417920e60
+               1개 파일                 234 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\d8 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               664 25862dab60e9b3beb9d195ab4ce9ae142f8957
+               1개 파일                 664 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\da 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               698 0f68e940dfcc6f7afca810a15545d4dee34eed
+2025-12-16  오후 02:20               760 455d92a96ac8f58e60acb01552acc89d6a576f
+               2개 파일               1,458 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\db 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               473 a9f8316f8e796e2808090c4f6cf770e6b90c4a
+               1개 파일                 473 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\dc 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,583 752e91d79cd46a1a2cbe043512b62c9ba691bd
+2025-12-16  오후 02:20               662 8fce62c8b95aa69f9833d6284a688e3a3bafaa
+               2개 파일               2,245 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\de 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               525 dcdf41995543d226068624e6e88b81bc6d7322
+               1개 파일                 525 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\df 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               240 f8cbc0cfa5cb36e34527ab65db273c91c6bf1d
+               1개 파일                 240 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\e0 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,060 fcfda673097db49bf5dc0e93b262191715d131
+               1개 파일               1,060 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\e1 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               848 797c93458f3751a2e0f1189ff50d77f20ae3ed
+2025-12-16  오후 02:20               211 8f839688ad3a2038374e998238bba4ccbfc40b
+               2개 파일               1,059 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\e2 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,664 849bad325b4cde3399bc8528bb54c10137351c
+2025-12-16  오후 02:20               680 8a627bd1aecc7b1275689d9fb934312ecf35ec
+2025-12-16  오후 02:20               240 ecdfa04d2a8acc352abe8e2765139e673b3802
+               3개 파일               2,584 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\e3 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,073 0efb2749ca9cb8826d62baf2cf916938bd3bb5
+2025-12-16  오후 02:20         2,154,880 19ab97f5ccec66e3d5a4cea50476531579c754
+               2개 파일           2,156,953 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\e4 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               543 fd651db8b634031c1b4aaab5f4db3fb2b8f31d
+               1개 파일                 543 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\e5 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,268 68289bef34c01ac5931084c55f5c964e6e6b0b
+2025-12-16  오후 02:20               496 6b0affd7e03bd8359092a81d81c606ab09972d
+2025-12-16  오후 02:20               494 dcc075c74f6c92e33521ea2d4fa4afe13bcb32
+               3개 파일               3,258 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\e6 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,140 9ebb66c5327874f0d7c6db30127c828a03d11c
+               1개 파일               2,140 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\e7 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               117 9df7631dc36524277c9972d6f1e8617dfb167e
+               1개 파일                 117 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ea 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               240 7405dc74eae0f8fd47a10bce302ebf1ded9fdd
+2025-12-16  오후 02:20               709 d2999e77c861ea5b34c2d7e215b939a6b89e68
+               2개 파일                 949 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ec 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               699 11865687e684c92483609b9520d3bddd4e52d9
+2025-12-16  오후 02:20                51 8195c274a3324186a2652bbd403d2c17cb330d
+2025-12-16  오후 02:20               628 b27f69389da36d15fa719a31ac3a6af93cf1e2
+               3개 파일               1,378 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ee 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               532 25bd1cea235a88ab910fad87990c39e02cbaa2
+2025-12-16  오후 02:20               130 5a50af5a6998aa8cd8a6e308f5464391dd2179
+2025-12-16  오후 02:20               616 67af6555ff36b29e9cfb10eefa0a73dae019c5
+2025-12-16  오후 02:20               117 e88879763d1d7e7e4d2ff130f71d6b75c5e74b
+               4개 파일               1,395 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ef 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               203 511844dec5bfe06f45059c194addcdc80a1c71
+2025-12-16  오후 02:20               494 55c8d49a71241c8afd742c07b6b7091805f562
+2025-12-16  오후 02:20               528 bd1fe1b586ff8cf428b00fcedd186441892fa8
+2025-12-16  오후 02:20             2,428 f2f172b6fa6384691113bd7135eda079d699a8
+               4개 파일               3,653 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\f2 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,581 a24d8d54001f880508de6b2a7f7c5fd516ea0e
+2025-12-16  오후 02:20               117 e54660a74da6fd4e870cf208cbb2155ef4141e
+               2개 파일               1,698 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\f3 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               844 15a142495772235f6e5324668ce3bc34ef1871
+2025-12-16  오후 02:20             1,948 b0f50274a37a7d6518ccfd839614910ae2a47b
+               2개 파일               2,792 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\f4 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,605 219e26a6db39c227767f882f52aee15a0f961c
+2025-12-16  오후 02:20               740 bc5586b67f45d3cc35f228e8bac2e4bc2cea16
+               2개 파일               2,345 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\f5 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               417 071cc6f2d533d3d2f52aeb5d97ae6371c050a6
+               1개 파일                 417 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\f7 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               698 6ec4482e91c464e6818cc42a9028b87a3d31e7
+2025-12-16  오후 02:20             1,000 891c9cc8ba7868f4b5bdb67dc883b1880ade9f
+2025-12-16  오후 02:20                54 9dab0ea80e29edf335e86bc4b5a386c4ded60d
+               3개 파일               1,752 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\f9 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               130 4890b7751a8df33c62a581e2c8da023b6987ac
+2025-12-16  오후 02:20                83 ba7f8b4901d059a522d76272612aa2a8321bc3
+               2개 파일                 213 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\fa 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,285 2b4429f4303210462ad03f9f49280ac5ae07ce
+2025-12-16  오후 02:20               201 2fa11461bb27003de48c245ca75f758ea0b739
+               2개 파일               1,486 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\fd 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               692 cb511dc768b79951de97416e9bd0ff1ae9ea05
+               1개 파일                 692 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\fe 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               202 e8241fd129232e8a1456fcde6209b692aabdae
+2025-12-16  오후 02:20               203 ef6d2bb5168525ce503278cf02250048afcdce
+2025-12-16  오후 02:20               116 fb89ae5c73754b97225ea6234209443dc88dd2
+               3개 파일                 521 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\ff 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                91 cce1fbd870613ee803dd84b303eb13e09718d2
+               1개 파일                  91 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\info 디렉터리
+
+2025-12-16  오후 02:20    <DIR>          .
+2025-12-16  오후 02:20    <DIR>          ..
+               0개 파일                   0 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\objects\pack 디렉터리
+
+2025-12-16  오후 02:20    <DIR>          .
+2025-12-16  오후 02:20    <DIR>          ..
+               0개 파일                   0 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\refs 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:21    <DIR>          heads
+2025-12-16  오후 02:21    <DIR>          remotes
+2025-12-16  오후 02:21    <DIR>          replit
+2025-12-16  오후 02:20    <DIR>          tags
+               0개 파일                   0 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\refs\heads 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                41 main
+2025-12-16  오후 02:20                41 replit-agent
+               2개 파일                  82 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\refs\remotes 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:21    <DIR>          gitsafe-backup
+               0개 파일                   0 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\refs\remotes\gitsafe-backup 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                41 main
+               1개 파일                  41 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\refs\replit 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20                41 agent-ledger
+               1개 파일                  41 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.git\refs\tags 디렉터리
+
+2025-12-16  오후 02:20    <DIR>          .
+2025-12-16  오후 02:20    <DIR>          ..
+               0개 파일                   0 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.local 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:21    <DIR>          state
+               0개 파일                   0 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.local\state 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:21    <DIR>          replit
+               0개 파일                   0 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.local\state\replit 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:21    <DIR>          agent
+               0개 파일                   0 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.local\state\replit\agent 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20           150,722 .agent_state_054dd8425ecf0429e98ffe5858676092cf57dd18.bin
+2025-12-16  오후 02:20            54,803 .agent_state_0ccf16379d71c0e2a29c1e147c0dc7d35f6e47b0.bin
+2025-12-16  오후 02:20           123,056 .agent_state_297d3feb35c4c11f2e109ebbd8dc6cf9123b1b74.bin
+2025-12-16  오후 02:20           106,936 .agent_state_2c4a36eec0d7123f26fa327061825f39852410d8.bin
+2025-12-16  오후 02:20            77,509 .agent_state_31cdd0dd0ec8691b4ae0cc70541cc3b577112b83.bin
+2025-12-16  오후 02:20            64,738 .agent_state_59a24f0ca757d57108b15a8d9ac94bb1381c4b3c.bin
+2025-12-16  오후 02:20           117,696 .agent_state_5ae9f54659e3c5f70a93812f7f812d09ba8f792d.bin
+2025-12-16  오후 02:20            72,231 .agent_state_63e7ec330499bfb0dbf791a6b6b522fa1512e7c2.bin
+2025-12-16  오후 02:20           108,522 .agent_state_6824a73e6627f11b894d2875732f2c24f7007b5e.bin
+2025-12-16  오후 02:20            55,311 .agent_state_710813065eb1bdebc5132f06af206ed213b99baf.bin
+2025-12-16  오후 02:20            32,387 .agent_state_8f4fbd75d7a225df56557ef7074ec3a20f3de475.bin
+2025-12-16  오후 02:20            98,223 .agent_state_9e2bad8b86001138511100a324243238a0f270f3.bin
+2025-12-16  오후 02:20            96,068 .agent_state_9f38217df375cbcb0cd23e6e5d6d6e78d2ce4b61.bin
+2025-12-16  오후 02:20           113,417 .agent_state_a14b42d1f933b291d0d2dac2e850d1be8069edb3.bin
+2025-12-16  오후 02:20            89,271 .agent_state_ad0190078003b3c22cbd0e98133b4fa6b9348b8e.bin
+2025-12-16  오후 02:20           108,304 .agent_state_addd29c329f18d8e2444e79470528c3f43ef9041.bin
+2025-12-16  오후 02:20           140,219 .agent_state_b112780561f872addf6e1e31b78132a7bf6d194a.bin
+2025-12-16  오후 02:20           132,217 .agent_state_ba71f8b6ee232634416f97b7b54837d5c0db91f6.bin
+2025-12-16  오후 02:20            73,732 .agent_state_bb9ce0c5aa26f33c167c7779dab6a83a26df316f.bin
+2025-12-16  오후 02:20           103,648 .agent_state_c09f4abda2fe0f5ec63647a4ec097966a4d3642a.bin
+2025-12-16  오후 02:20            79,267 .agent_state_cfcb51942585315bc714dd22315167225a9bc545.bin
+2025-12-16  오후 02:20            46,289 .agent_state_d025129089dea02149b1b8c1736ebfcbd6098c35.bin
+2025-12-16  오후 02:20           110,700 .agent_state_d0c8bd6ac2c940ec41dc7dd9c582955554a5b831.bin
+2025-12-16  오후 02:20           135,822 .agent_state_d3287886c3e98deb1d1dc3808b9bd183a7ff197f.bin
+2025-12-16  오후 02:20            65,787 .agent_state_dc8fce62c8b95aa69f9833d6284a688e3a3bafaa.bin
+2025-12-16  오후 02:20            82,474 .agent_state_ecb27f69389da36d15fa719a31ac3a6af93cf1e2.bin
+2025-12-16  오후 02:20           117,697 .agent_state_main.bin
+2025-12-16  오후 02:20                18 .latest.json
+2025-12-16  오후 02:21    <DIR>          filesystem
+2025-12-16  오후 02:20                 0 rapid_build_success
+2025-12-16  오후 02:20             4,340 repl_state.bin
+              30개 파일           2,561,404 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\.local\state\replit\agent\filesystem 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20           238,640 filesystem_state.json
+               1개 파일             238,640 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\attached_assets 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20         2,059,454 KakaoTalk_20251210_174838931_1765440559474.jpg
+               1개 파일           2,059,454 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\client 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,385 index.html
+2025-12-16  오후 02:21    <DIR>          public
+2025-12-16  오후 02:21    <DIR>          src
+               1개 파일               1,385 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\client\public 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,145 favicon.png
+2025-12-16  오후 02:20            24,618 opengraph.jpg
+               2개 파일              25,763 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\client\src 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               698 App.tsx
+2025-12-16  오후 02:21    <DIR>          components
+2025-12-16  오후 02:21    <DIR>          hooks
+2025-12-16  오후 02:20             3,682 index.css
+2025-12-16  오후 02:21    <DIR>          lib
+2025-12-16  오후 02:20               157 main.tsx
+2025-12-16  오후 02:21    <DIR>          pages
+               3개 파일               4,537 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\client\src\components 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             4,849 LicenseUploader.tsx
+2025-12-16  오후 02:20             9,456 ResultCard.tsx
+2025-12-16  오후 02:21    <DIR>          ui
+               2개 파일              14,305 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\client\src\components\ui 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,001 accordion.tsx
+2025-12-16  오후 02:20             4,419 alert-dialog.tsx
+2025-12-16  오후 02:20             1,598 alert.tsx
+2025-12-16  오후 02:20               140 aspect-ratio.tsx
+2025-12-16  오후 02:20             1,419 avatar.tsx
+2025-12-16  오후 02:20             1,522 badge.tsx
+2025-12-16  오후 02:20             2,712 breadcrumb.tsx
+2025-12-16  오후 02:20             2,209 button-group.tsx
+2025-12-16  오후 02:20             2,356 button.tsx
+2025-12-16  오후 02:20             7,569 calendar.tsx
+2025-12-16  오후 02:20             1,828 card.tsx
+2025-12-16  오후 02:20             6,210 carousel.tsx
+2025-12-16  오후 02:20            10,763 chart.tsx
+2025-12-16  오후 02:20             1,031 checkbox.tsx
+2025-12-16  오후 02:20               329 collapsible.tsx
+2025-12-16  오후 02:20             4,887 command.tsx
+2025-12-16  오후 02:20             7,406 context-menu.tsx
+2025-12-16  오후 02:20             3,835 dialog.tsx
+2025-12-16  오후 02:20             3,007 drawer.tsx
+2025-12-16  오후 02:20             7,606 dropdown-menu.tsx
+2025-12-16  오후 02:20             2,396 empty.tsx
+2025-12-16  오후 02:20             6,044 field.tsx
+2025-12-16  오후 02:20             4,175 form.tsx
+2025-12-16  오후 02:20             1,237 hover-card.tsx
+2025-12-16  오후 02:20             4,971 input-group.tsx
+2025-12-16  오후 02:20             2,143 input-otp.tsx
+2025-12-16  오후 02:20               768 input.tsx
+2025-12-16  오후 02:20             4,494 item.tsx
+2025-12-16  오후 02:20               862 kbd.tsx
+2025-12-16  오후 02:20               724 label.tsx
+2025-12-16  오후 02:20             8,608 menubar.tsx
+2025-12-16  오후 02:20             5,124 navigation-menu.tsx
+2025-12-16  오후 02:20             2,751 pagination.tsx
+2025-12-16  오후 02:20             1,342 popover.tsx
+2025-12-16  오후 02:20               792 progress.tsx
+2025-12-16  오후 02:20             1,410 radio-group.tsx
+2025-12-16  오후 02:20             1,723 resizable.tsx
+2025-12-16  오후 02:20             1,642 scroll-area.tsx
+2025-12-16  오후 02:20             5,745 select.tsx
+2025-12-16  오후 02:20               756 separator.tsx
+2025-12-16  오후 02:20             4,280 sheet.tsx
+2025-12-16  오후 02:20            21,846 sidebar.tsx
+2025-12-16  오후 02:20               266 skeleton.tsx
+2025-12-16  오후 02:20             1,037 slider.tsx
+2025-12-16  오후 02:20               894 sonner.tsx
+2025-12-16  오후 02:20               331 spinner.tsx
+2025-12-16  오후 02:20             1,148 switch.tsx
+2025-12-16  오후 02:20             2,859 table.tsx
+2025-12-16  오후 02:20             1,877 tabs.tsx
+2025-12-16  오후 02:20               649 textarea.tsx
+2025-12-16  오후 02:20             4,845 toast.tsx
+2025-12-16  오후 02:20               772 toaster.tsx
+2025-12-16  오후 02:20             1,753 toggle-group.tsx
+2025-12-16  오후 02:20             1,486 toggle.tsx
+2025-12-16  오후 02:20             1,267 tooltip.tsx
+              55개 파일             175,864 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\client\src\hooks 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20               565 use-mobile.tsx
+2025-12-16  오후 02:20             3,895 use-toast.ts
+               2개 파일               4,460 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\client\src\lib 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,383 queryClient.ts
+2025-12-16  오후 02:20               166 utils.ts
+               2개 파일               1,549 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\client\src\pages 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             4,334 Home.tsx
+2025-12-16  오후 02:20               711 not-found.tsx
+               2개 파일               5,045 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\script 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             1,417 build.ts
+               1개 파일               1,417 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\server 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,560 index.ts
+2025-12-16  오후 02:20             6,804 ocr.ts
+2025-12-16  오후 02:20             5,751 routes.ts
+2025-12-16  오후 02:20               547 static.ts
+2025-12-16  오후 02:20             1,931 storage.ts
+2025-12-16  오후 02:20             1,534 vite.ts
+               6개 파일              19,127 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\shared 디렉터리
+
+2025-12-16  오후 02:21    <DIR>          .
+2025-12-16  오후 02:21    <DIR>          ..
+2025-12-16  오후 02:20             2,366 schema.ts
+               1개 파일               2,366 바이트
+
+ D:\000\Auto-License-Reader\Auto-License-Reader\uploads 디렉터리
+
+2025-12-16  오후 02:20    <DIR>          .
+2025-12-16  오후 02:20    <DIR>          ..
+               0개 파일                   0 바이트
+
+     전체 파일:
+             494개 파일          20,571,938 바이트
+             656개 디렉터리  57,162,833,920 바이트 남음
