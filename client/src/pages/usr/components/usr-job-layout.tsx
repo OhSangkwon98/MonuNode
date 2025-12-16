@@ -45,13 +45,10 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
       seek: '/usr/job-seek',
       create: '/usr/job-staff-create'
     };
-    if (tab === activeTab) {
-      if (onRefresh) {
-        onRefresh();
-      }
-    } else {
-      setLocation(urls[tab]);
+    if (tab === activeTab && onRefresh) {
+      onRefresh();
     }
+    setLocation(urls[tab]);
   };
 
   const handleLogout = () => {
@@ -101,10 +98,10 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
               구직정보
             </Button>
             <Button
-              onClick={() => setLocation('/usr/job-staff-create')}
+              onClick={() => handleTabClick('create')}
               variant="outline"
               size="sm"
-              className={`text-sm ${location === '/usr/job-staff-create' ? 'bg-blue-50 border-blue-300' : ''}`}
+              className={`text-sm ${activeTab === 'create' ? 'bg-blue-50 border-blue-300' : ''}`}
             >
               구인등록
             </Button>
