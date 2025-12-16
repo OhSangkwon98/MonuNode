@@ -204,7 +204,7 @@ export default function UsrJobStaffCreate() {
         });
       }
     }
-  }, [location, window.location.search]);
+  }, []);
 
   const loadCodeOptions = async () => {
     try {
