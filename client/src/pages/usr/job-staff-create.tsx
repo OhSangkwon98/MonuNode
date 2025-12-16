@@ -280,7 +280,6 @@ export default function UsrJobStaffCreate() {
           className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors bg-gray-600 text-white hover:bg-gray-700 cursor-pointer mb-4"
           data-testid="button-back"
         >
-          <ArrowLeft size={16} className="mr-1" />
           뒤로
         </Button>
 

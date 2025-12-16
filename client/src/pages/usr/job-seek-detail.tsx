@@ -159,7 +159,6 @@ export default function UsrJobSeekDetail() {
             onClick={() => window.history.back()}
             className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors bg-gray-600 text-white hover:bg-gray-700 cursor-pointer"
           >
-            <ArrowLeft size={16} className="mr-1" />
             뒤로
           </Button>
           {job && job.userid === user?.mb_id && (
