@@ -207,6 +207,16 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                     <span>프로필</span>
                     <ChevronRight size={14} className="text-slate-400 ml-2" />
                   </button>
+                  <button
+                    onClick={() => {
+                      setLocation('/usr/profile');
+                      setDropdownOpen(false);
+                    }}
+                    data-testid="menu-personal-info"
+                    className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
+                  >
+                    개인정보
+                  </button>
                   <div className="border-t border-slate-200" />
                   <button
                     onClick={handleLogout}
