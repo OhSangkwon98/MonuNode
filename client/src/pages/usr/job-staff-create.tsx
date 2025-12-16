@@ -227,45 +227,65 @@ export default function UsrJobStaffCreate() {
 
     setLoading(true);
     try {
-      const method = isCopy || isEdit ? 'PATCH' : 'POST';
-      const url = isCopy || isEdit ? `/api/jobs/${isCopy ? copyJobIdx : editJobIdx}` : '/api/jobs';
-      const body = {
-        ...formData,
-        userid: user?.mb_id,
-        username: user?.mb_name,
-        unid: user?.mb_unid,
-        custid: '',
-        siteid: '',
-        transid: '',
-        transname: '',
-        setcount: 0,
-        workclose: 'N',
-        latitude: '',
-        longitude: '',
-        distance: '',
-        limit_type: '',
-        postingdt: new Date().toISOString().slice(0, 12),
-        sigungu: '',
-        status: 'W',
-        regdate: new Date(),
-        _process: isCopy ? 'COPY' : isEdit ? 'UPDATE' : undefined
-      };
+      // Handle DELETE case
+      if (isEdit && formData.status === 'D') {
+        const response = await fetch(`/api/jobs/${editJobIdx}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            _process: 'DELETE'
+          })
+        });
 
-      const response = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-
-      if (response.ok) {
-        let message = '구인정보가 등록되었습니다.';
-        if (isCopy) message = '구인정보가 복사되었습니다.';
-        if (isEdit) message = '구인정보가 수정되었습니다.';
-        alert(message);
-        setLocation('/usr/job-seek');
+        if (response.ok) {
+          alert('구인정보가 삭제되었습니다.');
+          setLocation('/usr/job-seek');
+        } else {
+          const data = await response.json();
+          setError(data.message || '삭제 실패');
+        }
       } else {
-        const data = await response.json();
-        setError(data.message || '요청 실패');
+        // Handle CREATE/UPDATE case
+        const method = isCopy || isEdit ? 'PATCH' : 'POST';
+        const url = isCopy || isEdit ? `/api/jobs/${isCopy ? copyJobIdx : editJobIdx}` : '/api/jobs';
+        const body = {
+          ...formData,
+          userid: user?.mb_id,
+          username: user?.mb_name,
+          unid: user?.mb_unid,
+          custid: '',
+          siteid: '',
+          transid: '',
+          transname: '',
+          setcount: 0,
+          workclose: 'N',
+          latitude: '',
+          longitude: '',
+          distance: '',
+          limit_type: '',
+          postingdt: new Date().toISOString().slice(0, 12),
+          sigungu: '',
+          status: formData.status || 'W',
+          regdate: new Date(),
+          _process: isCopy ? 'COPY' : isEdit ? 'UPDATE' : 'CREATE'
+        };
+
+        const response = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+
+        if (response.ok) {
+          let message = '구인정보가 등록되었습니다.';
+          if (isCopy) message = '구인정보가 복사되었습니다.';
+          if (isEdit) message = '구인정보가 수정되었습니다.';
+          alert(message);
+          setLocation('/usr/job-seek');
+        } else {
+          const data = await response.json();
+          setError(data.message || '요청 실패');
+        }
       }
     } catch (err) {
       setError('요청 중 오류가 발생했습니다.');
@@ -843,21 +863,25 @@ export default function UsrJobStaffCreate() {
                 {isEdit && (
                   <>
                     <Separator />
-                    <div className="flex gap-4 p-4 items-center">
+                    <div className="flex gap-4 p-4 items-start">
                       <div className="w-[25%]">
                         <Label>상태</Label>
                       </div>
                       <div className="w-[75%]">
-                        <Select value={formData.status} onValueChange={(value) => setFormData({...formData, status: value})}>
-                          <SelectTrigger data-testid="select-status">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="W">대기</SelectItem>
-                            <SelectItem value="A">승인</SelectItem>
-                            <SelectItem value="D">삭제</SelectItem>
-                          </SelectContent>
-                        </Select>
+                        <RadioGroup value={formData.status} onValueChange={(value) => setFormData({...formData, status: value})} data-testid="radio-group-status">
+                          <div className="flex items-center space-x-2 mb-2">
+                            <RadioGroupItem value="W" id="status-w" data-testid="radio-status-w" />
+                            <Label htmlFor="status-w" className="cursor-pointer">대기</Label>
+                          </div>
+                          <div className="flex items-center space-x-2 mb-2">
+                            <RadioGroupItem value="A" id="status-a" data-testid="radio-status-a" />
+                            <Label htmlFor="status-a" className="cursor-pointer">승인</Label>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="D" id="status-d" data-testid="radio-status-d" />
+                            <Label htmlFor="status-d" className="cursor-pointer">삭제</Label>
+                          </div>
+                        </RadioGroup>
                       </div>
                     </div>
                   </>
