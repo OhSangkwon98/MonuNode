@@ -11,6 +11,7 @@ import { Separator } from '@/components/ui/separator';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { NaverAddressSearch } from '@/components/ui/naver-address-search';
 import { format, addDays, parseISO } from 'date-fns';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import UsrJobLayout from './components/usr-job-layout';
@@ -43,6 +44,8 @@ export default function UsrJobStaffCreate() {
     workcount: '',
     addr1: '',
     addr2: '',
+    latitude: '',
+    longitude: '',
     paymoney: '',
     paymethod: 'H',
     wfdate: '',
@@ -88,6 +91,8 @@ export default function UsrJobStaffCreate() {
             workcount: job.workcount || '',
             addr1: job.addr1 || '',
             addr2: job.addr2 || '',
+            latitude: job.latitude || '',
+            longitude: job.longitude || '',
             paymoney: job.paymoney || '',
             paymethod: job.paymethod || 'H',
             wfdate: job.wfdate || '',
@@ -128,6 +133,8 @@ export default function UsrJobStaffCreate() {
             workcount: job.workcount || '',
             addr1: job.addr1 || '',
             addr2: job.addr2 || '',
+            latitude: job.latitude || '',
+            longitude: job.longitude || '',
             paymoney: job.paymoney || '',
             paymethod: job.paymethod || 'H',
             wfdate: job.wfdate || '',
@@ -363,10 +370,15 @@ export default function UsrJobStaffCreate() {
                     <Label>주소</Label>
                   </div>
                   <div className="w-[75%] space-y-2">
-                    <Input 
+                    <NaverAddressSearch
                       value={formData.addr1}
-                      onChange={(e) => setFormData({...formData, addr1: e.target.value})}
-                      placeholder="주소"
+                      onChange={(address, lat, lng) => setFormData({
+                        ...formData, 
+                        addr1: address,
+                        latitude: lat || '',
+                        longitude: lng || ''
+                      })}
+                      placeholder="주소 검색"
                       data-testid="input-addr1"
                     />
                     <Input 
