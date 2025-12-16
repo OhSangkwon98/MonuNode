@@ -164,9 +164,8 @@ export default function UsrJobSeekDetail() {
           </Button>
           {job && job.userid === user?.mb_id && (
             <Button
-              variant="outline"
-              size="sm"
               onClick={handleEdit}
+              className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
               data-testid="button-edit-job"
             >
               편집
