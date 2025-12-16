@@ -48,7 +48,11 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
     if (tab === activeTab && onRefresh) {
       onRefresh();
     }
-    setLocation(urls[tab]);
+    if (tab === 'create') {
+      window.location.href = urls[tab];
+    } else {
+      setLocation(urls[tab]);
+    }
   };
 
   const handleLogout = () => {
