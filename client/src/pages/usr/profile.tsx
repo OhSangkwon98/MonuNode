@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
-import { ArrowLeft, Save } from 'lucide-react';
+import { ArrowLeft, Save, Upload, FileText, X } from 'lucide-react';
 import { NaverAddressSearch } from '@/components/ui/naver-address-search';
 import {
   Select,
@@ -265,6 +265,91 @@ export default function UsrProfile() {
                   onChange={(e) => handleChange('mb_zip', e.target.value)}
                   data-testid="input-mb-zip"
                 />
+              </div>
+            </div>
+          </div>
+
+          <Separator />
+
+          <div>
+            <h2 className="text-lg font-semibold mb-4">증빙서류</h2>
+            <div className="space-y-4">
+              <div>
+                <Label>신분증</Label>
+                <div className="mt-2 border-2 border-dashed border-gray-300 rounded-lg p-4">
+                  <div className="flex items-center justify-center gap-2 text-gray-500">
+                    <Upload className="h-5 w-5" />
+                    <span className="text-sm">이미지를 업로드하세요</span>
+                  </div>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    id="id-card-upload"
+                    data-testid="input-id-card"
+                  />
+                  <label
+                    htmlFor="id-card-upload"
+                    className="mt-2 block w-full text-center cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-1 px-3 py-1.5 text-sm bg-blue-50 text-blue-600 rounded-md hover:bg-blue-100">
+                      <FileText className="h-4 w-4" />
+                      파일 선택
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <Label>안전교육이수증</Label>
+                <div className="mt-2 border-2 border-dashed border-gray-300 rounded-lg p-4">
+                  <div className="flex items-center justify-center gap-2 text-gray-500">
+                    <Upload className="h-5 w-5" />
+                    <span className="text-sm">이미지를 업로드하세요</span>
+                  </div>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    id="safety-cert-upload"
+                    data-testid="input-safety-cert"
+                  />
+                  <label
+                    htmlFor="safety-cert-upload"
+                    className="mt-2 block w-full text-center cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-1 px-3 py-1.5 text-sm bg-blue-50 text-blue-600 rounded-md hover:bg-blue-100">
+                      <FileText className="h-4 w-4" />
+                      파일 선택
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <Label>사업자등록증</Label>
+                <div className="mt-2 border-2 border-dashed border-gray-300 rounded-lg p-4">
+                  <div className="flex items-center justify-center gap-2 text-gray-500">
+                    <Upload className="h-5 w-5" />
+                    <span className="text-sm">이미지를 업로드하세요</span>
+                  </div>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    id="business-cert-upload"
+                    data-testid="input-business-cert"
+                  />
+                  <label
+                    htmlFor="business-cert-upload"
+                    className="mt-2 block w-full text-center cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-1 px-3 py-1.5 text-sm bg-blue-50 text-blue-600 rounded-md hover:bg-blue-100">
+                      <FileText className="h-4 w-4" />
+                      파일 선택
+                    </span>
+                  </label>
+                </div>
               </div>
             </div>
           </div>
