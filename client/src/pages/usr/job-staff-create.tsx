@@ -863,17 +863,17 @@ export default function UsrJobStaffCreate() {
                 {isEdit && (
                   <>
                     <Separator />
-                    <div className="flex gap-4 p-4 items-start">
+                    <div className="flex gap-4 p-4 items-center">
                       <div className="w-[25%]">
                         <Label>상태</Label>
                       </div>
                       <div className="w-[75%]">
-                        <RadioGroup value={formData.status} onValueChange={(value) => setFormData({...formData, status: value})} data-testid="radio-group-status">
-                          <div className="flex items-center space-x-2 mb-2">
+                        <RadioGroup value={formData.status} onValueChange={(value) => setFormData({...formData, status: value})} className="flex gap-6" data-testid="radio-group-status">
+                          <div className="flex items-center space-x-2">
                             <RadioGroupItem value="W" id="status-w" data-testid="radio-status-w" />
                             <Label htmlFor="status-w" className="cursor-pointer">대기</Label>
                           </div>
-                          <div className="flex items-center space-x-2 mb-2">
+                          <div className="flex items-center space-x-2">
                             <RadioGroupItem value="A" id="status-a" data-testid="radio-status-a" />
                             <Label htmlFor="status-a" className="cursor-pointer">승인</Label>
                           </div>
