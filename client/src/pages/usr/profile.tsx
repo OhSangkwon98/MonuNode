@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Save } from 'lucide-react';
+import { NaverAddressSearch } from '@/components/ui/naver-address-search';
 import {
   Select,
   SelectContent,
@@ -240,23 +241,14 @@ export default function UsrProfile() {
           <div>
             <h2 className="text-lg font-semibold mb-4">주소 정보</h2>
             <div className="space-y-4">
-              <div className="flex gap-4">
-                <div className="w-32">
-                  <Label>우편번호</Label>
-                  <Input 
-                    value={formData.mb_zip}
-                    onChange={(e) => handleChange('mb_zip', e.target.value)}
-                    data-testid="input-mb-zip"
-                  />
-                </div>
-                <div className="flex-1">
-                  <Label>주소</Label>
-                  <Input 
-                    value={formData.mb_addr1}
-                    onChange={(e) => handleChange('mb_addr1', e.target.value)}
-                    data-testid="input-mb-addr1"
-                  />
-                </div>
+              <div>
+                <Label>주소</Label>
+                <NaverAddressSearch
+                  value={formData.mb_addr1}
+                  onChange={(address) => handleChange('mb_addr1', address)}
+                  placeholder="주소 검색"
+                  data-testid="input-mb-addr1"
+                />
               </div>
               <div>
                 <Label>상세주소</Label>
@@ -264,6 +256,14 @@ export default function UsrProfile() {
                   value={formData.mb_addr2}
                   onChange={(e) => handleChange('mb_addr2', e.target.value)}
                   data-testid="input-mb-addr2"
+                />
+              </div>
+              <div className="w-32">
+                <Label>우편번호</Label>
+                <Input 
+                  value={formData.mb_zip}
+                  onChange={(e) => handleChange('mb_zip', e.target.value)}
+                  data-testid="input-mb-zip"
                 />
               </div>
             </div>

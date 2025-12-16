@@ -8,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { NaverAddressSearch } from '@/components/ui/naver-address-search';
 import { 
   LayoutDashboard,
   LogOut, 
@@ -614,12 +615,20 @@ export default function AdmLinkMember() {
                 <Label>주소</Label>
               </div>
               <div className="w-[75%]">
-                <Input 
-                  value={formData.mb_addr1 || ''} 
-                  onChange={(e) => setFormData({...formData, mb_addr1: e.target.value})}
-                  disabled={modalMode === 'view'}
-                  className={modalMode === 'view' ? 'bg-slate-100' : ''}
-                />
+                {modalMode === 'view' ? (
+                  <Input 
+                    value={formData.mb_addr1 || ''} 
+                    disabled
+                    className="bg-slate-100"
+                  />
+                ) : (
+                  <NaverAddressSearch
+                    value={formData.mb_addr1 || ''}
+                    onChange={(address) => setFormData({...formData, mb_addr1: address})}
+                    placeholder="주소 검색"
+                    data-testid="input-mb-addr1"
+                  />
+                )}
               </div>
             </div>
 
