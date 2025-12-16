@@ -1,7 +1,7 @@
 // @ts-ignore
 import { db } from "./db";
 import { eq } from "drizzle-orm";
-import { g5Member, g5Code, g5Job, type Member, type InsertMember, type Code, type InsertCode, type Job } from "@shared/schema";
+import { g5Member, g5Code, g5Job, g5License, type Member, type InsertMember, type Code, type InsertCode, type Job, type License, type InsertLicense } from "@shared/schema";
 import { sql } from "drizzle-orm";
 
 export interface IStorage {
@@ -38,6 +38,12 @@ export interface IStorage {
   getJobsMy(userId: string, limit: number, offset: number): Promise<{ jobs: Job[], total: number }>;
   // 지원자 조회
   getJobApplicants(jobIdx: number): Promise<any[]>;
+
+  // License methods
+  createLicense(license: InsertLicense): Promise<License>;
+  getLicense(idx: number): Promise<License | undefined>;
+  getLicensesByMember(memberIdx: number): Promise<License[]>;
+  deleteLicense(idx: number): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -482,6 +488,27 @@ export class DatabaseStorage implements IStorage {
     `);
     // @ts-ignore
     return result[0] || [];
+  }
+
+  // License implementation
+  async createLicense(insertLicense: InsertLicense): Promise<License> {
+    const [result] = await db.insert(g5License).values(insertLicense);
+    const [license] = await db.select().from(g5License).where(eq(g5License.idx, result.insertId));
+    return license;
+  }
+
+  async getLicense(idx: number): Promise<License | undefined> {
+    const [license] = await db.select().from(g5License).where(eq(g5License.idx, idx));
+    return license;
+  }
+
+  async getLicensesByMember(memberIdx: number): Promise<License[]> {
+    return await db.select().from(g5License).where(eq(g5License.member_idx, memberIdx));
+  }
+
+  async deleteLicense(idx: number): Promise<boolean> {
+    await db.delete(g5License).where(eq(g5License.idx, idx));
+    return true;
   }
 }
 

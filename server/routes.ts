@@ -1147,7 +1147,7 @@ export async function registerRoutes(
         return res.status(400).json({ error: "이미지 파일이 제공되지 않았습니다." });
       }
 
-      const { documentType } = req.body;
+      const { documentType, memberIdx } = req.body;
       const imagePath = req.file.path;
       const mimeType = req.file.mimetype;
 
@@ -1158,6 +1158,7 @@ export async function registerRoutes(
       // 임시 파일 삭제
       await fs.unlink(imagePath);
 
+      // 경고가 있으면 저장하지 않고 반환
       if (ocrResult.warnings && ocrResult.warnings.length > 0) {
         return res.json({
           success: false,
@@ -1168,11 +1169,28 @@ export async function registerRoutes(
         });
       }
 
+      // DB에 저장
+      const license = await storage.createLicense({
+        member_idx: parseInt(memberIdx) || 0,
+        documentType: parsedData.documentType || '',
+        name: parsedData.name || '',
+        personalId: parsedData.personalId || '',
+        address: parsedData.address || '',
+        issueDate: parsedData.issueDate || '',
+        authority: parsedData.authority || '',
+        expiryDate: parsedData.expiryDate || '',
+        businessType: parsedData.businessType || '',
+        businessCategory: parsedData.businessCategory || '',
+        trainingDate: parsedData.trainingDate || '',
+        trainingHours: parsedData.trainingHours || '',
+        imageUrl: req.file.filename || '',
+        confidence: ocrResult.confidence
+      });
+
       return res.json({
         success: true,
-        data: parsedData,
+        data: license,
         confidence: ocrResult.confidence,
-        rawText: ocrResult.rawText,
       });
     } catch (error) {
       console.error("OCR processing error:", error);

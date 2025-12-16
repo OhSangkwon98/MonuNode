@@ -120,6 +120,7 @@ export default function UsrProfile() {
       const formData = new FormData();
       formData.append('image', file);
       formData.append('documentType', docType);
+      formData.append('memberIdx', String(user?.idx || 0));
 
       const response = await fetch('/api/members/upload-document', {
         method: 'POST',

@@ -127,3 +127,26 @@ export const g5Devinfo = mysqlTable("g5_devinfo", {
 });
 
 export type Devinfo = typeof g5Devinfo.$inferSelect;
+
+export const g5License = mysqlTable("g5_license", {
+  idx: serial("idx").primaryKey(),
+  member_idx: int("member_idx").notNull(),
+  documentType: varchar("documentType", { length: 30 }).notNull().default(''),
+  name: varchar("name", { length: 100 }).notNull().default(''),
+  personalId: varchar("personalId", { length: 20 }).notNull().default(''),
+  address: varchar("address", { length: 200 }).notNull().default(''),
+  issueDate: varchar("issueDate", { length: 10 }).notNull().default(''),
+  authority: varchar("authority", { length: 100 }).notNull().default(''),
+  expiryDate: varchar("expiryDate", { length: 10 }).notNull().default(''),
+  businessType: varchar("businessType", { length: 50 }).notNull().default(''),
+  businessCategory: varchar("businessCategory", { length: 50 }).notNull().default(''),
+  trainingDate: varchar("trainingDate", { length: 10 }).notNull().default(''),
+  trainingHours: varchar("trainingHours", { length: 20 }).notNull().default(''),
+  imageUrl: varchar("imageUrl", { length: 255 }).notNull().default(''),
+  confidence: decimal("confidence", { precision: 5, scale: 2 }).notNull().default('0.00'),
+  createdAt: datetime("createdAt").notNull().default(new Date()),
+});
+
+export const insertLicenseSchema = createInsertSchema(g5License);
+export type InsertLicense = z.infer<typeof insertLicenseSchema>;
+export type License = typeof g5License.$inferSelect;
