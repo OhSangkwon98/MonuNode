@@ -26,6 +26,7 @@ export default function UsrJobStaffCreate() {
   const [copyJobIdx, setCopyJobIdx] = useState<number | null>(null);
   const [editJobIdx, setEditJobIdx] = useState<number | null>(null);
   const [workdatePickerOpen, setWorkdatePickerOpen] = useState(false);
+  const [lastSearch, setLastSearch] = useState('');
 
   const [payMethodOptions, setPayMethodOptions] = useState<Array<{code: string; codenm: string}>>([]);
   const [genderOptions, setGenderOptions] = useState<Array<{code: string; codenm: string}>>([]);
@@ -70,9 +71,13 @@ export default function UsrJobStaffCreate() {
   });
 
   useEffect(() => {
+    const currentSearch = window.location.search;
+    if (currentSearch === lastSearch) return;
+    setLastSearch(currentSearch);
+    
     loadCodeOptions();
     
-    const urlParams = new URLSearchParams(window.location.search);
+    const urlParams = new URLSearchParams(currentSearch);
     const mode = urlParams.get('mode');
     const idx = urlParams.get('idx');
     
@@ -204,7 +209,7 @@ export default function UsrJobStaffCreate() {
         });
       }
     }
-  }, []);
+  }, [location, lastSearch]);
 
   const loadCodeOptions = async () => {
     try {

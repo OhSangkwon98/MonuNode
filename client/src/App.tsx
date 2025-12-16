@@ -67,9 +67,7 @@ function Router() {
       <Route path="/usr/dashboard" component={UsrDashboard} />
       <Route path="/usr/joblist" component={UsrJobList} />
       <Route path="/usr/job-staff" component={UsrJobStaff} />
-      <Route path="/usr/job-staff-create">
-        {() => <UsrJobStaffCreatePage key={window.location.search} />}
-      </Route>
+      <Route path="/usr/job-staff-create" component={UsrJobStaffCreatePage} />
       <Route path="/usr/job-my" component={UsrJobMy} />
       <Route path="/usr/job-seek" component={UsrJobSeek} />
       <Route path="/usr/job-detail/:idx" component={UsrJobDetail} />
