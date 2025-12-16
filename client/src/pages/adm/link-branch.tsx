@@ -30,6 +30,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { NaverAddressSearch } from '@/components/ui/naver-address-search';
 
 interface JobData {
   idx?: number;
@@ -804,11 +805,24 @@ export default function AdmLinkBranch() {
                   <Label>주소</Label>
                 </div>
                 <div className="w-[75%]">
-                  <Input 
-                    value={formData.addr1} 
-                    onChange={(e) => setFormData({...formData, addr1: e.target.value})}
-                    disabled={modalMode === 'view'}
-                  />
+                  {modalMode === 'view' ? (
+                    <Input 
+                      value={formData.addr1} 
+                      disabled
+                      className="bg-slate-100"
+                    />
+                  ) : (
+                    <NaverAddressSearch
+                      value={formData.addr1}
+                      onChange={(address, lat, lng) => setFormData({
+                        ...formData, 
+                        addr1: address,
+                        latitude: lat || formData.latitude,
+                        longitude: lng || formData.longitude
+                      })}
+                      placeholder="주소 검색"
+                    />
+                  )}
                 </div>
               </div>
 
@@ -820,6 +834,7 @@ export default function AdmLinkBranch() {
                     value={formData.addr2} 
                     onChange={(e) => setFormData({...formData, addr2: e.target.value})}
                     disabled={modalMode === 'view'}
+                    placeholder="상세주소"
                   />
                 </div>
               </div>
