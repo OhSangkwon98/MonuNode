@@ -224,11 +224,8 @@ export default function UsrJobMyDetail() {
                 data-testid="button-field-trip"
                 onClick={handleFieldTrip}
                 disabled={!isFieldTripButtonEnabled(job.wfdate)}
-                className={`px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors ${
-                  isFieldTripButtonEnabled(job.wfdate)
-                    ? 'bg-blue-600 text-white hover:bg-blue-700 cursor-pointer'
-                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                }`}
+                variant="outline"
+                size="sm"
               >
                 현장출발
               </Button>
@@ -236,11 +233,8 @@ export default function UsrJobMyDetail() {
                 data-testid="button-cancel"
                 onClick={handleCancel}
                 disabled={!isCancelButtonEnabled(job.wfdate)}
-                className={`px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors ${
-                  isCancelButtonEnabled(job.wfdate)
-                    ? 'bg-purple-600 text-white hover:bg-purple-700 cursor-pointer'
-                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                }`}
+                variant="outline"
+                size="sm"
               >
                 선택취소
               </Button>

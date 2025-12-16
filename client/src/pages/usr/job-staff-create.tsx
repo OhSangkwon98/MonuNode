@@ -281,7 +281,7 @@ export default function UsrJobStaffCreate() {
           data-testid="button-back"
         >
           <ArrowLeft size={20} />
-          뒤로가기
+          뒤로
         </button>
 
         <Card>
