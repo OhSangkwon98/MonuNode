@@ -152,21 +152,19 @@ export default function UsrJobDetail() {
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center gap-2 mb-6">
           <Button
-            variant="outline"
-            size="sm"
             onClick={() => window.history.back()}
+            className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors bg-gray-600 text-white hover:bg-gray-700 cursor-pointer"
+            data-testid="button-back"
           >
-            <ArrowLeft size={16} className="mr-1" />
             뒤로
           </Button>
           <Button
-            variant="outline"
-            size="sm"
             onClick={() => {
               /* TODO: 일선택 기능 */
             }}
+            className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
+            data-testid="button-select-job"
           >
-            <CheckCircle size={16} className="mr-1" />
             일선택
           </Button>
         </div>
