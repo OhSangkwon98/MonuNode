@@ -115,13 +115,13 @@ export default function UsrProfile() {
                 isRegistered: true,
                 registeredData: license
               };
-            } else if (license.documentType === 'safety_cert') {
+            } else if (license.documentType === 'safety_training') {
               docMap.safety_cert = {
                 type: 'safety_cert',
                 isRegistered: true,
                 registeredData: license
               };
-            } else if (license.documentType === 'business_cert') {
+            } else if (license.documentType === 'business_registration') {
               docMap.business_cert = {
                 type: 'business_cert',
                 isRegistered: true,
