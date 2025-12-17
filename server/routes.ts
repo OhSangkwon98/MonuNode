@@ -1140,6 +1140,18 @@ export async function registerRoutes(
     }
   });
 
+  // 등록된 문서 조회
+  app.get("/api/members/:idx/documents", async (req, res) => {
+    try {
+      const { idx } = req.params;
+      const licenses = await storage.getLicensesByMember(parseInt(idx));
+      res.json(licenses);
+    } catch (error) {
+      console.error("Get documents error:", error);
+      res.status(500).json({ error: "문서 조회 중 오류가 발생했습니다." });
+    }
+  });
+
   // 이미지 업로드 및 OCR 처리
   app.post("/api/members/upload-document", upload.single("image"), async (req, res) => {
     try {

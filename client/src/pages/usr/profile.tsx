@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
-import { ArrowLeft, Save, Upload, FileText, X } from 'lucide-react';
+import { ArrowLeft, Save, Upload, FileText, X, CheckCircle } from 'lucide-react';
 import { NaverAddressSearch } from '@/components/ui/naver-address-search';
 import {
   Select,
@@ -37,6 +37,8 @@ interface DocumentFile {
   isLoading?: boolean;
   error?: string;
   data?: Record<string, any>;
+  isRegistered?: boolean;
+  registeredData?: Record<string, any>;
 }
 
 export default function UsrProfile() {
@@ -92,6 +94,47 @@ export default function UsrProfile() {
       })
       .catch(err => console.error('Failed to load bank codes:', err));
   }, []);
+
+  useEffect(() => {
+    if (user?.idx) {
+      // 등록된 문서 조회
+      fetch(`/api/members/${user.idx}/documents`)
+        .then(res => res.json())
+        .then((licenses: any[]) => {
+          const docMap: Record<string, DocumentFile> = {
+            id_card: { type: 'id_card' },
+            safety_cert: { type: 'safety_cert' },
+            business_cert: { type: 'business_cert' }
+          };
+
+          licenses.forEach((license) => {
+            // documentType을 화면의 문서 타입에 매핑
+            if (['driver_license', 'resident_card', 'alien_card', 'passport'].includes(license.documentType)) {
+              docMap.id_card = {
+                type: 'id_card',
+                isRegistered: true,
+                registeredData: license
+              };
+            } else if (license.documentType === 'safety_cert') {
+              docMap.safety_cert = {
+                type: 'safety_cert',
+                isRegistered: true,
+                registeredData: license
+              };
+            } else if (license.documentType === 'business_cert') {
+              docMap.business_cert = {
+                type: 'business_cert',
+                isRegistered: true,
+                registeredData: license
+              };
+            }
+          });
+
+          setDocuments(docMap);
+        })
+        .catch(err => console.error('Failed to load documents:', err));
+    }
+  }, [user?.idx]);
 
   if (!user || (user.mb_type !== 'U' && user.mb_type !== 'H')) {
     return (
@@ -404,7 +447,7 @@ export default function UsrProfile() {
                       )}
                     </div>
                   ) : (
-                    <div className="mt-2 border-2 border-dashed border-gray-300 rounded-lg p-4">
+                    <div className={`mt-2 border-2 border-dashed rounded-lg p-4 ${documents[docType]?.isRegistered ? 'border-green-300 bg-green-50' : 'border-gray-300'}`}>
                       {documents[docType]?.isLoading ? (
                         <div className="flex items-center justify-center gap-2 text-gray-500">
                           <div className="animate-spin">⏳</div>
@@ -412,6 +455,11 @@ export default function UsrProfile() {
                         </div>
                       ) : documents[docType]?.error ? (
                         <div className="text-red-600 text-sm">{documents[docType].error}</div>
+                      ) : documents[docType]?.isRegistered ? (
+                        <div className="flex items-center justify-center gap-2 text-green-600">
+                          <CheckCircle className="h-5 w-5" />
+                          <span className="text-sm font-medium">✓ 등록됨</span>
+                        </div>
                       ) : (
                         <div className="flex items-center justify-center gap-2 text-gray-500">
                           <Upload className="h-5 w-5" />
