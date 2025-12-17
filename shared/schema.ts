@@ -150,7 +150,6 @@ export const g5License = mysqlTable("g5_license", {
   openDate: varchar("openDate", { length: 10 }).notNull().default(''),
   trainingDate: varchar("trainingDate", { length: 10 }).notNull().default(''),
   trainingHours: varchar("trainingHours", { length: 20 }).notNull().default(''),
-  imageData: text("imageData", { mode: "string" }).notNull().default(''),
   imageUrl: varchar("imageUrl", { length: 255 }).notNull().default(''),
   confidence: decimal("confidence", { precision: 5, scale: 2 }).notNull().default('0.00'),
   createdAt: datetime("createdAt").notNull().default(new Date()),

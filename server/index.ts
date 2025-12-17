@@ -33,7 +33,6 @@ async function ensureLicenseTable() {
       openDate VARCHAR(10) NOT NULL DEFAULT '',
       trainingDate VARCHAR(10) NOT NULL DEFAULT '',
       trainingHours VARCHAR(20) NOT NULL DEFAULT '',
-      imageData LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
       imageUrl VARCHAR(255) NOT NULL DEFAULT '',
       confidence DECIMAL(5,2) NOT NULL DEFAULT '0.00',
       createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

@@ -1151,17 +1151,9 @@ export async function registerRoutes(
       const imagePath = req.file.path;
       const mimeType = req.file.mimetype;
 
-      // 이미지 파일을 Base64로 읽기
-      const imageBuffer = await fs.readFile(imagePath);
-      const imageBase64 = imageBuffer.toString('base64');
-      const imageDataUrl = `data:${mimeType};base64,${imageBase64}`;
-
       // OCR 처리
       const ocrResult = await performOCR(imagePath, mimeType);
       const parsedData = ocrResult.data;
-
-      // 임시 파일 삭제
-      await fs.unlink(imagePath);
 
       // 경고가 있으면 저장하지 않고 반환
       if (ocrResult.warnings && ocrResult.warnings.length > 0) {
@@ -1196,7 +1188,6 @@ export async function registerRoutes(
         openDate: parsedData.openDate || '',
         trainingDate: parsedData.trainingDate || '',
         trainingHours: parsedData.trainingHours || '',
-        imageData: imageDataUrl,
         imageUrl: req.file.filename || '',
         confidence: ocrResult.confidence
       });
