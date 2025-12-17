@@ -2,9 +2,49 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import { sql } from "drizzle-orm";
+import { db } from "./db";
 
 const app = express();
 const httpServer = createServer(app);
+
+// Create g5_license table if it doesn't exist
+async function ensureLicenseTable() {
+  try {
+    const createTableSQL = sql.raw(`CREATE TABLE IF NOT EXISTS g5_license (
+      idx INT AUTO_INCREMENT PRIMARY KEY,
+      member_idx INT NOT NULL,
+      documentType VARCHAR(30) NOT NULL DEFAULT '',
+      licenseType VARCHAR(30) NOT NULL DEFAULT '',
+      number VARCHAR(50) NOT NULL DEFAULT '',
+      name VARCHAR(100) NOT NULL DEFAULT '',
+      personalId VARCHAR(20) NOT NULL DEFAULT '',
+      address VARCHAR(200) NOT NULL DEFAULT '',
+      issueDate VARCHAR(10) NOT NULL DEFAULT '',
+      authority VARCHAR(100) NOT NULL DEFAULT '',
+      expiryDate VARCHAR(10) NOT NULL DEFAULT '',
+      visaStatus VARCHAR(50) NOT NULL DEFAULT '',
+      nationality VARCHAR(50) NOT NULL DEFAULT '',
+      gender VARCHAR(1) NOT NULL DEFAULT '',
+      birthDate VARCHAR(10) NOT NULL DEFAULT '',
+      representative VARCHAR(50) NOT NULL DEFAULT '',
+      businessType VARCHAR(50) NOT NULL DEFAULT '',
+      businessCategory VARCHAR(50) NOT NULL DEFAULT '',
+      openDate VARCHAR(10) NOT NULL DEFAULT '',
+      trainingDate VARCHAR(10) NOT NULL DEFAULT '',
+      trainingHours VARCHAR(20) NOT NULL DEFAULT '',
+      imageUrl VARCHAR(255) NOT NULL DEFAULT '',
+      confidence DECIMAL(5,2) NOT NULL DEFAULT '0.00',
+      createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (member_idx) REFERENCES g5_member(idx)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+    
+    await db.execute(createTableSQL);
+    console.log('✓ g5_license 테이블 확인 완료');
+  } catch (error) {
+    console.error('g5_license 테이블 생성 에러:', error);
+  }
+}
 
 declare module "http" {
   interface IncomingMessage {
@@ -60,6 +100,7 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  await ensureLicenseTable();
   await registerRoutes(httpServer, app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
