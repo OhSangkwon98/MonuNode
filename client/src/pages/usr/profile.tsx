@@ -209,7 +209,7 @@ export default function UsrProfile() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="flex flex-col h-screen bg-gray-50">
       <header className="bg-white border-b shadow-sm sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -235,7 +235,7 @@ export default function UsrProfile() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-6">
+      <main className="flex-1 overflow-y-auto max-w-2xl mx-auto w-full px-4 py-6">
         <div className="bg-white rounded-lg border p-6 space-y-6">
           <div>
             <h2 className="text-lg font-semibold mb-4">기본 정보</h2>
@@ -386,9 +386,20 @@ export default function UsrProfile() {
                         <X className="h-4 w-4" />
                       </Button>
                       {documents[docType]?.data && (
-                        <div className="mt-2 text-sm text-gray-600 bg-blue-50 p-2 rounded">
-                          <div>이름: {documents[docType].data?.name || '-'}</div>
-                          <div>발급일: {documents[docType].data?.issueDate || '-'}</div>
+                        <div className="mt-2 text-sm text-gray-600 bg-blue-50 p-3 rounded max-h-48 overflow-y-auto">
+                          <div className="font-semibold mb-2">인식된 정보:</div>
+                          {documents[docType].data?.documentType && <div>문서유형: {documents[docType].data.documentType}</div>}
+                          {documents[docType].data?.name && <div>이름: {documents[docType].data.name}</div>}
+                          {documents[docType].data?.personalId && <div>번호: {documents[docType].data.personalId}</div>}
+                          {documents[docType].data?.issueDate && <div>발급일: {documents[docType].data.issueDate}</div>}
+                          {documents[docType].data?.authority && <div>발급기관: {documents[docType].data.authority}</div>}
+                          {documents[docType].data?.address && <div>주소: {documents[docType].data.address}</div>}
+                          {documents[docType].data?.expiryDate && <div>만료일: {documents[docType].data.expiryDate}</div>}
+                          {documents[docType].data?.visaStatus && <div>체류자격: {documents[docType].data.visaStatus}</div>}
+                          {documents[docType].data?.nationality && <div>국적: {documents[docType].data.nationality}</div>}
+                          {documents[docType].data?.representative && <div>대표자: {documents[docType].data.representative}</div>}
+                          {documents[docType].data?.businessType && <div>업태: {documents[docType].data.businessType}</div>}
+                          {documents[docType].data?.businessCategory && <div>종목: {documents[docType].data.businessCategory}</div>}
                         </div>
                       )}
                     </div>
