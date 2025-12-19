@@ -399,9 +399,9 @@ export default function UsrJobSeek() {
                   <button
                     data-testid={`button-applicants-${job.idx}`}
                     onClick={(e) => handleShowApplicants(job.idx, e)}
-                    disabled={(job as any).applicant_count === 0}
+                    disabled={Number((job as any).applicant_count || 0) === 0}
                     className={`px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors ${
-                      (job as any).applicant_count > 0
+                      Number((job as any).applicant_count || 0) > 0
                         ? 'bg-green-600 text-white hover:bg-green-700'
                         : 'bg-gray-300 text-gray-500 cursor-not-allowed'
                     }`}
