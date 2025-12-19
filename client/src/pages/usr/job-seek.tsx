@@ -445,7 +445,7 @@ export default function UsrJobSeek() {
                 </button>
               </div>
               
-              <div className="flex-1 overflow-y-auto pb-4">
+              <div className="flex-1 overflow-y-auto pb-8">
                 {applicantsLoading ? (
                   <div className="flex items-center justify-center h-32 text-slate-500">
                     <Loader2 className="h-5 w-5 animate-spin mr-2" />
