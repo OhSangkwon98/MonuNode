@@ -440,7 +440,7 @@ export default function UsrJobSeek() {
             <div className="bg-white rounded-t-2xl sm:rounded-lg shadow-lg w-full sm:max-w-2xl h-[85vh] sm:h-auto sm:max-h-[80vh] overflow-hidden flex flex-col relative">
               <div className="flex items-center justify-between p-3 sm:p-4 border-b">
                 <div className="w-12 h-1 bg-gray-300 rounded-full absolute top-2 left-1/2 -translate-x-1/2 sm:hidden" />
-                <h2 className="text-lg font-bold">지원자 목록</h2>
+                <h2 className="text-lg font-bold">{displayedJobs.find(job => job.idx === selectedJobIdx)?.title || '지원자 목록'}</h2>
                 <button
                   onClick={() => setShowApplicantsModal(false)}
                   className="px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 rounded-md transition-colors"
