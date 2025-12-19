@@ -501,16 +501,16 @@ async function seedDatabase() {
         const now = new Date();
         
         const sampleWork = [
-          { job: 3, userid: 'user02', status: 'S', regdate: now, username: '테스트지원자1' },
-          { job: 3, userid: 'user03', status: 'S', regdate: now, username: '테스트지원자2' },
-          { job: 4, userid: 'user01', status: 'S', regdate: now, username: '홍길동11' },
-          { job: 5, userid: 'user02', status: 'S', regdate: now, username: '테스트지원자1' },
+          { job: 3, unid: 'N000002', userid: 'user02', username: '테스트지원자1', point: '', cdate: '', status: 'S', regdate: now, work_depart: '', eval: '0', memo: '', paymoney: '', ps: '', pc: '' },
+          { job: 3, unid: 'N000003', userid: 'user03', username: '테스트지원자2', point: '', cdate: '', status: 'S', regdate: now, work_depart: '', eval: '0', memo: '', paymoney: '', ps: '', pc: '' },
+          { job: 4, unid: 'N000005', userid: 'user01', username: '홍길동11', point: '', cdate: '', status: 'S', regdate: now, work_depart: '', eval: '0', memo: '', paymoney: '', ps: '', pc: '' },
+          { job: 5, unid: 'N000002', userid: 'user02', username: '테스트지원자1', point: '', cdate: '', status: 'S', regdate: now, work_depart: '', eval: '0', memo: '', paymoney: '', ps: '', pc: '' },
         ];
 
         for (const work of sampleWork) {
           await db.execute(sql`
-            INSERT INTO \`g5_work\` (\`job\`, \`userid\`, \`status\`, \`regdate\`, \`username\`)
-            VALUES (${work.job}, ${work.userid}, ${work.status}, ${work.regdate}, ${work.username})
+            INSERT INTO \`g5_work\` (\`job\`, \`unid\`, \`userid\`, \`username\`, \`point\`, \`cdate\`, \`status\`, \`regdate\`, \`work_depart\`, \`eval\`, \`memo\`, \`paymoney\`, \`ps\`, \`pc\`)
+            VALUES (${work.job}, ${work.unid}, ${work.userid}, ${work.username}, ${work.point}, ${work.cdate}, ${work.status}, ${work.regdate}, ${work.work_depart}, ${work.eval}, ${work.memo}, ${work.paymoney}, ${work.ps}, ${work.pc})
           `);
         }
         console.log("g5_work table seeded with test applicants.");
