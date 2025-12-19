@@ -742,11 +742,12 @@ export default function AdmLinkMonu() {
       </div>
 
       {/* Job Modal */}
+      {!showApplicantsModal && (
       <Dialog open={modalOpen} onOpenChange={(open) => {
         if (showApplicantsModal) return; // 지원자 모달이 열려있으면 Dialog를 닫지 않음
         setModalOpen(open);
       }}>
-        <DialogContent className={`max-w-2xl max-h-[90vh] overflow-y-auto ${showApplicantsModal ? 'z-10' : 'z-50'}`}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto z-50">
           <DialogHeader>
             <DialogTitle>
               {modalMode === 'add' && '구인정보 추가'}
@@ -1531,6 +1532,7 @@ export default function AdmLinkMonu() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      )}
 
       {showApplicantsModal && (
         <div className="fixed inset-0 bg-black/50 flex items-end sm:items-center justify-center z-[60] sm:p-4">
