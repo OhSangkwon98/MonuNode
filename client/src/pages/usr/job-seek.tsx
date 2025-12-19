@@ -433,15 +433,15 @@ export default function UsrJobSeek() {
         {showApplicantsModal && (
           <div className="fixed inset-0 bg-black/50 flex items-end sm:items-center justify-center z-50 sm:p-4">
             <div className="bg-white rounded-t-2xl sm:rounded-lg shadow-lg w-full sm:max-w-2xl h-[85vh] sm:h-auto sm:max-h-[80vh] overflow-hidden flex flex-col relative">
-              <div className="flex items-center justify-between p-4 sm:p-6 border-b">
+              <div className="flex items-center justify-between p-3 sm:p-4 border-b">
                 <div className="w-12 h-1 bg-gray-300 rounded-full absolute top-2 left-1/2 -translate-x-1/2 sm:hidden" />
                 <h2 className="text-lg font-bold">지원자 목록</h2>
                 <button
                   onClick={() => setShowApplicantsModal(false)}
-                  className="p-2 hover:bg-gray-100 rounded-full transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                  className="px-4 py-2 text-sm font-medium bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
                   data-testid="button-close-applicants-modal"
                 >
-                  <X size={24} />
+                  닫기
                 </button>
               </div>
               
@@ -459,11 +459,11 @@ export default function UsrJobSeek() {
                   <table className="w-full">
                     <thead className="bg-gray-50 sticky top-0">
                       <tr>
-                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">지원자</th>
-                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">전화번호</th>
-                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">상태</th>
-                        <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">일시</th>
-                        <th className="px-4 py-3 text-center text-sm font-semibold text-gray-700">취소</th>
+                        <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">지원자</th>
+                        <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">전화번호</th>
+                        <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">상태</th>
+                        <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">일시</th>
+                        <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">취소</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y">
