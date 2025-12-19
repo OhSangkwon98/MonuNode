@@ -489,6 +489,35 @@ async function seedDatabase() {
     } catch (error) {
       console.error("Error seeding g5_job:", error);
     }
+
+    // Check and seed work(applicant) data if table is empty
+    try {
+      const [workCountResult] = await db.execute(sql`SELECT count(*) as count FROM g5_work`);
+      // @ts-ignore
+      const workCount = workCountResult[0].count;
+      
+      if (workCount == 0) {
+        console.log("Seeding g5_work table with test applicants...");
+        const now = new Date();
+        
+        const sampleWork = [
+          { job: 3, userid: 'user02', status: 'S', regdate: now, username: '테스트지원자1' },
+          { job: 3, userid: 'user03', status: 'S', regdate: now, username: '테스트지원자2' },
+          { job: 4, userid: 'user01', status: 'S', regdate: now, username: '홍길동11' },
+          { job: 5, userid: 'user02', status: 'S', regdate: now, username: '테스트지원자1' },
+        ];
+
+        for (const work of sampleWork) {
+          await db.execute(sql`
+            INSERT INTO \`g5_work\` (\`job\`, \`userid\`, \`status\`, \`regdate\`, \`username\`)
+            VALUES (${work.job}, ${work.userid}, ${work.status}, ${work.regdate}, ${work.username})
+          `);
+        }
+        console.log("g5_work table seeded with test applicants.");
+      }
+    } catch (error) {
+      console.error("Error seeding g5_work:", error);
+    }
   } catch (error) {
     console.error("Error seeding database:", error);
   }
