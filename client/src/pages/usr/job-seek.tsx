@@ -89,6 +89,8 @@ export default function UsrJobSeek() {
       console.error('Failed to fetch applicants:', err);
     } finally {
       setApplicantsLoading(false);
+      setSelectedApplicants(new Set());
+      setNotificationMessage('');
       setShowApplicantsModal(true);
     }
   };
