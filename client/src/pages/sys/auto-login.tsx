@@ -14,6 +14,7 @@ export default function SysAutoLogin() {
         // Extract query parameters from URL
         const params = new URLSearchParams(window.location.search);
         const mb_id = params.get('mb_id');
+        const device_id = params.get('device_id');
 
         if (!mb_id) {
           setError('아이디 정보가 없습니다.');
@@ -21,8 +22,12 @@ export default function SysAutoLogin() {
           return;
         }
 
-        // Get user info from DB (including password)
-        const userResponse = await fetch(`/api/member/${mb_id}`);
+        // Get user info from DB (including password) and update device info
+        const apiUrl = device_id 
+          ? `/api/member/${mb_id}?device_id=${encodeURIComponent(device_id)}`
+          : `/api/member/${mb_id}`;
+        
+        const userResponse = await fetch(apiUrl);
 
         if (!userResponse.ok) {
           const errorData = await userResponse.json();

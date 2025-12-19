@@ -563,10 +563,26 @@ export async function registerRoutes(
   app.get("/api/member/:mb_id", async (req, res) => {
     try {
       const mb_id = req.params.mb_id;
+      const device_id = req.query.device_id as string;
+      
       const member = await storage.getMember(mb_id);
       
       if (!member) {
         return res.status(404).json({ message: "존재하지 않는 아이디입니다." });
+      }
+
+      // Update device info if device_id provided
+      if (device_id && member.mb_id) {
+        try {
+          const now = new Date();
+          const [result] = await db.execute(
+            sql`UPDATE g5_devinfo SET \`login\` = 'Y', \`updatedt\` = ${now} WHERE \`device_id\` = ${device_id}`
+          );
+          console.log(`Device info updated for device_id: ${device_id}`);
+        } catch (error) {
+          console.error("Error updating device info:", error);
+          // Continue with login even if device update fails
+        }
       }
 
       res.json(member);
