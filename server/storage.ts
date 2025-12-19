@@ -220,22 +220,25 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getJobsSeek(limit: number, offset: number, userId?: string): Promise<{ jobs: Job[], total: number }> {
-    let whereClause = "status = 'A'";
+    let whereClause = "j.status = 'A'";
     
     if (userId) {
-      whereClause += ` AND userid = '${userId}'`;
+      whereClause += ` AND j.userid = '${userId}'`;
     }
     
     const countResult = await db.execute(sql`
-      SELECT COUNT(*) as count FROM g5_job WHERE ${sql.raw(whereClause)}
+      SELECT COUNT(*) as count FROM g5_job j WHERE ${sql.raw(whereClause)}
     `);
     // @ts-ignore
     const total = countResult[0][0].count;
     
     const result = await db.execute(sql`
-      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job 
+      SELECT j.*, 
+             DATE_FORMAT(j.regdate, '%y-%m-%d %H:%i') as regdate,
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = j.idx AND w.status = 'S') as applicant_count
+      FROM g5_job j
       WHERE ${sql.raw(whereClause)}
-      ORDER BY wfdate DESC
+      ORDER BY j.wfdate DESC
       LIMIT ${limit} OFFSET ${offset}
     `);
     // @ts-ignore
