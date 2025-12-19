@@ -79,6 +79,7 @@ interface JobData {
   mgrade: string;
   sgrade: string;
   regdate?: string;
+  applicant_count?: number;
 }
 
 export default function AdmLinkMonu() {
@@ -340,7 +341,8 @@ export default function AdmLinkMonu() {
   const handleEditJob = async (job: JobData) => {
     setFormData(job);
     setModalMode('edit');
-    setApplicantCount(0);
+    // Use applicant_count from API response, or 0 if not available
+    setApplicantCount(job.applicant_count || 0);
     
     // Load applicant count
     if (job.idx) {
