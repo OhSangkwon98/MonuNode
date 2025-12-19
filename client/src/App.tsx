@@ -35,6 +35,7 @@ import UsrJobSeekDetail from "@/pages/usr/job-seek-detail";
 import UsrProfile from "@/pages/usr/profile";
 import UsrNotifications from "@/pages/usr/notifications";
 import PreviewPage from "@/pages/preview";
+import SysAutoLogin from "@/pages/sys/auto-login";
 
 function Router() {
   const [location, setLocation] = useLocation();
@@ -49,6 +50,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/preview" component={PreviewPage} />
+      <Route path="/sys/auto-login" component={SysAutoLogin} />
       
       <Route path="/adm/login" component={AdmLogin} />
       <Route path="/usr/login" component={UsrLogin} />
