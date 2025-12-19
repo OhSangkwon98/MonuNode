@@ -1,7 +1,7 @@
 // @ts-ignore
 import { db } from "./db";
-import { eq } from "drizzle-orm";
-import { g5Member, g5Code, g5Job, g5License, type Member, type InsertMember, type Code, type InsertCode, type Job, type License, type InsertLicense } from "@shared/schema";
+import { eq, desc } from "drizzle-orm";
+import { g5Member, g5Code, g5Job, g5License, g5Notification, type Member, type InsertMember, type Code, type InsertCode, type Job, type License, type InsertLicense, type Notification, type InsertNotification } from "@shared/schema";
 import { sql } from "drizzle-orm";
 
 export interface IStorage {
@@ -44,6 +44,11 @@ export interface IStorage {
   getLicense(idx: number): Promise<License | undefined>;
   getLicensesByMember(memberIdx: number): Promise<License[]>;
   deleteLicense(idx: number): Promise<boolean>;
+  
+  // Notification methods
+  getNotificationsByMember(memberIdx: number): Promise<Notification[]>;
+  markNotificationAsRead(idx: number): Promise<Notification | undefined>;
+  getUnreadNotificationCount(memberIdx: number): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -512,6 +517,25 @@ export class DatabaseStorage implements IStorage {
   async deleteLicense(idx: number): Promise<boolean> {
     await db.delete(g5License).where(eq(g5License.idx, idx));
     return true;
+  }
+
+  // Notification implementation
+  async getNotificationsByMember(memberIdx: number): Promise<Notification[]> {
+    return await db.select().from(g5Notification).where(eq(g5Notification.member_idx, memberIdx)).orderBy(desc(g5Notification.created_at));
+  }
+
+  async markNotificationAsRead(idx: number): Promise<Notification | undefined> {
+    await db.update(g5Notification).set({ is_read: 'Y' }).where(eq(g5Notification.idx, idx));
+    const [notification] = await db.select().from(g5Notification).where(eq(g5Notification.idx, idx));
+    return notification;
+  }
+
+  async getUnreadNotificationCount(memberIdx: number): Promise<number> {
+    const result = await db.execute(sql`
+      SELECT COUNT(*) as count FROM g5_notification WHERE member_idx = ${memberIdx} AND is_read = 'N'
+    `);
+    // @ts-ignore
+    return result[0][0].count;
   }
 }
 
