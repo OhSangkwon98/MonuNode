@@ -1224,5 +1224,53 @@ export async function registerRoutes(
     }
   });
 
+  // 알림 목록 조회
+  app.get("/api/notifications/:memberIdx", async (req, res) => {
+    try {
+      const memberIdx = parseInt(req.params.memberIdx);
+      if (isNaN(memberIdx)) {
+        return res.status(400).json({ error: "잘못된 회원 ID입니다." });
+      }
+      const notifications = await storage.getNotificationsByMember(memberIdx);
+      return res.json(notifications);
+    } catch (error) {
+      console.error("알림 조회 에러:", error);
+      return res.status(500).json({ error: "알림 조회 중 오류가 발생했습니다." });
+    }
+  });
+
+  // 알림 읽음 처리
+  app.patch("/api/notifications/:idx/read", async (req, res) => {
+    try {
+      const idx = parseInt(req.params.idx);
+      if (isNaN(idx)) {
+        return res.status(400).json({ error: "잘못된 알림 ID입니다." });
+      }
+      const notification = await storage.markNotificationAsRead(idx);
+      if (!notification) {
+        return res.status(404).json({ error: "알림을 찾을 수 없습니다." });
+      }
+      return res.json(notification);
+    } catch (error) {
+      console.error("알림 읽음 처리 에러:", error);
+      return res.status(500).json({ error: "알림 읽음 처리 중 오류가 발생했습니다." });
+    }
+  });
+
+  // 읽지 않은 알림 개수 조회
+  app.get("/api/notifications/:memberIdx/unread-count", async (req, res) => {
+    try {
+      const memberIdx = parseInt(req.params.memberIdx);
+      if (isNaN(memberIdx)) {
+        return res.status(400).json({ error: "잘못된 회원 ID입니다." });
+      }
+      const count = await storage.getUnreadNotificationCount(memberIdx);
+      return res.json({ count });
+    } catch (error) {
+      console.error("읽지 않은 알림 개수 조회 에러:", error);
+      return res.status(500).json({ error: "읽지 않은 알림 개수 조회 중 오류가 발생했습니다." });
+    }
+  });
+
   return httpServer;
 }
