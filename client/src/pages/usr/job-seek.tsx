@@ -540,64 +540,58 @@ export default function UsrJobSeek() {
                 )}
               </div>
 
-              {selectedApplicants.size > 0 ? (
-                <div className="border-t p-4 bg-gray-50">
-                  <div className="space-y-3">
-                    <div className="text-sm font-medium text-gray-700">
-                      선택된 지원자: {selectedApplicants.size}명
-                    </div>
-                    <textarea
-                      value={notificationMessage}
-                      onChange={(e) => setNotificationMessage(e.target.value)}
-                      data-testid="input-notification-message"
-                      placeholder="전송할 메시지를 입력하세요"
-                      className="w-full p-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      rows={3}
-                    />
-                    <button
-                      onClick={async () => {
-                        if (!notificationMessage.trim()) {
-                          alert('메시지를 입력해주세요.');
-                          return;
-                        }
-                        setSendingNotification(true);
-                        try {
-                          const response = await fetch('/api/work/send-notification', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                              applicant_idxs: Array.from(selectedApplicants),
-                              message: notificationMessage,
-                              job_idx: selectedJobIdx
-                            })
-                          });
-                          if (response.ok) {
-                            alert('메시지를 전송했습니다.');
-                            setSelectedApplicants(new Set());
-                            setNotificationMessage('');
-                          } else {
-                            alert('전송에 실패했습니다.');
-                          }
-                        } catch (err) {
-                          console.error('Failed to send notification:', err);
-                          alert('전송 중 오류가 발생했습니다.');
-                        } finally {
-                          setSendingNotification(false);
-                        }
-                      }}
-                      disabled={sendingNotification || !notificationMessage.trim() || selectedApplicants.size === 0}
-                      data-testid="button-send-notification"
-                      className="w-full px-4 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
-                    >
-                      {sendingNotification ? '전송 중...' : '전송'}
-                    </button>
+              <div className="border-t p-4 bg-gray-50">
+                <div className="space-y-3">
+                  <div className="text-sm font-medium text-gray-700">
+                    선택된 지원자: {selectedApplicants.size}명
                   </div>
+                  <textarea
+                    value={notificationMessage}
+                    onChange={(e) => setNotificationMessage(e.target.value)}
+                    data-testid="input-notification-message"
+                    placeholder="전송할 메시지를 입력하세요"
+                    className="w-full p-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    rows={3}
+                  />
+                  <button
+                    onClick={async () => {
+                      if (!notificationMessage.trim()) {
+                        alert('메시지를 입력해주세요.');
+                        return;
+                      }
+                      setSendingNotification(true);
+                      try {
+                        const response = await fetch('/api/work/send-notification', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({
+                            applicant_idxs: Array.from(selectedApplicants),
+                            message: notificationMessage,
+                            job_idx: selectedJobIdx
+                          })
+                        });
+                        if (response.ok) {
+                          alert('메시지를 전송했습니다.');
+                          setSelectedApplicants(new Set());
+                          setNotificationMessage('');
+                        } else {
+                          alert('전송에 실패했습니다.');
+                        }
+                      } catch (err) {
+                        console.error('Failed to send notification:', err);
+                        alert('전송 중 오류가 발생했습니다.');
+                      } finally {
+                        setSendingNotification(false);
+                      }
+                    }}
+                    disabled={sendingNotification || !notificationMessage.trim() || selectedApplicants.size === 0}
+                    data-testid="button-send-notification"
+                    className="w-full px-4 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+                  >
+                    {sendingNotification ? '전송 중...' : '전송'}
+                  </button>
                 </div>
-              ) : (
-                <div className="border-t p-4 bg-gray-50">
-                  <div className="text-sm text-gray-500">지원자를 선택하면 메시지를 전송할 수 있습니다.</div>
-                </div>
-              )}
+              </div>
             </div>
           </div>
         )}
