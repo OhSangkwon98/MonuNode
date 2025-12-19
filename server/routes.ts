@@ -530,6 +530,35 @@ export async function registerRoutes(
     }
   });
 
+  // Auto-login API (for app with stored credentials)
+  app.post("/api/auto-login", async (req, res) => {
+    try {
+      const { mb_id, mb_password } = req.body;
+      
+      if (!mb_id || !mb_password) {
+        return res.status(400).json({ message: "아이디와 비밀번호가 필요합니다." });
+      }
+
+      const member = await storage.getMember(mb_id);
+
+      if (!member) {
+        return res.status(401).json({ message: "존재하지 않는 아이디입니다." });
+      }
+
+      // SHA256 password check
+      const hashedPassword = hashPassword(mb_password);
+      if (member.mb_password !== hashedPassword) {
+        return res.status(401).json({ message: "비밀번호가 일치하지 않습니다." });
+      }
+
+      // Return the member data
+      res.json(member);
+    } catch (error) {
+      console.error("Auto-login error:", error);
+      res.status(500).json({ message: "자동 로그인 처리 중 오류가 발생했습니다." });
+    }
+  });
+
   // Member management APIs
   app.get("/api/members", async (req, res) => {
     try {
