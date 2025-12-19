@@ -209,6 +209,16 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                   </button>
                   <button
                     onClick={() => {
+                      setLocation('/usr/notifications');
+                      setDropdownOpen(false);
+                    }}
+                    data-testid="menu-notifications"
+                    className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
+                  >
+                    알림정보
+                  </button>
+                  <button
+                    onClick={() => {
                       setLocation('/usr/profile');
                       setDropdownOpen(false);
                     }}
