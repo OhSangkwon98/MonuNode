@@ -14,29 +14,24 @@ export default function SysAutoLogin() {
         // Extract query parameters from URL
         const params = new URLSearchParams(window.location.search);
         const mb_id = params.get('mb_id');
-        const mb_password = params.get('mb_password');
 
-        if (!mb_id || !mb_password) {
-          setError('아이디와 비밀번호 정보가 없습니다.');
+        if (!mb_id) {
+          setError('아이디 정보가 없습니다.');
           setTimeout(() => setLocation('/usr/login'), 2000);
           return;
         }
 
-        // Call auto-login API
-        const response = await fetch('/api/auto-login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ mb_id, mb_password }),
-        });
+        // Get user info from DB (including password)
+        const userResponse = await fetch(`/api/member/${mb_id}`);
 
-        if (!response.ok) {
-          const errorData = await response.json();
-          setError(errorData.message || '자동 로그인 실패');
+        if (!userResponse.ok) {
+          const errorData = await userResponse.json();
+          setError(errorData.message || '사용자 정보를 찾을 수 없습니다.');
           setTimeout(() => setLocation('/usr/login'), 2000);
           return;
         }
 
-        const userData = await response.json();
+        const userData = await userResponse.json();
 
         // Check mb_type and redirect accordingly
         if (userData.mb_type === 'E') {

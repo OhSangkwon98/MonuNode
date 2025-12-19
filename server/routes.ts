@@ -559,6 +559,23 @@ export async function registerRoutes(
     }
   });
 
+  // Get member by ID (for auto-login)
+  app.get("/api/member/:mb_id", async (req, res) => {
+    try {
+      const mb_id = req.params.mb_id;
+      const member = await storage.getMember(mb_id);
+      
+      if (!member) {
+        return res.status(404).json({ message: "존재하지 않는 아이디입니다." });
+      }
+
+      res.json(member);
+    } catch (error) {
+      console.error("Get member error:", error);
+      res.status(500).json({ message: "회원 정보를 조회하는 중 오류가 발생했습니다." });
+    }
+  });
+
   // Member management APIs
   app.get("/api/members", async (req, res) => {
     try {
