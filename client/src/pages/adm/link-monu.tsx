@@ -1474,14 +1474,7 @@ export default function AdmLinkMonu() {
           <DialogFooter className="flex gap-2">
             {(modalMode === 'edit' || modalMode === 'view') && formData?.idx && (
               <Button 
-                onClick={() => {
-                  const params = new URLSearchParams({
-                    jobIdx: formData.idx!.toString(),
-                    jobTitle: formData.title
-                  });
-                  setLocation(`/adm/applicants-list?${params.toString()}`);
-                  setModalOpen(false);
-                }}
+                onClick={() => alert(`지원자 ${applicantCount}명`)}
                 disabled={applicantCount === 0}
                 variant={applicantCount > 0 ? "default" : "outline"}
               >
