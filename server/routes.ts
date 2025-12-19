@@ -8,6 +8,12 @@ import * as admin from "firebase-admin";
 import multer from "multer";
 import * as fs from "fs/promises";
 import { performOCR } from "./ocr";
+import crypto from "crypto";
+
+// SHA256 해싱 함수
+function hashPassword(password: string): string {
+  return crypto.createHash('sha256').update(password).digest('hex');
+}
 
 const upload = multer({
   dest: "uploads/",
@@ -379,24 +385,24 @@ async function seedDatabase() {
       
       const sampleUsers = [
         // Admin (A)
-        { mb_id: 'admin01', mb_password: 'password123', mb_name: '김관리OK', mb_nick: '슈퍼관리자', mb_type: 'A', mb_level: '10.00' },
-        { mb_id: 'admin02', mb_password: 'password123', mb_name: '이운영', mb_nick: '시스템운영', mb_type: 'A', mb_level: '9.00' },
+        { mb_id: 'admin01', mb_password: hashPassword('password123'), mb_name: '김관리OK', mb_nick: '슈퍼관리자', mb_type: 'A', mb_level: '10.00' },
+        { mb_id: 'admin02', mb_password: hashPassword('password123'), mb_name: '이운영', mb_nick: '시스템운영', mb_type: 'A', mb_level: '9.00' },
         
         // User (U)
-        { mb_id: 'user01', mb_password: 'password123', mb_name: '홍길동', mb_nick: '길동이', mb_type: 'U', mb_level: '1.00' },
-        { mb_id: 'user02', mb_password: 'password123', mb_name: '김철수', mb_nick: '철수', mb_type: 'U', mb_level: '2.00' },
+        { mb_id: 'user01', mb_password: hashPassword('password123'), mb_name: '홍길동', mb_nick: '길동이', mb_type: 'U', mb_level: '1.00' },
+        { mb_id: 'user02', mb_password: hashPassword('password123'), mb_name: '김철수', mb_nick: '철수', mb_type: 'U', mb_level: '2.00' },
         
         // Operator (J)
-        { mb_id: 'oper01', mb_password: 'password123', mb_name: '박운영', mb_nick: '매니저1', mb_type: 'J', mb_level: '5.00' },
-        { mb_id: 'oper02', mb_password: 'password123', mb_name: '최지원', mb_nick: '매니저2', mb_type: 'J', mb_level: '5.00' },
+        { mb_id: 'oper01', mb_password: hashPassword('password123'), mb_name: '박운영', mb_nick: '매니저1', mb_type: 'J', mb_level: '5.00' },
+        { mb_id: 'oper02', mb_password: hashPassword('password123'), mb_name: '최지원', mb_nick: '매니저2', mb_type: 'J', mb_level: '5.00' },
         
         // Partner (H)
-        { mb_id: 'partner01', mb_password: 'password123', mb_name: '강협력', mb_nick: '파트너사1', mb_type: 'H', mb_level: '3.00' },
-        { mb_id: 'partner02', mb_password: 'password123', mb_name: '조상생', mb_nick: '파트너사2', mb_type: 'H', mb_level: '3.00' },
+        { mb_id: 'partner01', mb_password: hashPassword('password123'), mb_name: '강협력', mb_nick: '파트너사1', mb_type: 'H', mb_level: '3.00' },
+        { mb_id: 'partner02', mb_password: hashPassword('password123'), mb_name: '조상생', mb_nick: '파트너사2', mb_type: 'H', mb_level: '3.00' },
         
         // Withdrawn (E)
-        { mb_id: 'leave01', mb_password: 'password123', mb_name: '나탈퇴', mb_nick: '떠난사람', mb_type: 'E', mb_level: '0.00' },
-        { mb_id: 'leave02', mb_password: 'password123', mb_name: '장삭제', mb_nick: '삭제됨', mb_type: 'E', mb_level: '0.00' },
+        { mb_id: 'leave01', mb_password: hashPassword('password123'), mb_name: '나탈퇴', mb_nick: '떠난사람', mb_type: 'E', mb_level: '0.00' },
+        { mb_id: 'leave02', mb_password: hashPassword('password123'), mb_name: '장삭제', mb_nick: '삭제됨', mb_type: 'E', mb_level: '0.00' },
       ];
 
       for (const u of sampleUsers) {
@@ -494,8 +500,9 @@ export async function registerRoutes(
         return res.status(401).json({ message: "존재하지 않는 아이디입니다." });
       }
 
-      // Simple password check (plaintext as per mock requirements)
-      if (member.mb_password !== mb_password) {
+      // SHA256 password check
+      const hashedPassword = hashPassword(mb_password);
+      if (member.mb_password !== hashedPassword) {
         return res.status(401).json({ message: "비밀번호가 일치하지 않습니다." });
       }
 
@@ -845,6 +852,7 @@ export async function registerRoutes(
 
       const member = await storage.createMember({
         ...req.body,
+        mb_password: hashPassword(mb_password),
         mb_nick: mb_name,
         mb_type: 'U',
         mb_datetime: new Date(),
@@ -1071,7 +1079,7 @@ export async function registerRoutes(
         return res.status(404).json({ message: "존재하지 않는 아이디입니다." });
       }
 
-      const updated = await storage.updateMember(member.idx, { mb_password: new_password });
+      const updated = await storage.updateMember(member.idx, { mb_password: hashPassword(new_password) });
 
       if (!updated) {
         return res.status(500).json({ message: "비밀번호 변경에 실패했습니다." });
