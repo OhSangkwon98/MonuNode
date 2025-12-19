@@ -746,7 +746,7 @@ export default function AdmLinkMonu() {
         if (showApplicantsModal) return; // 지원자 모달이 열려있으면 Dialog를 닫지 않음
         setModalOpen(open);
       }}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto z-50">
+        <DialogContent className={`max-w-2xl max-h-[90vh] overflow-y-auto ${showApplicantsModal ? 'z-10' : 'z-50'}`}>
           <DialogHeader>
             <DialogTitle>
               {modalMode === 'add' && '구인정보 추가'}
