@@ -478,7 +478,7 @@ export default function UsrJobSeek() {
                           <td className="px-4 py-3 text-sm text-center">
                             <span
                               data-testid={`status-${applicant.idx}`}
-                              className={`inline-block px-2 py-1 rounded text-xs font-medium ${getStatusColor(applicant.status)}`}
+                              className={`text-sm ${applicant.status === 'S' ? 'text-blue-600' : applicant.status === 'C' ? 'text-red-600' : 'text-gray-600'}`}
                             >
                               {getStatusLabel(applicant.status)}
                             </span>
