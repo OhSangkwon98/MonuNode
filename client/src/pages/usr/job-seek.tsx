@@ -36,13 +36,6 @@ export default function UsrJobSeek() {
   const observerRef = useRef<IntersectionObserver | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const scrollRestoredRef = useRef(false);
-  const [showApplicantsModal, setShowApplicantsModal] = useState(false);
-  const [applicants, setApplicants] = useState<Applicant[]>([]);
-  const [applicantsLoading, setApplicantsLoading] = useState(false);
-  const [selectedJobIdx, setSelectedJobIdx] = useState<number | null>(null);
-  const [selectedApplicants, setSelectedApplicants] = useState<Set<number>>(new Set());
-  const [notificationMessage, setNotificationMessage] = useState('');
-  const [sendingNotification, setSendingNotification] = useState(false);
 
   const handleRefresh = useCallback(() => {
     setRefreshKey(prev => prev + 1);
@@ -75,24 +68,14 @@ export default function UsrJobSeek() {
     setLocation(`/usr/job-seek-detail/${jobIdx}`);
   };
 
-  const handleShowApplicants = async (jobIdx: number, e: React.MouseEvent) => {
+  const handleShowApplicants = async (jobIdx: number, jobTitle: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    setSelectedJobIdx(jobIdx);
-    setApplicantsLoading(true);
-    try {
-      const response = await fetch(`/api/jobs/${jobIdx}/applicants`);
-      if (response.ok) {
-        const data = await response.json();
-        setApplicants(data);
-      }
-    } catch (err) {
-      console.error('Failed to fetch applicants:', err);
-    } finally {
-      setApplicantsLoading(false);
-      setSelectedApplicants(new Set());
-      setNotificationMessage('');
-      setShowApplicantsModal(true);
-    }
+    const params = new URLSearchParams({
+      jobIdx: jobIdx.toString(),
+      jobTitle: jobTitle,
+      from: 'usr'
+    });
+    setLocation(`/adm/applicants-list?${params.toString()}`);
   };
 
   const getStatusLabel = (status: string) => {
@@ -101,49 +84,6 @@ export default function UsrJobSeek() {
     return status;
   };
 
-  const getStatusColor = (status: string) => {
-    if (status === 'S') return 'bg-blue-100 text-blue-700';
-    if (status === 'C') return 'bg-red-100 text-red-700';
-    return 'bg-gray-100 text-gray-700';
-  };
-
-  const formatApplicantDate = (dateStr: string) => {
-    if (!dateStr) return '-';
-    try {
-      const date = new Date(dateStr);
-      const yy = String(date.getFullYear()).slice(-2);
-      const mm = String(date.getMonth() + 1).padStart(2, '0');
-      const dd = String(date.getDate()).padStart(2, '0');
-      const hh = String(date.getHours()).padStart(2, '0');
-      const mi = String(date.getMinutes()).padStart(2, '0');
-      return `${yy}-${mm}-${dd} ${hh}:${mi}`;
-    } catch {
-      return dateStr;
-    }
-  };
-
-  const handleCancelApplicant = async (applicantIdx: number, e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!confirm('지원을 취소하시겠습니까?')) return;
-    
-    try {
-      const response = await fetch(`/api/work/${applicantIdx}/cancel`, {
-        method: 'PUT',
-      });
-      
-      if (response.ok) {
-        setApplicants(prev => prev.map(a => 
-          a.idx === applicantIdx ? { ...a, status: 'C' } : a
-        ));
-      } else {
-        const data = await response.json();
-        alert(data.message || '취소 처리 중 오류가 발생했습니다.');
-      }
-    } catch (err) {
-      console.error('Cancel applicant error:', err);
-      alert('취소 처리 중 오류가 발생했습니다.');
-    }
-  };
 
   useEffect(() => {
     const fetchPageSize = async () => {
@@ -403,7 +343,7 @@ export default function UsrJobSeek() {
                   </button>
                   <button
                     data-testid={`button-applicants-${job.idx}`}
-                    onClick={(e) => handleShowApplicants(job.idx, e)}
+                    onClick={(e) => handleShowApplicants(job.idx, job.title, e)}
                     disabled={Number((job as any).applicant_count || 0) === 0}
                     className={`px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap transition-colors ${
                       Number((job as any).applicant_count || 0) > 0
@@ -435,168 +375,6 @@ export default function UsrJobSeek() {
           </div>
         )}
 
-        {showApplicantsModal && (
-          <div className="fixed inset-0 bg-black/50 flex items-end sm:items-center justify-center z-50 sm:p-4">
-            <div className="bg-white rounded-t-2xl sm:rounded-lg shadow-lg w-full sm:max-w-2xl h-[85vh] sm:h-auto sm:max-h-[80vh] overflow-hidden flex flex-col relative">
-              <div className="flex items-center justify-between p-3 sm:p-4 border-b">
-                <div className="w-12 h-1 bg-gray-300 rounded-full absolute top-2 left-1/2 -translate-x-1/2 sm:hidden" />
-                <h2 className="text-lg font-bold">{displayedJobs.find(job => job.idx === selectedJobIdx)?.title || '지원자 목록'}</h2>
-                <button
-                  onClick={() => setShowApplicantsModal(false)}
-                  className="px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 rounded-md transition-colors"
-                  data-testid="button-close-applicants-modal"
-                >
-                  닫기
-                </button>
-              </div>
-              
-              <div className="flex-1 overflow-y-auto pb-8">
-                {applicantsLoading ? (
-                  <div className="flex items-center justify-center h-32 text-slate-500">
-                    <Loader2 className="h-5 w-5 animate-spin mr-2" />
-                    로딩 중...
-                  </div>
-                ) : applicants.length === 0 ? (
-                  <div className="flex items-center justify-center h-32 text-slate-500">
-                    지원자가 없습니다.
-                  </div>
-                ) : (
-                  <table className="w-full">
-                    <thead className="bg-gray-50 sticky top-0">
-                      <tr>
-                        <th className="px-3 py-2 text-center text-sm font-semibold text-gray-700 w-10">
-                          <input
-                            type="checkbox"
-                            data-testid="checkbox-select-all-applicants"
-                            checked={applicants.length > 0 && selectedApplicants.size === applicants.length}
-                            onChange={(e) => {
-                              if (e.target.checked) {
-                                const allIdxs = new Set(applicants.map(a => a.idx));
-                                setSelectedApplicants(allIdxs);
-                              } else {
-                                setSelectedApplicants(new Set());
-                              }
-                            }}
-                            className="w-4 h-4 cursor-pointer"
-                          />
-                        </th>
-                        <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">지원자</th>
-                        <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">전화번호</th>
-                        <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">상태</th>
-                        <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">일시</th>
-                        <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">취소</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y">
-                      {applicants.map((applicant) => (
-                        <tr
-                          key={applicant.idx}
-                          data-testid={`applicant-row-${applicant.idx}`}
-                          className={applicant.status === 'S' ? 'bg-yellow-200' : applicant.status === 'C' ? 'bg-red-100' : ''}
-                        >
-                          <td className="px-3 py-3 text-center">
-                            <input
-                              type="checkbox"
-                              data-testid={`checkbox-applicant-${applicant.idx}`}
-                              checked={selectedApplicants.has(applicant.idx)}
-                              onChange={(e) => {
-                                const newSet = new Set(selectedApplicants);
-                                if (e.target.checked) {
-                                  newSet.add(applicant.idx);
-                                } else {
-                                  newSet.delete(applicant.idx);
-                                }
-                                setSelectedApplicants(newSet);
-                              }}
-                              className="w-4 h-4 cursor-pointer"
-                            />
-                          </td>
-                          <td className="px-4 py-3 text-sm font-medium text-center">{applicant.username}</td>
-                          <td className="px-4 py-3 text-sm text-center">{applicant.mb_hp || '-'}</td>
-                          <td className="px-4 py-3 text-sm text-center">
-                            <span
-                              data-testid={`status-${applicant.idx}`}
-                              className={`text-sm ${applicant.status === 'S' ? 'text-blue-600' : applicant.status === 'C' ? 'text-red-600' : 'text-gray-600'}`}
-                            >
-                              {getStatusLabel(applicant.status)}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3 text-sm text-center">{formatApplicantDate(applicant.regdate)}</td>
-                          <td className="px-4 py-3 text-center">
-                            {['S', 'O', 'R'].includes(applicant.status) ? (
-                              <button
-                                onClick={(e) => handleCancelApplicant(applicant.idx, e)}
-                                data-testid={`button-cancel-applicant-${applicant.idx}`}
-                                className="px-3 py-1 text-xs font-medium text-red-600 hover:bg-red-50 border border-red-300 rounded transition-colors"
-                              >
-                                취소
-                              </button>
-                            ) : (
-                              <span className="text-gray-400 text-xs">-</span>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-              </div>
-
-              <div className="border-t p-4 bg-gray-50">
-                <div className="space-y-3">
-                  <div className="text-sm font-medium text-gray-700">
-                    선택된 지원자: {selectedApplicants.size}명
-                  </div>
-                  <textarea
-                    value={notificationMessage}
-                    onChange={(e) => setNotificationMessage(e.target.value)}
-                    data-testid="input-notification-message"
-                    placeholder="전송할 메시지를 입력하세요"
-                    className="w-full p-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    rows={3}
-                  />
-                  <button
-                    onClick={async () => {
-                      if (!notificationMessage.trim()) {
-                        alert('메시지를 입력해주세요.');
-                        return;
-                      }
-                      setSendingNotification(true);
-                      try {
-                        const response = await fetch('/api/work/send-notification', {
-                          method: 'POST',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify({
-                            applicant_idxs: Array.from(selectedApplicants),
-                            message: notificationMessage,
-                            job_idx: selectedJobIdx
-                          })
-                        });
-                        if (response.ok) {
-                          alert('메시지를 전송했습니다.');
-                          setSelectedApplicants(new Set());
-                          setNotificationMessage('');
-                        } else {
-                          alert('전송에 실패했습니다.');
-                        }
-                      } catch (err) {
-                        console.error('Failed to send notification:', err);
-                        alert('전송 중 오류가 발생했습니다.');
-                      } finally {
-                        setSendingNotification(false);
-                      }
-                    }}
-                    disabled={sendingNotification || !notificationMessage.trim() || selectedApplicants.size === 0}
-                    data-testid="button-send-notification"
-                    className="w-full px-4 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
-                  >
-                    {sendingNotification ? '전송 중...' : '전송'}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </UsrJobLayout>
   );
