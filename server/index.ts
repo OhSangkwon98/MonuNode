@@ -34,18 +34,45 @@ async function ensureWorkTable() {
     const createTableSQL = sql.raw(`CREATE TABLE IF NOT EXISTS g5_work (
       idx INT AUTO_INCREMENT PRIMARY KEY,
       job INT NOT NULL DEFAULT '0',
+      unid VARCHAR(50) NOT NULL DEFAULT '',
       userid VARCHAR(50) NOT NULL DEFAULT '',
+      username VARCHAR(255) NOT NULL DEFAULT '',
+      point VARCHAR(50) NOT NULL DEFAULT '',
+      cdate VARCHAR(50) NOT NULL DEFAULT '',
       status VARCHAR(1) NOT NULL DEFAULT '',
       regdate DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      username VARCHAR(255) NOT NULL DEFAULT '',
+      work_depart VARCHAR(50) NOT NULL DEFAULT '',
+      eval VARCHAR(50) NOT NULL DEFAULT '0',
+      memo VARCHAR(255) NOT NULL DEFAULT '',
+      paymoney VARCHAR(50) NOT NULL DEFAULT '',
+      ps VARCHAR(50) NOT NULL DEFAULT '',
+      pc VARCHAR(50) NOT NULL DEFAULT '',
       INDEX idx_job (job),
       INDEX idx_userid (userid)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
     
     await db.execute(createTableSQL);
     console.log('✓ g5_work 테이블 확인 완료');
+    
+    // Directly seed test data (upsert pattern - always insert regardless)
+    console.log('g5_work 테이블에 테스트 데이터 처리...');
+    const sampleWork = [
+      "INSERT IGNORE INTO g5_work (job, unid, userid, username, status, eval) VALUES (3, 'N000002', 'user02', '테스트지원자1', 'S', '0')",
+      "INSERT IGNORE INTO g5_work (job, unid, userid, username, status, eval) VALUES (3, 'N000003', 'user03', '테스트지원자2', 'S', '0')",
+      "INSERT IGNORE INTO g5_work (job, unid, userid, username, status, eval) VALUES (4, 'N000005', 'user01', '홍길동11', 'S', '0')",
+      "INSERT IGNORE INTO g5_work (job, unid, userid, username, status, eval) VALUES (5, 'N000002', 'user02', '테스트지원자1', 'S', '0')",
+    ];
+
+    for (const query of sampleWork) {
+      try {
+        await db.execute(sql.raw(query));
+      } catch (err) {
+        console.log('Insert 처리:', err);
+      }
+    }
+    console.log('✓ g5_work 테스트 데이터 처리 완료');
   } catch (error) {
-    console.error('g5_work 테이블 생성 에러:', error);
+    console.error('g5_work 테이블 처리 에러:', error);
   }
 }
 
