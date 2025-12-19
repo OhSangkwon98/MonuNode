@@ -340,7 +340,7 @@ export default function AdmLinkMonu() {
   const handleEditJob = async (job: JobData) => {
     setFormData(job);
     setModalMode('edit');
-    setModalOpen(true);
+    setApplicantCount(0);
     
     // Load applicant count
     if (job.idx) {
@@ -353,7 +353,11 @@ export default function AdmLinkMonu() {
       } catch (error) {
         console.error('Failed to load applicant count:', error);
         setApplicantCount(0);
+      } finally {
+        setModalOpen(true);
       }
+    } else {
+      setModalOpen(true);
     }
   };
 
