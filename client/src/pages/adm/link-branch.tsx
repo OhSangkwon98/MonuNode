@@ -744,7 +744,7 @@ export default function AdmLinkBranch() {
       {/* Job Modal */}
       {!showApplicantsModal && (
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto z-50">
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto z-50" onOpenAutoFocus={(e) => e.preventDefault()}>
           <DialogHeader>
             <DialogTitle>
               {modalMode === 'add' && '구인정보 추가'}
