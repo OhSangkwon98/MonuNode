@@ -108,6 +108,8 @@ export default function AdmLinkMonu() {
   const [taxOptions, setTaxOptions] = useState<Array<{code: string; codenm: string}>>([]);
   const [conOptions, setConOptions] = useState<Array<{code: string; codenm: string}>>([]);
   const [workdatePickerOpen, setWorkdatePickerOpen] = useState(false);
+  const [applicantCount, setApplicantCount] = useState<number>(0);
+  const [applicantsLoading, setApplicantsLoading] = useState(false);
 
   useEffect(() => {
     if (user && (user.mb_type === 'J' || user.mb_type === 'A' || user.mb_type === 'H')) {
@@ -335,10 +337,24 @@ export default function AdmLinkMonu() {
     setModalOpen(true);
   };
 
-  const handleEditJob = (job: JobData) => {
+  const handleEditJob = async (job: JobData) => {
     setFormData(job);
     setModalMode('edit');
     setModalOpen(true);
+    
+    // Load applicant count
+    if (job.idx) {
+      try {
+        const res = await fetch(`/api/jobs/${job.idx}/applicants`);
+        if (res.ok) {
+          const data = await res.json();
+          setApplicantCount(Array.isArray(data) ? data.length : 0);
+        }
+      } catch (error) {
+        console.error('Failed to load applicant count:', error);
+        setApplicantCount(0);
+      }
+    }
   };
 
 
@@ -1455,7 +1471,16 @@ export default function AdmLinkMonu() {
             </div>
           )}
 
-          <DialogFooter>
+          <DialogFooter className="flex gap-2">
+            {(modalMode === 'edit' || modalMode === 'view') && formData?.idx && (
+              <Button 
+                onClick={() => alert(`지원자 ${applicantCount}명`)}
+                disabled={applicantCount === 0}
+                variant={applicantCount > 0 ? "default" : "outline"}
+              >
+                지원자보기 ({applicantCount})
+              </Button>
+            )}
             {modalMode !== 'view' && (
               <Button onClick={handleSaveJob} disabled={isLoading}>
                 저장
