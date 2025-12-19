@@ -741,7 +741,10 @@ export default function AdmLinkMonu() {
       </div>
 
       {/* Job Modal */}
-      <Dialog open={modalOpen} onOpenChange={setModalOpen}>
+      <Dialog open={modalOpen} onOpenChange={(open) => {
+        if (showApplicantsModal) return; // 지원자 모달이 열려있으면 Dialog를 닫지 않음
+        setModalOpen(open);
+      }}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto z-50">
           <DialogHeader>
             <DialogTitle>
