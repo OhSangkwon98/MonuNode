@@ -485,7 +485,7 @@ export default function UsrJobSeek() {
                           </td>
                           <td className="px-4 py-3 text-sm text-center">{formatApplicantDate(applicant.regdate)}</td>
                           <td className="px-4 py-3 text-center">
-                            {applicant.status === 'S' ? (
+                            {['S', 'O', 'R'].includes(applicant.status) ? (
                               <button
                                 onClick={(e) => handleCancelApplicant(applicant.idx, e)}
                                 data-testid={`button-cancel-applicant-${applicant.idx}`}
