@@ -235,7 +235,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db.execute(sql`
       SELECT j.*, 
              DATE_FORMAT(j.regdate, '%y-%m-%d %H:%i') as regdate,
-             (SELECT COUNT(*) FROM g5_work w WHERE w.job = j.idx AND w.status = 'S') as applicant_count
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = j.idx) as applicant_count
       FROM g5_job j
       WHERE ${sql.raw(whereClause)}
       ORDER BY j.wfdate DESC
