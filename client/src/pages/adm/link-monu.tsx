@@ -1529,7 +1529,7 @@ export default function AdmLinkMonu() {
       </Dialog>
 
       {showApplicantsModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[60] p-4">
           <div className="bg-white rounded-lg shadow-lg w-full max-w-2xl max-h-[80vh] overflow-hidden flex flex-col">
             <div className="flex items-center justify-between p-4 border-b">
               <h2 className="text-lg font-bold">{jobs.find(job => job.idx === selectedJobIdx)?.title || '지원자 목록'}</h2>
