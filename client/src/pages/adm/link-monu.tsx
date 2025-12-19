@@ -631,7 +631,7 @@ export default function AdmLinkMonu() {
                         <tr key={job.idx || index} className="border-b hover:bg-slate-50">
                           <td className="px-4 py-2">{startIdx + index + 1}</td>
                           <td className="px-4 py-2">{job.username}</td>
-                          <td className="px-4 py-2 cursor-pointer text-blue-600 hover:underline" onClick={() => { setFormData(job); setModalMode('edit'); setModalOpen(true); }} data-testid={`text-title-${job.idx}`}>{job.title}</td>
+                          <td className="px-4 py-2 cursor-pointer text-blue-600 hover:underline" onClick={() => handleEditJob(job)} data-testid={`text-title-${job.idx}`}>{job.title}</td>
                           <td className="px-4 py-2">{job.workcount}</td>
                           <td className="px-4 py-2">{job.mlevel}.{job.slevel}</td>
                           <td className="px-4 py-2">{job.con_age === 'Y' ? `${job.con_fromage}~${job.con_toage}` : '-'}</td>
