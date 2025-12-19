@@ -27,7 +27,8 @@ import {
   Edit2,
   Trash2,
   Eye,
-  ChevronDown
+  ChevronDown,
+  Loader2
 } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { NaverAddressSearch } from '@/components/ui/naver-address-search';
@@ -1532,9 +1533,10 @@ export default function AdmLinkMonu() {
       </Dialog>
 
       {showApplicantsModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[60] p-4" onClick={() => setShowApplicantsModal(false)}>
-          <div className="bg-white rounded-lg shadow-lg w-full max-w-2xl max-h-[80vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-4 border-b">
+        <div className="fixed inset-0 bg-black/50 flex items-end sm:items-center justify-center z-[60] sm:p-4">
+          <div className="bg-white rounded-t-2xl sm:rounded-lg shadow-lg w-full sm:max-w-2xl h-[85vh] sm:h-auto sm:max-h-[80vh] overflow-hidden flex flex-col relative">
+            <div className="flex items-center justify-between p-3 sm:p-4 border-b">
+              <div className="w-12 h-1 bg-gray-300 rounded-full absolute top-2 left-1/2 -translate-x-1/2 sm:hidden" />
               <h2 className="text-lg font-bold">{jobs.find(job => job.idx === selectedJobIdx)?.title || '지원자 목록'}</h2>
               <button
                 onClick={() => setShowApplicantsModal(false)}
@@ -1544,9 +1546,10 @@ export default function AdmLinkMonu() {
               </button>
             </div>
             
-            <div className="flex-1 overflow-y-auto">
+            <div className="flex-1 overflow-y-auto pb-8">
               {applicantsLoading ? (
                 <div className="flex items-center justify-center h-32 text-slate-500">
+                  <Loader2 className="h-5 w-5 animate-spin mr-2" />
                   로딩 중...
                 </div>
               ) : applicants.length === 0 ? (
