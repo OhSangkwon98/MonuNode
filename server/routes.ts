@@ -440,6 +440,22 @@ async function seedDatabase() {
       } catch (error) {
         console.error("Error updating existing members mb_unid:", error);
       }
+
+      // Migrate plaintext passwords to SHA256
+      try {
+        console.log("Migrating plaintext passwords to SHA256...");
+        const members = await db.select().from(g5Member);
+        for (const member of members) {
+          // If password is not SHA256 format (64 chars hex), hash it
+          if (member.mb_password && member.mb_password.length < 64) {
+            const hashedPwd = hashPassword(member.mb_password);
+            await db.update(g5Member).set({ mb_password: hashedPwd }).where(eq(g5Member.idx, member.idx));
+          }
+        }
+        console.log("Password migration completed.");
+      } catch (error) {
+        console.error("Error migrating passwords:", error);
+      }
     }
 
     // Check and seed job data if table is empty
