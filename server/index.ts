@@ -8,6 +8,26 @@ import { db } from "./db";
 const app = express();
 const httpServer = createServer(app);
 
+// Create g5_notification table if it doesn't exist
+async function ensureNotificationTable() {
+  try {
+    const createTableSQL = sql.raw(`CREATE TABLE IF NOT EXISTS g5_notification (
+      idx INT AUTO_INCREMENT PRIMARY KEY,
+      member_idx INT NOT NULL,
+      title VARCHAR(200) NOT NULL DEFAULT '',
+      body TEXT NOT NULL,
+      is_read CHAR(1) NOT NULL DEFAULT 'N',
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_member (member_idx)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+    
+    await db.execute(createTableSQL);
+    console.log('✓ g5_notification 테이블 확인 완료');
+  } catch (error) {
+    console.error('g5_notification 테이블 생성 에러:', error);
+  }
+}
+
 // Create g5_license table if it doesn't exist
 async function ensureLicenseTable() {
   try {
@@ -101,6 +121,7 @@ app.use((req, res, next) => {
 
 (async () => {
   await ensureLicenseTable();
+  await ensureNotificationTable();
   await registerRoutes(httpServer, app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {

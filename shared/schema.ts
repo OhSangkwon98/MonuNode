@@ -158,3 +158,16 @@ export const g5License = mysqlTable("g5_license", {
 export const insertLicenseSchema = createInsertSchema(g5License);
 export type InsertLicense = z.infer<typeof insertLicenseSchema>;
 export type License = typeof g5License.$inferSelect;
+
+export const g5Notification = mysqlTable("g5_notification", {
+  idx: serial("idx").primaryKey(),
+  member_idx: int("member_idx").notNull(),
+  title: varchar("title", { length: 200 }).notNull().default(''),
+  body: text("body").notNull(),
+  is_read: char("is_read", { length: 1 }).notNull().default('N'),
+  created_at: datetime("created_at").notNull().default(new Date()),
+});
+
+export const insertNotificationSchema = createInsertSchema(g5Notification);
+export type InsertNotification = z.infer<typeof insertNotificationSchema>;
+export type Notification = typeof g5Notification.$inferSelect;
