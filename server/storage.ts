@@ -211,7 +211,7 @@ export class DatabaseStorage implements IStorage {
       SELECT *, 
              DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate,
              (SELECT COUNT(*) FROM g5_work w WHERE w.job = g5_job.idx) as applicant_count
-      FROM g5_job WHERE comid != ${comid}
+      FROM g5_job
     `);
     // @ts-ignore
     return result[0];
