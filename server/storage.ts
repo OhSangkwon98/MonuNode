@@ -489,7 +489,7 @@ export class DatabaseStorage implements IStorage {
         w.status,
         w.regdate,
         m.mb_hp,
-        (SELECT COALESCE(username, '') FROM g5_work WHERE idx = w.idx LIMIT 1) as username
+        COALESCE(m.mb_nick, m.mb_name, w.userid) as username
       FROM g5_work w
       LEFT JOIN g5_member m ON m.mb_id = w.userid
       WHERE w.job = ${jobIdx}
