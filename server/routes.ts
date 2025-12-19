@@ -1406,5 +1406,27 @@ export async function registerRoutes(
     }
   });
 
+  // Test seed endpoint - add test applicants to job idx 8
+  app.post("/api/test/seed-applicants", async (req, res) => {
+    try {
+      const testApplicants = [
+        { job: 8, userid: 'testappl1', status: 'S' },
+        { job: 8, userid: 'testappl2', status: 'S' },
+        { job: 8, userid: 'testappl3', status: 'S' },
+        { job: 8, userid: 'testappl4', status: 'C' },
+        { job: 8, userid: 'testappl5', status: 'O' }
+      ];
+      
+      for (const applicant of testApplicants) {
+        await db.insert(g5Work).values(applicant);
+      }
+      
+      res.json({ message: "테스트 지원자 데이터 5명 추가됨", count: 5 });
+    } catch (error) {
+      console.error("Seed data error:", error);
+      res.status(500).json({ message: "테스트 데이터 추가 실패" });
+    }
+  });
+
   return httpServer;
 }
