@@ -438,7 +438,7 @@ export default function UsrJobSeek() {
                 <h2 className="text-lg font-bold">지원자 목록</h2>
                 <button
                   onClick={() => setShowApplicantsModal(false)}
-                  className="px-4 py-2 text-sm font-medium bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
+                  className="px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 rounded-md transition-colors"
                   data-testid="button-close-applicants-modal"
                 >
                   닫기
