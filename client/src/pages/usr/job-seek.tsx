@@ -462,7 +462,22 @@ export default function UsrJobSeek() {
                   <table className="w-full">
                     <thead className="bg-gray-50 sticky top-0">
                       <tr>
-                        <th className="px-3 py-2 text-center text-sm font-semibold text-gray-700 w-10">선택</th>
+                        <th className="px-3 py-2 text-center text-sm font-semibold text-gray-700 w-10">
+                          <input
+                            type="checkbox"
+                            data-testid="checkbox-select-all-applicants"
+                            checked={applicants.length > 0 && selectedApplicants.size === applicants.length}
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                const allIdxs = new Set(applicants.map(a => a.idx));
+                                setSelectedApplicants(allIdxs);
+                              } else {
+                                setSelectedApplicants(new Set());
+                              }
+                            }}
+                            className="w-4 h-4 cursor-pointer"
+                          />
+                        </th>
                         <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">지원자</th>
                         <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">전화번호</th>
                         <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">상태</th>
@@ -570,7 +585,7 @@ export default function UsrJobSeek() {
                           setSendingNotification(false);
                         }
                       }}
-                      disabled={sendingNotification || !notificationMessage.trim()}
+                      disabled={sendingNotification || !notificationMessage.trim() || selectedApplicants.size === 0}
                       data-testid="button-send-notification"
                       className="w-full px-4 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
                     >
