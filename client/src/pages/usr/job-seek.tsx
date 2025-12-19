@@ -473,9 +473,9 @@ export default function UsrJobSeek() {
                           data-testid={`applicant-row-${applicant.idx}`}
                           className={applicant.status === 'S' ? 'bg-yellow-200' : applicant.status === 'C' ? 'bg-red-100' : ''}
                         >
-                          <td className="px-4 py-3 text-sm font-medium">{applicant.username}</td>
-                          <td className="px-4 py-3 text-sm">{applicant.mb_hp || '-'}</td>
-                          <td className="px-4 py-3 text-sm">
+                          <td className="px-4 py-3 text-sm font-medium text-center">{applicant.username}</td>
+                          <td className="px-4 py-3 text-sm text-center">{applicant.mb_hp || '-'}</td>
+                          <td className="px-4 py-3 text-sm text-center">
                             <span
                               data-testid={`status-${applicant.idx}`}
                               className={`inline-block px-2 py-1 rounded text-xs font-medium ${getStatusColor(applicant.status)}`}
@@ -483,7 +483,7 @@ export default function UsrJobSeek() {
                               {getStatusLabel(applicant.status)}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-sm">{formatApplicantDate(applicant.regdate)}</td>
+                          <td className="px-4 py-3 text-sm text-center">{formatApplicantDate(applicant.regdate)}</td>
                           <td className="px-4 py-3 text-center">
                             {applicant.status === 'S' ? (
                               <button
