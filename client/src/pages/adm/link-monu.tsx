@@ -267,7 +267,7 @@ export default function AdmLinkMonu() {
     setIsLoading(true);
     try {
       const offset = (page - 1) * pageSize;
-      const res = await fetch(`/api/jobs?comid=N000001&limit=${pageSize}&offset=${offset}`);
+      const res = await fetch(`/api/jobs?limit=${pageSize}&offset=${offset}`);
       if (res.ok) {
         const data = await res.json();
         setJobs(data.jobs || []);
