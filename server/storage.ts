@@ -158,7 +158,10 @@ export class DatabaseStorage implements IStorage {
 
   async getJobs(limit: number, offset: number): Promise<Job[]> {
     const result = await db.execute(sql`
-      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job LIMIT ${limit} OFFSET ${offset}
+      SELECT *, 
+             DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate,
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = g5_job.idx) as applicant_count
+      FROM g5_job LIMIT ${limit} OFFSET ${offset}
     `);
     // @ts-ignore
     return result[0];
@@ -172,7 +175,10 @@ export class DatabaseStorage implements IStorage {
 
   async getJobsByUserId(userId: string): Promise<Job[]> {
     const result = await db.execute(sql`
-      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job WHERE userid = ${userId}
+      SELECT *, 
+             DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate,
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = idx) as applicant_count
+      FROM g5_job WHERE userid = ${userId}
     `);
     // @ts-ignore
     return result[0];
@@ -180,7 +186,10 @@ export class DatabaseStorage implements IStorage {
 
   async getJobByIdx(idx: number): Promise<Job | undefined> {
     const result = await db.execute(sql`
-      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job WHERE idx = ${idx}
+      SELECT *, 
+             DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate,
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = idx) as applicant_count
+      FROM g5_job WHERE idx = ${idx}
     `);
     // @ts-ignore
     return result[0][0];
@@ -188,7 +197,10 @@ export class DatabaseStorage implements IStorage {
 
   async getJobsByComid(comid: string): Promise<Job[]> {
     const result = await db.execute(sql`
-      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job WHERE comid = ${comid}
+      SELECT *, 
+             DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate,
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = idx) as applicant_count
+      FROM g5_job WHERE comid = ${comid}
     `);
     // @ts-ignore
     return result[0];
@@ -196,7 +208,10 @@ export class DatabaseStorage implements IStorage {
 
   async getJobsByComidNot(comid: string): Promise<Job[]> {
     const result = await db.execute(sql`
-      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job WHERE comid != ${comid}
+      SELECT *, 
+             DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate,
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = idx) as applicant_count
+      FROM g5_job WHERE comid != ${comid}
     `);
     // @ts-ignore
     return result[0];
@@ -216,7 +231,10 @@ export class DatabaseStorage implements IStorage {
     const total = countResult[0][0].count;
     
     const result = await db.execute(sql`
-      SELECT *, DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate FROM g5_job 
+      SELECT *, 
+             DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate,
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = g5_job.idx) as applicant_count
+      FROM g5_job 
       WHERE status = 'A' AND LEFT(wfdate, 8) >= ${todayStr}
       ORDER BY workclose ASC, wfdate DESC
       LIMIT ${limit} OFFSET ${offset}
