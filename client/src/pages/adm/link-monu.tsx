@@ -111,6 +111,12 @@ export default function AdmLinkMonu() {
   const [workdatePickerOpen, setWorkdatePickerOpen] = useState(false);
   const [applicantCount, setApplicantCount] = useState<number>(0);
   const [applicantsLoading, setApplicantsLoading] = useState(false);
+  const [showApplicantsModal, setShowApplicantsModal] = useState(false);
+  const [applicants, setApplicants] = useState<any[]>([]);
+  const [selectedJobIdx, setSelectedJobIdx] = useState<number | null>(null);
+  const [selectedApplicants, setSelectedApplicants] = useState<Set<number>>(new Set());
+  const [notificationMessage, setNotificationMessage] = useState('');
+  const [sendingNotification, setSendingNotification] = useState(false);
 
   useEffect(() => {
     if (user && (user.mb_type === 'J' || user.mb_type === 'A' || user.mb_type === 'H')) {
@@ -1480,7 +1486,25 @@ export default function AdmLinkMonu() {
           <DialogFooter className="flex gap-2">
             {(modalMode === 'edit' || modalMode === 'view') && formData?.idx && (
               <Button 
-                onClick={() => alert(`지원자 ${applicantCount}명`)}
+                onClick={async () => {
+                  setSelectedJobIdx(formData.idx || null);
+                  setApplicantsLoading(true);
+                  setApplicants([]);
+                  setSelectedApplicants(new Set());
+                  setNotificationMessage('');
+                  try {
+                    const res = await fetch(`/api/jobs/${formData.idx}/applicants`);
+                    if (res.ok) {
+                      const data = await res.json();
+                      setApplicants(Array.isArray(data) ? data : []);
+                    }
+                  } catch (error) {
+                    console.error('Failed to load applicants:', error);
+                  } finally {
+                    setApplicantsLoading(false);
+                    setShowApplicantsModal(true);
+                  }
+                }}
                 disabled={applicantCount === 0}
                 variant={applicantCount > 0 ? "default" : "outline"}
               >
@@ -1503,6 +1527,144 @@ export default function AdmLinkMonu() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {showApplicantsModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-lg w-full max-w-2xl max-h-[80vh] overflow-hidden flex flex-col">
+            <div className="flex items-center justify-between p-4 border-b">
+              <h2 className="text-lg font-bold">{jobs.find(job => job.idx === selectedJobIdx)?.title || '지원자 목록'}</h2>
+              <button
+                onClick={() => setShowApplicantsModal(false)}
+                className="px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 rounded-md transition-colors"
+              >
+                닫기
+              </button>
+            </div>
+            
+            <div className="flex-1 overflow-y-auto">
+              {applicantsLoading ? (
+                <div className="flex items-center justify-center h-32 text-slate-500">
+                  로딩 중...
+                </div>
+              ) : applicants.length === 0 ? (
+                <div className="flex items-center justify-center h-32 text-slate-500">
+                  지원자가 없습니다.
+                </div>
+              ) : (
+                <table className="w-full">
+                  <thead className="bg-gray-50 sticky top-0">
+                    <tr>
+                      <th className="px-3 py-2 text-center text-sm font-semibold text-gray-700 w-10">
+                        <input
+                          type="checkbox"
+                          checked={applicants.length > 0 && selectedApplicants.size === applicants.length}
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              const allIdxs = new Set(applicants.map(a => a.idx));
+                              setSelectedApplicants(allIdxs);
+                            } else {
+                              setSelectedApplicants(new Set());
+                            }
+                          }}
+                          className="w-4 h-4 cursor-pointer"
+                        />
+                      </th>
+                      <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">지원자</th>
+                      <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">전화번호</th>
+                      <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">상태</th>
+                      <th className="px-4 py-2 text-center text-sm font-semibold text-gray-700">일시</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y">
+                    {applicants.map((applicant) => (
+                      <tr
+                        key={applicant.idx}
+                        className={applicant.status === 'S' ? 'bg-yellow-200' : applicant.status === 'C' ? 'bg-red-100' : ''}
+                      >
+                        <td className="px-3 py-3 text-center">
+                          <input
+                            type="checkbox"
+                            checked={selectedApplicants.has(applicant.idx)}
+                            onChange={(e) => {
+                              const newSet = new Set(selectedApplicants);
+                              if (e.target.checked) {
+                                newSet.add(applicant.idx);
+                              } else {
+                                newSet.delete(applicant.idx);
+                              }
+                              setSelectedApplicants(newSet);
+                            }}
+                            className="w-4 h-4 cursor-pointer"
+                          />
+                        </td>
+                        <td className="px-4 py-3 text-sm font-medium text-center">{applicant.username}</td>
+                        <td className="px-4 py-3 text-sm text-center">{applicant.mb_hp || '-'}</td>
+                        <td className="px-4 py-3 text-sm text-center">
+                          <span className={`text-sm ${applicant.status === 'S' ? 'text-blue-600' : applicant.status === 'C' ? 'text-red-600' : 'text-gray-600'}`}>
+                            {applicant.status === 'S' ? '지원' : applicant.status === 'C' ? '취소' : applicant.status === 'O' ? '수락' : applicant.status === 'R' ? '거절' : '기타'}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-sm text-center">{applicant.regdate ? applicant.regdate.slice(0, 16).replace('T', ' ') : '-'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+
+            <div className="border-t p-4 bg-gray-50">
+              <div className="space-y-3">
+                <div className="text-sm font-medium text-gray-700">
+                  선택된 지원자: {selectedApplicants.size}명
+                </div>
+                <textarea
+                  value={notificationMessage}
+                  onChange={(e) => setNotificationMessage(e.target.value)}
+                  placeholder="전송할 메시지를 입력하세요"
+                  className="w-full p-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  rows={3}
+                />
+                <button
+                  onClick={async () => {
+                    if (!notificationMessage.trim()) {
+                      alert('메시지를 입력해주세요.');
+                      return;
+                    }
+                    setSendingNotification(true);
+                    try {
+                      const response = await fetch('/api/work/send-notification', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                          applicant_idxs: Array.from(selectedApplicants),
+                          message: notificationMessage,
+                          job_idx: selectedJobIdx
+                        })
+                      });
+                      if (response.ok) {
+                        alert('메시지를 전송했습니다.');
+                        setSelectedApplicants(new Set());
+                        setNotificationMessage('');
+                      } else {
+                        alert('전송에 실패했습니다.');
+                      }
+                    } catch (err) {
+                      console.error('Failed to send notification:', err);
+                      alert('전송 중 오류가 발생했습니다.');
+                    } finally {
+                      setSendingNotification(false);
+                    }
+                  }}
+                  disabled={sendingNotification || !notificationMessage.trim() || selectedApplicants.size === 0}
+                  className="w-full px-4 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+                >
+                  {sendingNotification ? '전송 중...' : '전송'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
