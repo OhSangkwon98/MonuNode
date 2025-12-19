@@ -177,7 +177,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db.execute(sql`
       SELECT *, 
              DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate,
-             (SELECT COUNT(*) FROM g5_work w WHERE w.job = idx) as applicant_count
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = g5_job.idx) as applicant_count
       FROM g5_job WHERE userid = ${userId}
     `);
     // @ts-ignore
@@ -188,7 +188,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db.execute(sql`
       SELECT *, 
              DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate,
-             (SELECT COUNT(*) FROM g5_work w WHERE w.job = idx) as applicant_count
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = g5_job.idx) as applicant_count
       FROM g5_job WHERE idx = ${idx}
     `);
     // @ts-ignore
@@ -199,7 +199,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db.execute(sql`
       SELECT *, 
              DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate,
-             (SELECT COUNT(*) FROM g5_work w WHERE w.job = idx) as applicant_count
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = g5_job.idx) as applicant_count
       FROM g5_job WHERE comid = ${comid}
     `);
     // @ts-ignore
@@ -210,7 +210,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db.execute(sql`
       SELECT *, 
              DATE_FORMAT(regdate, '%y-%m-%d %H:%i') as regdate,
-             (SELECT COUNT(*) FROM g5_work w WHERE w.job = idx) as applicant_count
+             (SELECT COUNT(*) FROM g5_work w WHERE w.job = g5_job.idx) as applicant_count
       FROM g5_job WHERE comid != ${comid}
     `);
     // @ts-ignore
