@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
 import { sql, eq } from "drizzle-orm";
-import { g5Member, g5Code, g5Job, g5Work, g5Devinfo } from "@shared/schema";
+import { g5Member, g5Code, g5Job, g5Work, g5Devinfo, g5Notification } from "@shared/schema";
 import * as admin from "firebase-admin";
 import multer from "multer";
 import * as fs from "fs/promises";
@@ -1287,7 +1287,7 @@ export async function registerRoutes(
         trainingDate: parsedData.trainingDate || '',
         trainingHours: parsedData.trainingHours || '',
         imageUrl: req.file.filename || '',
-        confidence: ocrResult.confidence
+        confidence: parseFloat(ocrResult.confidence?.toString() || '0') as any
       });
 
       return res.json({
@@ -1355,6 +1355,53 @@ export async function registerRoutes(
     } catch (error) {
       console.error("읽지 않은 알림 개수 조회 에러:", error);
       return res.status(500).json({ error: "읽지 않은 알림 개수 조회 중 오류가 발생했습니다." });
+    }
+  });
+
+  // 지원자에게 알림 전송
+  app.post("/api/work/send-notification", async (req, res) => {
+    try {
+      const { applicant_idxs, message, job_idx } = req.body;
+
+      if (!Array.isArray(applicant_idxs) || applicant_idxs.length === 0) {
+        return res.status(400).json({ message: "선택된 지원자가 없습니다." });
+      }
+
+      if (!message || !message.trim()) {
+        return res.status(400).json({ message: "메시지를 입력해주세요." });
+      }
+
+      // Get applicants' info to get member_idx
+      const workRecords = await db.select({
+        idx: g5Work.idx,
+        member_idx: g5Work.idx
+      }).from(g5Work).where(
+        sql`${g5Work.idx} IN (${sql.raw(applicant_idxs.join(','))})`
+      );
+
+      if (workRecords.length === 0) {
+        return res.status(404).json({ message: "지원자를 찾을 수 없습니다." });
+      }
+
+      // Create notifications for each applicant
+      const notifications = await Promise.all(
+        applicant_idxs.map((idx: number) => {
+          const member_idx = idx;
+          return storage.createNotification({
+            member_idx: member_idx,
+            title: "새로운 메시지",
+            body: message,
+            is_read: 'N',
+            created_at: new Date()
+          });
+        })
+      );
+
+      console.log(`알림 ${notifications.length}개 전송됨`);
+      return res.json({ message: "알림이 전송되었습니다.", count: notifications.length });
+    } catch (error) {
+      console.error("알림 전송 에러:", error);
+      return res.status(500).json({ message: "알림 전송 중 오류가 발생했습니다." });
     }
   });
 

@@ -49,6 +49,7 @@ export interface IStorage {
   getNotificationsByMember(memberIdx: number): Promise<Notification[]>;
   markNotificationAsRead(idx: number): Promise<Notification | undefined>;
   getUnreadNotificationCount(memberIdx: number): Promise<number>;
+  createNotification(notification: InsertNotification): Promise<Notification>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -536,6 +537,12 @@ export class DatabaseStorage implements IStorage {
     `);
     // @ts-ignore
     return result[0][0].count;
+  }
+
+  async createNotification(notification: InsertNotification): Promise<Notification> {
+    const [result] = await db.insert(g5Notification).values(notification);
+    const [createdNotification] = await db.select().from(g5Notification).where(eq(g5Notification.idx, result.insertId));
+    return createdNotification;
   }
 }
 
