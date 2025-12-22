@@ -86,10 +86,10 @@ export default function UsrProfile() {
   }, [user]);
 
   useEffect(() => {
-    fetch('/api/codes/group/11')
+    fetch('/api/codes/group/6')
       .then(res => res.json())
       .then(data => {
-        const codes = data.filter((c: any) => c.code !== '0');
+        const codes = data.filter((c: any) => c.seq > 0);
         setBankCodes(codes);
       })
       .catch(err => console.error('Failed to load bank codes:', err));
@@ -309,7 +309,8 @@ export default function UsrProfile() {
                   <Label>이름</Label>
                   <Input 
                     value={formData.mb_name}
-                    onChange={(e) => handleChange('mb_name', e.target.value)}
+                    disabled
+                    className="bg-gray-100"
                     data-testid="input-mb-name"
                   />
                 </div>
@@ -320,33 +321,6 @@ export default function UsrProfile() {
                     onChange={(e) => handleChange('mb_nick', e.target.value)}
                     data-testid="input-mb-nick"
                   />
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-1">
-                  <Label>성별</Label>
-                  <Select value={formData.mb_sex} onValueChange={(v) => handleChange('mb_sex', v)}>
-                    <SelectTrigger data-testid="select-mb-sex">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="M">남성</SelectItem>
-                      <SelectItem value="F">여성</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="flex-1">
-                  <Label>국적</Label>
-                  <Select value={formData.mb_country} onValueChange={(v) => handleChange('mb_country', v)}>
-                    <SelectTrigger data-testid="select-mb-country">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="L">내국인</SelectItem>
-                      <SelectItem value="F">외국인</SelectItem>
-                    </SelectContent>
-                  </Select>
                 </div>
               </div>
 
@@ -382,14 +356,6 @@ export default function UsrProfile() {
                   value={formData.mb_addr2}
                   onChange={(e) => handleChange('mb_addr2', e.target.value)}
                   data-testid="input-mb-addr2"
-                />
-              </div>
-              <div className="w-32">
-                <Label>우편번호</Label>
-                <Input 
-                  value={formData.mb_zip}
-                  onChange={(e) => handleChange('mb_zip', e.target.value)}
-                  data-testid="input-mb-zip"
                 />
               </div>
             </div>
