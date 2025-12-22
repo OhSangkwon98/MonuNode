@@ -394,7 +394,18 @@ export default function UsrJobSeek() {
                     data-testid={`button-copy-${job.idx}`}
                     onClick={(e) => {
                       e.stopPropagation();
-                      sessionStorage.setItem('copyJobData', JSON.stringify(job));
+                      const tomorrow = addDays(new Date(), 1);
+                      const workdateStr = format(tomorrow, 'yyyyMMdd');
+                      const copiedJob = {
+                        ...job,
+                        idx: undefined,
+                        workdate: workdateStr,
+                        wfdate: workdateStr + '0700',
+                        wtdate: workdateStr + '1700',
+                        regdate: undefined,
+                        status: 'A'
+                      };
+                      sessionStorage.setItem('copyJobData', JSON.stringify(copiedJob));
                       setLocation('/usr/job-staff-create');
                     }}
                     className="px-4 py-2 font-medium text-sm rounded-md whitespace-nowrap bg-slate-600 text-white hover:bg-slate-700 transition-colors"
