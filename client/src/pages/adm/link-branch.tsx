@@ -295,6 +295,8 @@ export default function AdmLinkBranch() {
   };
 
   const handleAddJob = () => {
+    const tomorrow = addDays(new Date(), 1);
+    const workdateStr = format(tomorrow, 'yyyy-MM-dd');
     const newJob: JobData = {
       unid: user?.mb_unid || '',
       userid: user?.mb_id || '',
@@ -308,11 +310,11 @@ export default function AdmLinkBranch() {
       transid: '',
       transname: '',
       title: '',
-      workcount: '',
+      workcount: '1',
       setcount: 0,
-      wfdate: '',
-      wtdate: '',
-      workdate: '',
+      wfdate: '07:00',
+      wtdate: '17:00',
+      workdate: workdateStr,
       workclose: 'N',
       addr1: '',
       addr2: '',
@@ -342,6 +344,24 @@ export default function AdmLinkBranch() {
       sgrade: '0'
     };
     setFormData(newJob);
+    setModalMode('add');
+    setModalOpen(true);
+  };
+
+  const handleCopyJob = (job: JobData) => {
+    const tomorrow = addDays(new Date(), 1);
+    const workdateStr = format(tomorrow, 'yyyy-MM-dd');
+    const copiedJob: JobData = {
+      ...job,
+      idx: undefined, // Clear ID for new entry
+      workdate: workdateStr,
+      wfdate: '07:00',
+      wtdate: '17:00',
+      status: 'A',
+      regdate: undefined,
+      applicant_count: 0
+    };
+    setFormData(copiedJob);
     setModalMode('add');
     setModalOpen(true);
   };
@@ -648,7 +668,22 @@ export default function AdmLinkBranch() {
                           <td className="px-4 py-2">{startIdx + index + 1}</td>
                           <td className="px-4 py-2">{job.username}</td>
                           <td className="px-4 py-2 cursor-pointer text-blue-600 hover:underline" onClick={() => handleEditJob(job)} data-testid={`text-title-${job.idx}`}>{job.title}</td>
-                          <td className="px-4 py-2">{job.workcount}</td>
+                          <td className="px-4 py-2">
+                            <div className="flex items-center gap-2">
+                              {job.workcount}
+                              <Button 
+                                variant="outline" 
+                                size="xs" 
+                                className="h-6 px-1.5 text-[10px]" 
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleCopyJob(job);
+                                }}
+                              >
+                                복사
+                              </Button>
+                            </div>
+                          </td>
                           <td className="px-4 py-2">{job.mlevel}.{job.slevel}</td>
                           <td className="px-4 py-2">{job.con_age === 'Y' ? `${job.con_fromage}~${job.con_toage}` : '-'}</td>
                           <td className="px-4 py-2 max-w-xs truncate">{job.addr1}</td>
