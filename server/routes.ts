@@ -460,13 +460,13 @@ async function seedDatabase() {
 
     // user01 샘플 데이터 추가
     try {
-      const [existing] = await db.execute(sql`SELECT count(*) as count FROM g5_notification WHERE userid = 'user01' AND title LIKE '샘플 알림%'`);
+      const [existing] = await db.execute(sql`SELECT count(*) as count FROM g5_notification WHERE member_idx = 3`);
       // @ts-ignore
       if (existing[0].count === 0) {
         await db.execute(sql`
-          INSERT INTO g5_notification (userid, title, body, is_read, regdate) VALUES 
-          ('user01', '샘플 알림 1', '홍길동님, 새로운 구인 정보가 등록되었습니다.', 'N', NOW()),
-          ('user01', '샘플 알림 2', '신청하신 업무의 수락 여부를 확인해주세요.', 'N', NOW());
+          INSERT INTO g5_notification (member_idx, title, body, is_read, created_at) VALUES 
+          (3, '샘플 알림 1', '홍길동님, 새로운 구인 정보가 등록되었습니다.', 'N', NOW()),
+          (3, '샘플 알림 2', '신청하신 업무의 수락 여부를 확인해주세요.', 'N', NOW());
         `);
         console.log("user01 샘플 알림 데이터 추가 완료");
       }
