@@ -28,7 +28,8 @@ import {
   Trash2,
   Eye,
   ChevronDown,
-  Loader2
+  Loader2,
+  Mail
 } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { NaverAddressSearch } from '@/components/ui/naver-address-search';
@@ -581,6 +582,14 @@ export default function AdmLinkBranch() {
                 >
                   <Activity className="mr-2 h-4 w-4" />
                   로그 기록
+                </Button>
+                <Button 
+                  variant={location === '/adm/settings/sms' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/sms')}
+                >
+                  <Mail className="mr-2 h-4 w-4" />
+                  SMS 설정
                 </Button>
               </CollapsibleContent>
             </Collapsible>

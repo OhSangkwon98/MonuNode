@@ -23,6 +23,7 @@ import SettingsMenu from "@/pages/adm/settings/menu";
 import SettingsEnvironment from "@/pages/adm/settings/environment";
 import SettingsPermissions from "@/pages/adm/settings/permissions";
 import SettingsLogs from "@/pages/adm/settings/logs";
+import SettingsSMS from "@/pages/adm/settings/sms";
 import UsrDashboard from "@/pages/usr/dashboard";
 import UsrJobList from "@/pages/usr/joblist";
 import UsrJobStaff from "@/pages/usr/job-staff";
@@ -68,6 +69,7 @@ function Router() {
       <Route path="/adm/settings/environment" component={SettingsEnvironment} />
       <Route path="/adm/settings/permissions" component={SettingsPermissions} />
       <Route path="/adm/settings/logs" component={SettingsLogs} />
+      <Route path="/adm/settings/sms" component={SettingsSMS} />
       <Route path="/usr/dashboard" component={UsrDashboard} />
       <Route path="/usr/joblist" component={UsrJobList} />
       <Route path="/usr/job-staff" component={UsrJobStaff} />

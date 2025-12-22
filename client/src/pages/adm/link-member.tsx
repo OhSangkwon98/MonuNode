@@ -19,7 +19,8 @@ import {
   Plus,
   Briefcase,
   Building2,
-  ChevronDown
+  ChevronDown,
+  Mail
 } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
@@ -341,6 +342,14 @@ export default function AdmLinkMember() {
                 >
                   <Activity className="mr-2 h-4 w-4" />
                   로그 기록
+                </Button>
+                <Button 
+                  variant={location === '/adm/settings/sms' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/sms')}
+                >
+                  <Mail className="mr-2 h-4 w-4" />
+                  SMS 설정
                 </Button>
               </CollapsibleContent>
             </Collapsible>

@@ -4,7 +4,7 @@ import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { LayoutDashboard, LogOut, Code, Users, Activity, Settings, Briefcase, Building2, ChevronDown } from 'lucide-react';
+import { LayoutDashboard, LogOut, Code, Users, Activity, Settings, Briefcase, Building2, ChevronDown, Mail } from 'lucide-react';
 
 export default function SettingsPermissions() {
   const { user, logout } = useAuth();
@@ -120,6 +120,14 @@ export default function SettingsPermissions() {
                 >
                   <Activity className="mr-2 h-4 w-4" />
                   로그 기록
+                </Button>
+                <Button 
+                  variant={location === '/adm/settings/sms' ? 'secondary' : 'ghost'} 
+                  className="w-full justify-start pl-4 text-sm" 
+                  onClick={() => setLocation('/adm/settings/sms')}
+                >
+                  <Mail className="mr-2 h-4 w-4" />
+                  SMS 설정
                 </Button>
               </CollapsibleContent>
             </Collapsible>
