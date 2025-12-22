@@ -83,7 +83,49 @@ export default function UsrJobStaffCreate() {
     setError('');
     
     if (mode === 'edit' && idx) {
-      // ... existing edit logic ...
+      setIsEdit(true);
+      setEditJobIdx(parseInt(idx));
+      const editData = sessionStorage.getItem('editJobData');
+      if (editData) {
+        try {
+          const job = JSON.parse(editData);
+          setFormData({
+            title: job.title || '',
+            comname: job.comname || '',
+            custname: job.custname || '',
+            sitename: job.sitename || '',
+            workcount: job.workcount || '1',
+            addr1: job.addr1 || '',
+            addr2: job.addr2 || '',
+            latitude: job.latitude || '',
+            longitude: job.longitude || '',
+            paymoney: job.paymoney || '',
+            paymethod: job.paymethod || 'H',
+            wfdate: job.wfdate || '',
+            wtdate: job.wtdate || '',
+            workdate: job.workdate || '',
+            contact: job.contact || '',
+            memo: job.memo || '',
+            status: job.status || 'A',
+            con_age: job.con_age || 'N',
+            con_fromage: job.con_fromage || '18',
+            con_toage: job.con_toage || '65',
+            con_par: job.con_par || '2',
+            con_blo: job.con_blo || '2',
+            con_sex: job.con_sex || 'A',
+            con_con: job.con_con || '1',
+            con_bee: job.con_bee || '2',
+            con_tax: job.con_tax || '1',
+            mlevel: job.mlevel || '1',
+            slevel: job.slevel || '0',
+            mgrade: job.mgrade || '1',
+            sgrade: job.sgrade || '0'
+          });
+          sessionStorage.removeItem('editJobData');
+        } catch (err) {
+          console.error('Failed to parse edit data:', err);
+        }
+      }
     } else {
       const tomorrow = addDays(new Date(), 1);
       const workdateStr = format(tomorrow, 'yyyyMMdd');

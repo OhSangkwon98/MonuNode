@@ -9,6 +9,7 @@ import {
   Info,
   X
 } from 'lucide-react';
+import { addDays, format } from 'date-fns';
 import type { Job } from '@shared/schema';
 import UsrJobLayout from './components/usr-job-layout';
 
