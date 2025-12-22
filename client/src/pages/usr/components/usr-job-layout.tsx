@@ -25,7 +25,16 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
   const [menuLevel, setMenuLevel] = useState<MenuLevel>('main');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [notificationCount, setNotificationCount] = useState(3);
+  const [notificationCount, setNotificationCount] = useState(0);
+
+  useEffect(() => {
+    if (user?.idx) {
+      fetch(`/api/notifications/${user.idx}/unread-count`)
+        .then(res => res.json())
+        .then(data => setNotificationCount(data.count || 0))
+        .catch(err => console.error('Failed to fetch unread count:', err));
+    }
+  }, [user?.idx]);
 
   if (!user || (user.mb_type !== 'U' && user.mb_type !== 'H')) {
     return (
@@ -213,9 +222,14 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
                       setDropdownOpen(false);
                     }}
                     data-testid="menu-notifications"
-                    className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap"
+                    className="w-full text-left px-4 py-1.5 hover:bg-slate-50 rounded-none cursor-pointer text-sm transition-colors whitespace-nowrap flex items-center justify-between"
                   >
-                    알림정보
+                    <span>알림정보</span>
+                    {notificationCount > 0 && (
+                      <Badge className="ml-2 h-5 min-w-[20px] px-1 flex items-center justify-center text-[10px] bg-red-500 hover:bg-red-600 border-none text-white">
+                        {notificationCount > 99 ? '99+' : notificationCount}
+                      </Badge>
+                    )}
                   </button>
                   <button
                     onClick={() => {
