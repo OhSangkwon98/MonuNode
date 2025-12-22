@@ -105,7 +105,7 @@ export default function UsrJobStaffCreate() {
             latitude: job.latitude || '',
             longitude: job.longitude || '',
             paymoney: job.paymoney || '',
-            paymethod: job.paymethod || 'H',
+            paymethod: job.paymethod || '2',
             wfdate: job.wfdate || wfdateStr,
             wtdate: job.wtdate || wtdateStr,
             workdate: job.workdate || workdateStr,
@@ -147,7 +147,7 @@ export default function UsrJobStaffCreate() {
             latitude: job.latitude || '',
             longitude: job.longitude || '',
             paymoney: job.paymoney || '',
-            paymethod: 'H', // 인력회사사인지 (H)
+            paymethod: '2', // 인력회사사인지 (2)
             wfdate: wfdateStr,
             wtdate: wtdateStr,
             workdate: workdateStr,
@@ -186,7 +186,7 @@ export default function UsrJobStaffCreate() {
           latitude: '',
           longitude: '',
           paymoney: '',
-          paymethod: 'H', // 인력회사사인지 (H)
+          paymethod: '2', // 인력회사사인지 (2)
           wfdate: wfdateStr,
           wtdate: wtdateStr,
           workdate: workdateStr,

@@ -321,7 +321,7 @@ export default function AdmLinkBranch() {
       latitude: '',
       longitude: '',
       paymoney: '',
-      paymethod: 'H',
+      paymethod: '2',
       con_age: 'N',
       con_fromage: '',
       con_toage: '',
