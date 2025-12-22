@@ -458,6 +458,22 @@ async function seedDatabase() {
       }
     }
 
+    // user01 샘플 데이터 추가
+    try {
+      const [existing] = await db.execute(sql`SELECT count(*) as count FROM g5_notification WHERE userid = 'user01' AND title LIKE '샘플 알림%'`);
+      // @ts-ignore
+      if (existing[0].count === 0) {
+        await db.execute(sql`
+          INSERT INTO g5_notification (userid, title, body, is_read, regdate) VALUES 
+          ('user01', '샘플 알림 1', '홍길동님, 새로운 구인 정보가 등록되었습니다.', 'N', NOW()),
+          ('user01', '샘플 알림 2', '신청하신 업무의 수락 여부를 확인해주세요.', 'N', NOW());
+        `);
+        console.log("user01 샘플 알림 데이터 추가 완료");
+      }
+    } catch (err) {
+      console.error("샘플 데이터 추가 중 오류:", err);
+    }
+
     // Check and seed job data if table is empty
     try {
       const [jobCountResult] = await db.execute(sql`SELECT count(*) as count FROM g5_job`);
