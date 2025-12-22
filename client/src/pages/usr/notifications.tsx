@@ -55,7 +55,7 @@ export default function UsrNotifications() {
   const formatDate = (dateStr: string) => {
     try {
       const date = new Date(dateStr);
-      return format(date, "MM.dd HH:mm", { locale: ko });
+      return format(date, "yy.MM.dd HH:mm", { locale: ko });
     } catch {
       return dateStr;
     }
