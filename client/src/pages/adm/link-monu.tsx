@@ -673,7 +673,7 @@ export default function AdmLinkMonu() {
                               {job.workcount}
                               <Button 
                                 variant="outline" 
-                                size="xs" 
+                                size="sm" 
                                 className="h-6 px-1.5 text-[10px]" 
                                 onClick={(e) => {
                                   e.stopPropagation();
