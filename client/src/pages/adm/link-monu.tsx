@@ -321,7 +321,7 @@ export default function AdmLinkMonu() {
       latitude: '',
       longitude: '',
       paymoney: '',
-      paymethod: '',
+      paymethod: 'H',
       con_age: 'N',
       con_fromage: '',
       con_toage: '',

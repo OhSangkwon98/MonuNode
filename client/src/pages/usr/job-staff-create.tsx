@@ -76,6 +76,11 @@ export default function UsrJobStaffCreate() {
     const mode = urlParams.get('mode');
     const idx = urlParams.get('idx');
     
+    const tomorrow = addDays(new Date(), 1);
+    const workdateStr = format(tomorrow, 'yyyyMMdd');
+    const wfdateStr = workdateStr + '0700';
+    const wtdateStr = workdateStr + '1700';
+
     setIsEdit(false);
     setIsCopy(false);
     setEditJobIdx(null);
@@ -101,9 +106,9 @@ export default function UsrJobStaffCreate() {
             longitude: job.longitude || '',
             paymoney: job.paymoney || '',
             paymethod: job.paymethod || 'H',
-            wfdate: job.wfdate || '',
-            wtdate: job.wtdate || '',
-            workdate: job.workdate || '',
+            wfdate: job.wfdate || wfdateStr,
+            wtdate: job.wtdate || wtdateStr,
+            workdate: job.workdate || workdateStr,
             contact: job.contact || '',
             memo: job.memo || '',
             status: job.status || 'A',
@@ -127,11 +132,6 @@ export default function UsrJobStaffCreate() {
         }
       }
     } else {
-      const tomorrow = addDays(new Date(), 1);
-      const workdateStr = format(tomorrow, 'yyyyMMdd');
-      const wfdateStr = workdateStr + '0700';
-      const wtdateStr = workdateStr + '1700';
-
       const copyData = sessionStorage.getItem('copyJobData');
       if (copyData) {
         try {
@@ -147,7 +147,7 @@ export default function UsrJobStaffCreate() {
             latitude: job.latitude || '',
             longitude: job.longitude || '',
             paymoney: job.paymoney || '',
-            paymethod: job.paymethod || 'H',
+            paymethod: 'H', // 인력회사사인지 (H)
             wfdate: wfdateStr,
             wtdate: wtdateStr,
             workdate: workdateStr,
@@ -186,7 +186,7 @@ export default function UsrJobStaffCreate() {
           latitude: '',
           longitude: '',
           paymoney: '',
-          paymethod: 'H',
+          paymethod: 'H', // 인력회사사인지 (H)
           wfdate: wfdateStr,
           wtdate: wtdateStr,
           workdate: workdateStr,
@@ -550,7 +550,7 @@ export default function UsrJobStaffCreate() {
                       </Popover>
                       <div className="flex gap-1 items-center">
                         <Select
-                          value={formData.wfdate ? formData.wfdate.slice(8, 10) : '00'}
+                          value={formData.wfdate ? formData.wfdate.slice(8, 10) : '07'}
                           onValueChange={(value) => {
                             const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
                             const minutes = formData.wfdate?.slice(10, 12) || '00';
@@ -573,7 +573,7 @@ export default function UsrJobStaffCreate() {
                           value={formData.wfdate ? formData.wfdate.slice(10, 12) : '00'}
                           onValueChange={(value) => {
                             const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
-                            const hours = formData.wfdate?.slice(8, 10) || '00';
+                            const hours = formData.wfdate?.slice(8, 10) || '07';
                             setFormData({...formData, wfdate: baseDate + hours + value});
                           }}
                         >
@@ -592,7 +592,7 @@ export default function UsrJobStaffCreate() {
                       <span className="text-muted-foreground">~</span>
                       <div className="flex gap-1 items-center">
                         <Select
-                          value={formData.wtdate ? formData.wtdate.slice(8, 10) : '00'}
+                          value={formData.wtdate ? formData.wtdate.slice(8, 10) : '17'}
                           onValueChange={(value) => {
                             const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
                             const minutes = formData.wtdate?.slice(10, 12) || '00';
@@ -615,7 +615,7 @@ export default function UsrJobStaffCreate() {
                           value={formData.wtdate ? formData.wtdate.slice(10, 12) : '00'}
                           onValueChange={(value) => {
                             const baseDate = formData.workdate || format(new Date(), 'yyyyMMdd');
-                            const hours = formData.wtdate?.slice(8, 10) || '00';
+                            const hours = formData.wtdate?.slice(8, 10) || '17';
                             setFormData({...formData, wtdate: baseDate + hours + value});
                           }}
                         >
