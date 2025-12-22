@@ -123,7 +123,13 @@ export default function UsrJobLayout({ activeTab, children, onRefresh }: UsrJobL
             <div className="text-right hidden sm:block">
               <div className="text-sm font-medium text-slate-900">{user.mb_name}</div>
             </div>
-            <Button variant="ghost" size="icon" data-testid="button-notification" className="relative">
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              data-testid="button-notification" 
+              className="relative"
+              onClick={() => setLocation('/usr/notifications')}
+            >
               <Bell className="h-5 w-5 text-slate-500" />
               {notificationCount > 0 && (
                 <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs bg-red-500 hover:bg-red-600">
