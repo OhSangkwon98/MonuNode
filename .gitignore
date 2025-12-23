@@ -4,3 +4,22 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+
+# Firebase and sensitive credentials
+*firebase*.json
+*firebase*.txt
+*service-account*.json
+*service-account*.txt
+*.pem
+*.key
+.env
+.env.local
+.env.production.local
+.env.development.local
+
+# Attached assets with sensitive data
+attached_assets/*firebase*
+attached_assets/*service-account*
+attached_assets/*.json
+attached_assets/*.pem
+attached_assets/*.key

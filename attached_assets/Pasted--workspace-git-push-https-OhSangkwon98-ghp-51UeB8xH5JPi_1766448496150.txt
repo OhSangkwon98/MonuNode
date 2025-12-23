@@ -1,0 +1,44 @@
+~/workspace$ git push https://OhSangkwon98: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@github.com/OhSangkwon98/MonuNode.git main
+Enumerating objects: 3287, done.
+Counting objects: 100% (3287/3287), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (3226/3226), done.
+Writing objects: 100% (3287/3287), 20.51 MiB | 5.03 MiB/s, done.
+Total 3287 (delta 2853), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2853/2853), done.
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: 
+remote: - GITHUB PUSH PROTECTION
+remote:   —————————————————————————————————————————
+remote:     Resolve the following violations before pushing again
+remote: 
+remote:     - Push cannot contain secrets
+remote: 
+remote:     
+remote:      (?) Learn how to resolve a blocked push
+remote:      https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push
+remote:     
+remote:     
+remote:       —— Google Cloud Service Account Credentials ——————————
+remote:        locations:
+remote:          - commit: c4cbc1df8857f662a2135c3b0229656682491577
+remote:            path: attached_assets/jobbang-1aaf2-firebase-adminsdk-22353-dc386b25bf_1765764913268.json:1
+remote:     
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+remote:        https://github.com/OhSangkwon98/MonuNode/security/secret-scanning/unblock-secret/37DrPD35C3nRbRXqlJv94xdu2qS
+remote:     
+remote:     
+remote:       —— Google Cloud Service Account Credentials ——————————
+remote:        locations:
+remote:          - commit: d5d3c0ce53549190f655b15dc88d4ba9090f4982
+remote:            path: attached_assets/Pasted--type-service-account-project-id-jobbang-1aaf2-private-_1765764817820.txt:1
+remote:     
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+remote:        https://github.com/OhSangkwon98/MonuNode/security/secret-scanning/unblock-secret/37DrPD4oBZlB5Xv377Rc7B3usnX
+remote:     
+remote: 
+remote: 
+To https://github.com/OhSangkwon98/MonuNode.git
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/OhSangkwon98/MonuNode.git'
+~/workspace$ 
